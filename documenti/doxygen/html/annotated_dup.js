@@ -6,6 +6,12 @@ var annotated_dup =
           [ "softeng", null, [
             [ "g12", null, [
               [ "roomly", null, [
+                [ "controller", null, [
+                  [ "AnagraficheController", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_anagrafiche_controller.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_anagrafiche_controller" ],
+                  [ "AuthController", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_auth_controller.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_auth_controller" ],
+                  [ "PrenotazioniController", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_prenotazioni_controller.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_prenotazioni_controller" ],
+                  [ "RichiesteController", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_richieste_controller.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_richieste_controller" ]
+                ] ],
                 [ "model", null, [
                   [ "exception", null, [
                     [ "AutorizzazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception" ],
@@ -48,7 +54,7 @@ var annotated_dup =
                   [ "SistemaRoomly", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly" ],
                   [ "VerificatoreSovrapposizioni", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_verificatore_sovrapposizioni.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_verificatore_sovrapposizioni" ]
                 ] ],
-                [ "App", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1_app.html", null ]
+                [ "App", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1_app.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1_app" ]
               ] ]
             ] ]
           ] ]
