@@ -1,0 +1,4 @@
+var classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception =
+[
+    [ "AutorizzazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html#a182d9b871c88d98980d333f0f2cef367", null ]
+];

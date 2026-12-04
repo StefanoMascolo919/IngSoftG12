@@ -33,3 +33,11 @@ target/
 .settings/
 .project
 .classpath
+
+.DS_Store
+.tmp.*
+
+# NetBeans
+nbproject/private/
+nbactions.xml
+nb-configuration.xml

@@ -79,4 +79,34 @@ public final class FiltroPrenotazioni {
         }
         return true; //vengono mostrate le prenotazioni che hanno superato tutti gli if precedenti
     }
+    
+    /**
+     * @brief Valuta se una richiesta soddisfa tutti i criteri attivi del filtro.
+     *
+     * Il periodo di una richiesta va dalla data di inizio alla data di termine (o alla sola data di inizio
+     * se è singola): la richiesta soddisfa il filtro sulle date se questo periodo si sovrappone all'intervallo del filtro.
+     * @param r La richiesta da verificare.
+     * @return true se la richiesta rispetta tutti i criteri impostati, false altrimenti.
+     */
+    public boolean soddisfa(RichiestaPrenotazione r) {
+        if (r == null) {
+            return false;
+        }
+        if (codiceAula != null && !codiceAula.isBlank()
+                && !codiceAula.equalsIgnoreCase(r.getAula().getCodiceIdentificativo())) {
+            return false;
+        }
+        if (codiceDocente != null && !codiceDocente.isBlank()
+                && !codiceDocente.equalsIgnoreCase(r.getDocente().getCodiceIdentificativo())) {
+            return false;
+        }
+        LocalDate fine = r.isRicorrente() ? r.getDataTermineRicorrenza() : r.getDataInizio();
+        if (dataDa != null && fine.isBefore(dataDa)) {
+            return false;
+        }
+        if (dataA != null && r.getDataInizio().isAfter(dataA)) {
+            return false;
+        }
+        return tipoAttivita == null || r.getTipoAttivita() == tipoAttivita;
+    }
 }

@@ -3,8 +3,6 @@ package it.unisa.diem.softeng.g12.roomly.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -131,31 +129,6 @@ public class RichiestaPrenotazione implements Serializable {
     }
 
     /**
-     * @brief Genera l'elenco di tutte le date coperte dalla richiesta.
-     *
-     * Se la richiesta e' singola restituisce una lista cona la sola dataInizioi;
-     * se e' ricorrente genera una data ogni 7 giorni fino a dataTermineRicorrenza compresa.
-     * 
-     * @return Lista ordintata delle date delle occorrenze.
-     */
-    public List<LocalDate> generaDataOccorrenze(){
-        List<LocalDate> date = new ArrayList<>();
-        if(dataInizio == null){     //se la data di inizio è null non si può fare nulla, lo restituisce.
-            return date;
-        }
-        if (!(isRicorrente())){     //se NON è una prenotazione riccorente, genera l'elenco di quel giorno
-            date.add(dataInizio);
-            return date;
-        }
-        LocalDate corrente = dataInizio;
-        while(!corrente.isAfter(dataTermineRicorrenza)){ //ciclo che genera l'elenco dei giorni prenotati.
-            date.add(corrente);
-            corrente = corrente.plusWeeks(1); //di settimana in settimana.
-        }
-        return date;
-    }
-
-    /**
      * @briefVerifica se la richiesta e' scaduta rispetto a un dato istante ad un dato istante temporale (RF11.d)
      * @param istante Data e ora corrente rispetto a cui valutare la scadenza.
      * @return true se la data e ora di inizio della richiesta sono già passate, altrimenti false.
@@ -174,7 +147,7 @@ public class RichiestaPrenotazione implements Serializable {
      */
     public void approva(){
         if(stato!= StatoRichiesta.IN_ATTESA){
-            throw new IllegalStateException("Impossibile approvare una richiesta nello stato" + stato);
+            throw new IllegalStateException("Impossibile approvare una richiesta nello stato " + stato);
         }
         this.stato = StatoRichiesta.APPROVATA;
     }
@@ -184,7 +157,7 @@ public class RichiestaPrenotazione implements Serializable {
      */
     public void rifiuta(){
         if(stato != StatoRichiesta.IN_ATTESA){
-            throw new IllegalStateException("Impossibile approvare una richiesta nello stato" + stato);
+            throw new IllegalStateException("Impossibile rifiutare una richiesta nello stato " + stato);
         }
         this.stato = StatoRichiesta.RIFIUTATA;
     }

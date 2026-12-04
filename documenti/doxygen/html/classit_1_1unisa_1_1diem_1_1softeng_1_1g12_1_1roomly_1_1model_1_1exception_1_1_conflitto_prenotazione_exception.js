@@ -1,0 +1,5 @@
+var classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception =
+[
+    [ "ConflittoPrenotazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html#a22362e1a74e2115d96f498b3dbcb5950", null ],
+    [ "getConflitti", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html#a39540b0d3dab71d5e3d682415efcdeab", null ]
+];

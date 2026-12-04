@@ -1,0 +1,4 @@
+var interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_prenotazioni =
+[
+    [ "esporta", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_prenotazioni.html#af03a2da089ee694acfaeddda22114fc7", null ]
+];

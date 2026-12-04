@@ -1,5 +1,6 @@
 package it.unisa.diem.softeng.g12.roomly.service;
 
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.Docente;
 import it.unisa.diem.softeng.g12.roomly.model.exception.DuplicatoException;

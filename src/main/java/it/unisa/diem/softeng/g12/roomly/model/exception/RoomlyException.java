@@ -5,6 +5,8 @@ package it.unisa.diem.softeng.g12.roomly.model.exception;
  * I servizi lanciano le sottoclassi; i controller le propagano alla view, che mostra il messaggio all'utente (RNF01).
  */
 public class RoomlyException extends Exception{
+    private static final long serialVersionUID = 1L;
+    
     /**
      * @brief Crea una nuova eccezione con un messaggio descrittivo.
      * @param message Descrizione dell'errrore da mostrare.

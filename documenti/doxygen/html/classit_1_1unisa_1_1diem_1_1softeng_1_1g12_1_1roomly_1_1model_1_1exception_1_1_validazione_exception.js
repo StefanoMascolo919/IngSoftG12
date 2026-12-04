@@ -1,0 +1,4 @@
+var classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception =
+[
+    [ "ValidazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html#a491e79fdb8780bb53e3bc99378a873be", null ]
+];

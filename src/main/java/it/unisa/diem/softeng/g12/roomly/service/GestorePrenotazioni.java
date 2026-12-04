@@ -39,14 +39,14 @@ public class GestorePrenotazioni {
      * @param denominazione Nome o descrizione dell'attivita'.
      * @param data Data della prenotazione (non passata).
      * @param fascia Fascia oraria richiesta.
-     * @param oggi Data corrente di riferimento.
+     * @param adesso Data e ora correnti: data e ora di inizio non possono essere già passate (RF05.x.3).
      * @return La Prenotazione confermata e aggiunta in archivio.
      * @throws ValidazioneException Se i campi sono invalidi o la data e' nel passato.
      * @throws ConflittoPrenotazioneException Se l'aula non e' disponibile o esistono conflitti su aula/docente.
      */
     public Prenotazione inserisciSingola(
             Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione,
-            LocalDate data, FasciaOraria fascia, LocalDate oggi)
+            LocalDate data, FasciaOraria fascia, LocalDateTime adesso)
             throws ValidazioneException, ConflittoPrenotazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -60,49 +60,77 @@ public class GestorePrenotazioni {
      * @param dataInizio Data della prima occorrenza (non passata).
      * @param dataTermine Data di fine ricorrenza compresa.
      * @param fascia Fascia oraria richiesta.
-     * @param oggi Data corrente di riferimento.
+     * @param adesso Data e ora correnti: data e ora di inizio non possono essere già passate (RF05.x.3).
      * @return Lista delle prenotazioni confermate appartenenti alla stessa serie.
      * @throws ValidazioneException Se i parametri o le date non sono validi.
      * @throws ConflittoPrenotazioneException Se almeno una data della serie presenta conflitti.
      */
     public List<Prenotazione> inserisciRicorrente(
             Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione,
-            LocalDate dataInizio, LocalDate dataTermine, FasciaOraria fascia, LocalDate oggi)
+            LocalDate dataInizio, LocalDate dataTermine, FasciaOraria fascia, LocalDateTime adesso)
             throws ValidazioneException, ConflittoPrenotazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
-     * @brief Modifica una prenotazione singola oppure una prenotazione e le successive della stessa serie (RF12).
-     * @param idPrenotazione ID della prenotazione di partenza.
+     * @brief Modifica una sola occorrenza, anche se fa parte di una serie (RF12).
+     * @param idPrenotazione ID della prenotazione da modificare.
      * @param nuovaAula Nuova aula assegnata.
      * @param nuovoDocente Nuovo docente responsabile.
-     * @param nuovoTipo Nuova tipologia di attivita'.
+     * @param nuovoTipo Nuova tipologia di attività.
      * @param nuovaDenominazione Nuova denominazione.
-     * @param nuovaData Nuova data (per la serie, sposta le occorrenze mantenendo la cadenza settimanale).
+     * @param nuovaData Nuova data.
      * @param nuovaFascia Nuova fascia oraria.
-     * @param includiSuccessive true per applicare la modifica anche alle occorrenze successive della serie.
-     * @param oggi Data corrente di riferimento.
-     * @return Lista delle prenotazioni aggiornate.
+     * @param adesso Data e ora correnti: la nuova data e ora di inizio non possono essere passate.
+     * @return La prenotazione modificata.
      * @throws ValidazioneException Se la prenotazione non esiste o i nuovi dati non sono validi.
-     * @throws ConflittoPrenotazioneException Se la modifica genera conflitti su una o piu' date.
+     * @throws ConflittoPrenotazioneException Se la modifica crea un conflitto (RF06).
      */
-    public List<Prenotazione> modifica(
+    public Prenotazione modificaOccorrenza(
             String idPrenotazione, Aula nuovaAula, Docente nuovoDocente, TipoAttivita nuovoTipo,
-            String nuovaDenominazione, LocalDate nuovaData, FasciaOraria nuovaFascia,
-            boolean includiSuccessive, LocalDate oggi)
+            String nuovaDenominazione, LocalDate nuovaData, FasciaOraria nuovaFascia, LocalDateTime adesso)
             throws ValidazioneException, ConflittoPrenotazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
-     * @brief Cancella una singola prenotazione oppure la prenotazione e le successive della serie (RF05.c, RF05.d).
-     * @param idPrenotazione ID della prenotazione da cancellare.
-     * @param includiSuccessive true per rimuovere anche tutte le occorrenze successive con lo stesso idSerie.
-     * @return Numero di prenotazioni effettivamente rimosse.
-     * @throws ValidazioneException Se la prenotazione non e' presente in archivio.
+     * @brief Modifica tutte le occorrenze future della serie a cui appartiene la prenotazione (RF12).
+     *
+     * Le date delle occorrenze restano invariate; cambiano aula, docente, attività e fascia oraria.
+     * @param idPrenotazione ID di un'occorrenza della serie.
+     * @param nuovaAula Nuova aula assegnata.
+     * @param nuovoDocente Nuovo docente responsabile.
+     * @param nuovoTipo Nuova tipologia di attività.
+     * @param nuovaDenominazione Nuova denominazione.
+     * @param nuovaFascia Nuova fascia oraria.
+     * @param adesso Data e ora correnti: le occorrenze già passate non vengono modificate.
+     * @return Le occorrenze modificate.
+     * @throws ValidazioneException Se la prenotazione non esiste o non fa parte di una serie.
+     * @throws ConflittoPrenotazioneException Se almeno un'occorrenza sarebbe in conflitto.
      */
-    public int cancella(String idPrenotazione, boolean includiSuccessive) throws ValidazioneException {
+    public List<Prenotazione> modificaSerieFutura(
+            String idPrenotazione, Aula nuovaAula, Docente nuovoDocente, TipoAttivita nuovoTipo,
+            String nuovaDenominazione, FasciaOraria nuovaFascia, LocalDateTime adesso)
+            throws ValidazioneException, ConflittoPrenotazioneException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Cancella una sola prenotazione, anche se fa parte di una serie (RF05.c).
+     * @param idPrenotazione ID della prenotazione da cancellare.
+     * @throws ValidazioneException Se la prenotazione non è presente in archivio.
+     */
+    public void cancellaOccorrenza(String idPrenotazione) throws ValidazioneException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Cancella tutte le occorrenze future della serie a cui appartiene la prenotazione (RF05.d).
+     * @param idPrenotazione ID di un'occorrenza della serie.
+     * @param adesso Data e ora correnti: le occorrenze già passate restano nello storico.
+     * @throws ValidazioneException Se la prenotazione non esiste o non fa parte di una serie.
+     */
+    public void cancellaSerieFutura(String idPrenotazione, LocalDateTime adesso) throws ValidazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -137,65 +165,22 @@ public class GestorePrenotazioni {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-    /**
-     * @brief Conta le prenotazioni future associate a un docente (per conferma pre-cancellazione, RF01.c).
-     * @param codiceDocente Codice identificativo del docente.
-     * @param istante Istante temporale di riferimento.
-     * @return Numero di prenotazioni future coinvolte.
+     /**
+     * @brief Restituisce le prenotazioni future che soddisfano un filtro (cascate di RF01.c, RF03.c, RF14.a).
+     * @param filtro Criteri di selezione: il docente, l'aula oppure l'aula e il periodo di indisponibilità.
+     * @param adesso Data e ora correnti: le prenotazioni già iniziate restano nello storico.
+     * @return Le prenotazioni future coinvolte, in ordine cronologico.
      */
-    public int contaFuturePerDocente(String codiceDocente, LocalDateTime istante) {
+    public List<Prenotazione> cercaFuture(FiltroPrenotazioni filtro, LocalDateTime adesso) {
         throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
-     * @brief Rimuove le sole prenotazioni future associate a un docente preservando lo storico passato (RF01.c).
-     * @param codiceDocente Codice identificativo del docente.
-     * @param istante Istante temporale di riferimento.
-     * @return Numero di prenotazioni rimosse.
+     * @brief Cancella le prenotazioni future che soddisfano un filtro (cascate di RF01.c, RF03.c, RF14.a).
+     * @param filtro Criteri di selezione, come in cercaFuture.
+     * @param adesso Data e ora correnti: le prenotazioni già iniziate restano nello storico.
      */
-    public int rimuoviFuturePerDocente(String codiceDocente, LocalDateTime istante) {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-    /**
-     * @brief Conta le prenotazioni future associate a un'aula (per conferma pre-cancellazione, RF03.c).
-     * @param codiceAula Codice identificativo dell'aula.
-     * @param istante Istante temporale di riferimento.
-     * @return Numero di prenotazioni future coinvolte.
-     */
-    public int contaFuturePerAula(String codiceAula, LocalDateTime istante) {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-    /**
-     * @brief Rimuove le sole prenotazioni future associate a un'aula preservando lo storico passato (RF03.c).
-     * @param codiceAula Codice identificativo dell'aula.
-     * @param istante Istante temporale di riferimento.
-     * @return Numero di prenotazioni rimosse.
-     */
-    public int rimuoviFuturePerAula(String codiceAula, LocalDateTime istante) {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-    /**
-     * @brief Conta le prenotazioni future che ricadono in un periodo di indisponibilita' dell'aula (RF14).
-     * @param codiceAula Codice identificativo dell'aula.
-     * @param dataRipristino Data di ripristino prevista (null se a tempo indeterminato).
-     * @param istante Istante temporale di riferimento.
-     * @return Numero di prenotazioni future coinvolte.
-     */
-    public int contaCoinvolteDaIndisponibilita(String codiceAula, LocalDate dataRipristino, LocalDateTime istante) {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-    /**
-     * @brief Rimuove le prenotazioni future che ricadono nel periodo di indisponibilita' dell'aula (RF14).
-     * @param codiceAula Codice identificativo dell'aula.
-     * @param dataRipristino Data di ripristino prevista (null se a tempo indeterminato).
-     * @param istante Istante temporale di riferimento.
-     * @return Numero di prenotazioni rimosse.
-     */
-    public int rimuoviCoinvolteDaIndisponibilita(String codiceAula, LocalDate dataRipristino, LocalDateTime istante) {
+    public void cancellaFuture(FiltroPrenotazioni filtro, LocalDateTime adesso) {
         throw new UnsupportedOperationException("Da implementare");
     }
 }

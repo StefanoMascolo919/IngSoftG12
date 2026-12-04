@@ -1,7 +1,6 @@
 package it.unisa.diem.softeng.g12.roomly.model.exception;
 
 import it.unisa.diem.softeng.g12.roomly.model.ConflittoPrenotazione;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -19,9 +18,7 @@ public class ConflittoPrenotazioneException extends RoomlyException {
      */
     public ConflittoPrenotazioneException(String message, List<ConflittoPrenotazione> conflitti){
         super(message);
-        this.conflitti = (conflitti == null)            //Se chi crea l'eccezione passa null
-            ? Collections.emptyList()                   //salva una lista vuota e non modificabile, per evitare crash di NullPointerException
-            : Collections.unmodifiableList(conflitti);  //altrimenti avvolge la lista in la sola lettura e la salva nell'eccezione this.conflitti
+        this.conflitti = (conflitti == null) ? List.of() : List.copyOf(conflitti);
     }
 
     /**

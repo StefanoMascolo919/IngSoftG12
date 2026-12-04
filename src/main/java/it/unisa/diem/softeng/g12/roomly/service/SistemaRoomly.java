@@ -1,5 +1,6 @@
 package it.unisa.diem.softeng.g12.roomly.service;
 
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.Aula;
 import it.unisa.diem.softeng.g12.roomly.model.Docente;
@@ -9,8 +10,8 @@ import it.unisa.diem.softeng.g12.roomly.model.Prenotazione;
 import it.unisa.diem.softeng.g12.roomly.model.RichiestaPrenotazione;
 import it.unisa.diem.softeng.g12.roomly.model.RiepilogoImpatti;
 import it.unisa.diem.softeng.g12.roomly.model.Ruolo;
+import it.unisa.diem.softeng.g12.roomly.model.StatoAula;
 import it.unisa.diem.softeng.g12.roomly.model.TipoAttivita;
-import it.unisa.diem.softeng.g12.roomly.model.Utente;
 import it.unisa.diem.softeng.g12.roomly.model.exception.AutorizzazioneException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ConflittoPrenotazioneException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.DuplicatoException;
@@ -93,10 +94,10 @@ public class SistemaRoomly {
      * @brief Effettua il login di Operatore o Docente (RF09.b).
      * @param email E-mail istituzionale.
      * @param password Password in chiaro.
-     * @return L'Utente autenticato.
+     * @return Il ruolo dell'Utente autenticato.
      * @throws AutorizzazioneException Se le credenziali non sono corrette.
      */
-    public Utente login(String email, String password) throws AutorizzazioneException {
+    public Ruolo login(String email, String password) throws AutorizzazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -108,23 +109,15 @@ public class SistemaRoomly {
     }
 
     /**
-     * @brief Consente al Docente loggato di cambiare la propria password salvando l'archivio (RF09.e).
+     * @brief Consente al Docente o all'Operatore loggato di cambiare la propria password salvando poi l'archivio (RF09.e).
      * @param passwordAttuale Password corrente.
      * @param nuovaPassword Nuova password scelta.
-     * @throws AutorizzazioneException Se l'utente corrente non e' un Docente o la password attuale e' errata.
-     * @throws ValidazioneException Se la nuova password non e' valida.
+     * @throws AutorizzazioneException Se nessun utente è autenticato o la password attuale è errata.
+     * @throws ValidazioneException Se la nuova password non è valida.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
-    public void cambiaPasswordDocente(String passwordAttuale, String nuovaPassword)
+    public void cambiaPassword(String passwordAttuale, String nuovaPassword)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-    /**
-     * @brief Restituisce l'utente attualmente autenticato (null se Studente ospite).
-     * @return Utente corrente o null.
-     */
-    public Utente getUtenteCorrente() {
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -180,7 +173,7 @@ public class SistemaRoomly {
      * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
      * @throws ValidazioneException Se il docente non esiste.
      */
-    public RiepilogoImpatti calcolaImpattiCancellazioneDocente(String codice)
+    public RiepilogoImpatti calcolaImpattiDocente(String codice)
             throws AutorizzazioneException, ValidazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -224,13 +217,15 @@ public class SistemaRoomly {
      * @param piano Piano.
      * @param capienza Capienza massima.
      * @param note Note o dotazioni tecniche facoltative.
+     * @param stato Stato iniziale scelto dall'Operatore (RF03.x.5).
+     * @param dataRipristino Data di ripristino se lo stato é NON_DISPONIBILE, altrimenti null (RF03.x.6).
      * @return L'Aula creata.
      * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
      * @throws ValidazioneException Se i dati non sono validi.
      * @throws DuplicatoException Se esiste gia' un'aula con lo stesso codice.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
-    public Aula inserisciAula(String codice, String nome, String edificio, String piano, int capienza, String note)
+    public Aula inserisciAula(String codice, String nome, String edificio, String piano, int capienza, String note, StatoAula stato, LocalDate dataRipristino)
             throws AutorizzazioneException, ValidazioneException, DuplicatoException, PersistenzaException {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -260,7 +255,7 @@ public class SistemaRoomly {
      * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
      * @throws ValidazioneException Se l'aula non esiste.
      */
-    public RiepilogoImpatti calcolaImpattiCancellazioneAula(String codice)
+    public RiepilogoImpatti calcolaImpattiAula(String codice)
             throws AutorizzazioneException, ValidazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -285,7 +280,7 @@ public class SistemaRoomly {
      * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
      * @throws ValidazioneException Se l'aula non esiste o la data e' invalida.
      */
-    public RiepilogoImpatti calcolaImpattiIndisponibilitaAula(String codice, LocalDate dataRipristino)
+    public RiepilogoImpatti calcolaImpattiIndisponibilita(String codice, LocalDate dataRipristino)
             throws AutorizzazioneException, ValidazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -379,39 +374,68 @@ public class SistemaRoomly {
     }
 
     /**
-     * @brief Modifica una prenotazione singola o una serie a partire da questa occorrenza (solo Operatore, RF12).
+     * @brief Modifica una sola occorrenza (solo Operatore) e salva l'archivio (RF12).
      * @param idPrenotazione ID della prenotazione.
-     * @param nuovoCodiceAula Nuovo codice aula.
-     * @param nuovoCodiceDocente Nuovo codice docente.
-     * @param nuovoTipo Nuova tipologia di attivita'.
+     * @param nuovoCodiceAula Codice della nuova aula.
+     * @param nuovoCodiceDocente Codice del nuovo docente.
+     * @param nuovoTipo Nuova tipologia di attività.
      * @param nuovaDenominazione Nuova denominazione.
      * @param nuovaData Nuova data.
      * @param nuovaFascia Nuova fascia oraria.
-     * @param includiSuccessive true per modificare anche le occorrenze successive della serie.
-     * @return Lista delle prenotazioni modificate.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @return La prenotazione modificata.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se la prenotazione o i nuovi dati non sono validi.
      * @throws ConflittoPrenotazioneException Se la modifica causa conflitti.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
-    public List<Prenotazione> modificaPrenotazione(
+    public Prenotazione modificaOccorrenza(
             String idPrenotazione, String nuovoCodiceAula, String nuovoCodiceDocente,
-            TipoAttivita nuovoTipo, String nuovaDenominazione, LocalDate nuovaData,
-            FasciaOraria nuovaFascia, boolean includiSuccessive)
+            TipoAttivita nuovoTipo, String nuovaDenominazione, LocalDate nuovaData, FasciaOraria nuovaFascia)
             throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
         throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
-     * @brief Cancella una prenotazione singola o le occorrenze future della serie (solo Operatore) e salva (RF05.c-d).
+     * @brief Modifica tutte le occorrenze future di una serie (solo Operatore) e salva l'archivio (RF12).
+     * @param idPrenotazione ID di un'occorrenza della serie.
+     * @param nuovoCodiceAula Codice della nuova aula.
+     * @param nuovoCodiceDocente Codice del nuovo docente.
+     * @param nuovoTipo Nuova tipologia di attività.
+     * @param nuovaDenominazione Nuova denominazione.
+     * @param nuovaFascia Nuova fascia oraria.
+     * @return Le occorrenze modificate.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
+     * @throws ValidazioneException Se la prenotazione non esiste o non fa parte di una serie.
+     * @throws ConflittoPrenotazioneException Se almeno un'occorrenza sarebbe in conflitto.
+     * @throws PersistenzaException Se il salvataggio fallisce.
+     */
+    public List<Prenotazione> modificaSerieFutura(
+            String idPrenotazione, String nuovoCodiceAula, String nuovoCodiceDocente,
+            TipoAttivita nuovoTipo, String nuovaDenominazione, FasciaOraria nuovaFascia)
+            throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Cancella una sola prenotazione (solo Operatore) e salva l'archivio (RF05.c).
      * @param idPrenotazione ID della prenotazione.
-     * @param includiSuccessive true per cancellare anche le occorrenze successive della serie.
-     * @return Numero di prenotazioni cancellate.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se la prenotazione non esiste.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
-    public int cancellaPrenotazione(String idPrenotazione, boolean includiSuccessive)
+    public void cancellaOccorrenza(String idPrenotazione)
+            throws AutorizzazioneException, ValidazioneException, PersistenzaException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Cancella tutte le occorrenze future di una serie (solo Operatore) e salva l'archivio (RF05.d).
+     * @param idPrenotazione ID di un'occorrenza della serie.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
+     * @throws ValidazioneException Se la prenotazione non esiste o non fa parte di una serie.
+     * @throws PersistenzaException Se il salvataggio fallisce.
+     */
+    public void cancellaSerieFutura(String idPrenotazione)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -439,11 +463,12 @@ public class SistemaRoomly {
     }
 
     /**
-     * @brief Esporta l'elenco completo delle prenotazioni in formato CSV (RF15).
+     * @brief Esporta l'elenco completo delle prenotazioni in formato CSV (solo Operatore, RF15).
      * @param destinazione Percorso del file CSV di destinazione.
+     * @throws AutorizzazioneException Se il ruolo corrente non è Operatore.
      * @throws PersistenzaException Se si verifica un errore durante la scrittura del file.
      */
-    public void esportaPrenotazioniCSV(Path destinazione) throws PersistenzaException {
+    public void esportaPrenotazioniCSV(Path destinazione) throws AutorizzazioneException, PersistenzaException {
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -463,7 +488,7 @@ public class SistemaRoomly {
      * @throws ConflittoPrenotazioneException Se esistono conflitti orari o aula non disponibile.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
-    public RichiestaPrenotazione inviaRichiestaPrenotazione(
+    public RichiestaPrenotazione inviaRichiesta(
             String codiceAula, TipoAttivita tipoAttivita, String denominazione,
             LocalDate dataInizio, LocalDate dataTermineRicorrenza, FasciaOraria fascia)
             throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
@@ -510,7 +535,7 @@ public class SistemaRoomly {
      * @return Lista delle richieste del Docente loggato.
      * @throws AutorizzazioneException Se l'utente corrente non e' un Docente autenticato.
      */
-    public List<RichiestaPrenotazione> elencaRichiesteDocenteCorrente() throws AutorizzazioneException {
+    public List<RichiestaPrenotazione> elencaRichiesteDocente() throws AutorizzazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
 }

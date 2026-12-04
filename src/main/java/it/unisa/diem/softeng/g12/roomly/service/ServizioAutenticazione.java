@@ -1,5 +1,6 @@
 package it.unisa.diem.softeng.g12.roomly.service;
 
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.Docente;
 import it.unisa.diem.softeng.g12.roomly.model.Operatore;
@@ -42,12 +43,12 @@ public class ServizioAutenticazione {
      * @brief Crea l'unico account Operatore al primo avvio dell'applicazione (RF09.d).
      * @param email E-mail istituzionale dell'Operatore.
      * @param password Password scelta in chiaro (verra' salvata come hash).
-     * @throws ValidazioneException Se e-mail o password non sono valide.
-     * @throws AutorizzazioneException Se un account Operatore esiste gia'.
+     * @throws ValidazioneException Se e-mail o password non sono valide
+     * @throws AutorizzazioneException Se un account Operatore esiste già.
      */
-    public void creaOperatoreIniziale(String email, String password)
-            throws ValidazioneException, AutorizzazioneException {
-        if (esisteOperatore()) {
+    public void creaOperatoreIniziale(String email, String password) 
+    throws ValidazioneException, AutorizzazioneException {
+        if(esisteOperatore()){
             throw new AutorizzazioneException("L'account Operatore esiste già.");
         }
         String emailValida = ValidatoreEmail.normalizzaEValida(email);
