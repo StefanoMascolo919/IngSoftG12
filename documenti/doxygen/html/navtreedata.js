@@ -31,7 +31,7 @@ var NAVTREE =
       [ "Gerarchia delle classi", "hierarchy.html", "hierarchy" ],
       [ "Membri dei composti", "functions.html", [
         [ "Tutto", "functions.html", "functions_dup" ],
-        [ "Funzioni", "functions_func.html", null ],
+        [ "Funzioni", "functions_func.html", "functions_func" ],
         [ "Variabili", "functions_vars.html", null ]
       ] ]
     ] ]
@@ -41,7 +41,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"functions_m.html"
+"classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html#a83b8b6c97e37966b520ad5b05a7b2285"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';
