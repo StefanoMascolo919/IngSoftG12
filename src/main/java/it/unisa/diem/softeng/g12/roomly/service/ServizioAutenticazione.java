@@ -48,7 +48,7 @@ public class ServizioAutenticazione {
     public void creaOperatoreIniziale(String email, String password)
             throws ValidazioneException, AutorizzazioneException {
         if (esisteOperatore()) {
-            throw new AutorizzazioneException("L'account Operatore e' gia' stato configurato.");
+            throw new AutorizzazioneException("L'account Operatore esiste già.");
         }
         String emailValida = ValidatoreEmail.normalizzaEValida(email);
 
@@ -96,10 +96,10 @@ public class ServizioAutenticazione {
     }
 
     /**
-     * @brief Consente all'utente autenticato (Docente o Operatore) di modificare la propria password (RF09.e).
-     * @param passwordAttuale Password corrente per la verifica di identita'.
-     * @param nuovaPassword Nuova password scelta dall'utente.
-     * @throws AutorizzazioneException Se nessun utente e' autenticato o la password attuale e' errata.
+     * @brief Consente al Docente o all'Operatore autenticato di modificare la propria password (RF09.e).
+     * @param passwordAttuale Password corrente per verificare l'identità.
+     * @param nuovaPassword Nuova password scelta.
+     * @throws AutorizzazioneException Se nessun utente è autenticato o la password attuale è errata.
      * @throws ValidazioneException Se la nuova password non rispetta i criteri minimi.
      */
     public void cambiaPassword(String passwordAttuale, String nuovaPassword)
@@ -115,6 +115,14 @@ public class ServizioAutenticazione {
         }
 
         utenteCorrente.setPasswordHash(hasher.hash(nuovaPassword));
+    }
+
+    /**
+     * @brief Restituisce l'utente attualmente autenticato.
+     * @return Utente loggato, oppure null se si opera come Studente ospite.
+     */
+    public Utente getUtenteCorrente() {
+        return utenteCorrente;
     }
 
     /**
