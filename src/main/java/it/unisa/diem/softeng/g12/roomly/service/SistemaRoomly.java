@@ -18,6 +18,7 @@ import it.unisa.diem.softeng.g12.roomly.model.exception.PersistenzaException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import it.unisa.diem.softeng.g12.roomly.persistence.ArchivioRepository;
 import it.unisa.diem.softeng.g12.roomly.persistence.EsportatorePrenotazioni;
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;

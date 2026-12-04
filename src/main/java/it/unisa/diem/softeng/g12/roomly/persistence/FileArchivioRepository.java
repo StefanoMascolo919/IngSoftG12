@@ -2,7 +2,15 @@ package it.unisa.diem.softeng.g12.roomly.persistence;
 
 import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.exception.PersistenzaException;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 /**
  * @brief Implementazione di ArchivioRepository basata su file locale (RF08, V01).
@@ -34,7 +42,22 @@ public class FileArchivioRepository implements ArchivioRepository{
      */
     @Override 
     public ArchivioDati carica() throws PersistenzaException{
-        throw new UnsupportedOperationException(); //da implementare
+        if (percorsoFile == null) {
+            throw new PersistenzaException("Il percorso del file di archivio non puo' essere nullo.");
+        }
+        if (!Files.exists(percorsoFile)) {
+            return new ArchivioDati();
+        }
+        try (ObjectInputStream in = new ObjectInputStream(
+                new BufferedInputStream(Files.newInputStream(percorsoFile)))) {
+            Object letto = in.readObject();
+            if (!(letto instanceof ArchivioDati)) {
+                throw new PersistenzaException("Formato del file di archivio non valido: " + percorsoFile);
+            }
+            return (ArchivioDati) letto;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new PersistenzaException("Errore durante il caricamento dell'archivio da: " + percorsoFile, e);
+        }
     }
 
     /**
@@ -44,6 +67,40 @@ public class FileArchivioRepository implements ArchivioRepository{
      */
     @Override 
     public void salva(ArchivioDati archivio) throws PersistenzaException{
-        throw new UnsupportedOperationException(); //da implementare
+        if (archivio == null) {
+            throw new PersistenzaException("Impossibile salvare un archivio nullo.");
+        }
+        if (percorsoFile == null) {
+            throw new PersistenzaException("Il percorso del file di archivio non puo' essere nullo.");
+        }
+        if (percorsoFile.getFileName() == null) {
+            throw new PersistenzaException("Il percorso del file di archivio non e' valido: " + percorsoFile);
+        }
+        Path parent = percorsoFile.getParent();
+        Path tempFile = percorsoFile.resolveSibling(percorsoFile.getFileName().toString() + ".tmp");
+
+        try {
+            if (parent != null) {
+                Files.createDirectories(parent);
+            }
+            try (ObjectOutputStream out = new ObjectOutputStream(
+                    new BufferedOutputStream(Files.newOutputStream(tempFile)))) {
+                out.writeObject(archivio);
+                out.flush();
+            }
+            try {
+                Files.move(tempFile, percorsoFile,
+                        StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(tempFile, percorsoFile, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            try {
+                Files.deleteIfExists(tempFile);
+            } catch (IOException ignored) {
+                // Ignora eventuali errori nella pulizia del file temporaneo
+            }
+            throw new PersistenzaException("Errore durante il salvataggio dell'archivio su: " + percorsoFile, e);
+        }
     }
 }

@@ -7,12 +7,14 @@ import it.unisa.diem.softeng.g12.roomly.model.Ruolo;
 import it.unisa.diem.softeng.g12.roomly.model.Utente;
 import it.unisa.diem.softeng.g12.roomly.model.exception.AutorizzazioneException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 
 /**
  * @brief Gestisce autenticazione, sessione utente e controllo dei permessi (RF09, RNF02).
  * ServizioAutenticazione
  */
 public class ServizioAutenticazione {
+
     private final ArchivioDati archivio;
     private final PasswordHasher hasher;
     private Utente utenteCorrente;
@@ -22,7 +24,7 @@ public class ServizioAutenticazione {
      * @param archivio Archivio dati contenente l'operatore e i docenti registrati.
      * @param hasher Componente per l'hashing e la verifica delle password.
      */
-    public ServizioAutenticazione(ArchivioDati archivio, PasswordHasher hasher){
+    public ServizioAutenticazione(ArchivioDati archivio, PasswordHasher hasher) {
         this.archivio = archivio;
         this.hasher = hasher;
         this.utenteCorrente = null;
@@ -33,50 +35,53 @@ public class ServizioAutenticazione {
      * @return true se l'Operatore e' stato creato, false al primo avvio.
      */
     public boolean esisteOperatore() {
-        throw new UnsupportedOperationException("Da implementare");
+        return archivio.getOperatore() != null;
     }
 
     /**
      * @brief Crea l'unico account Operatore al primo avvio dell'applicazione (RF09.d).
      * @param email E-mail istituzionale dell'Operatore.
      * @param password Password scelta in chiaro (verra' salvata come hash).
-     * @throws ValidazioneException Se e-mail o password non sono valide
-     * @throws Autorizzzione Exception Se un account Operatore esiste gia'.
+     * @throws ValidazioneException Se e-mail o password non sono valide.
+     * @throws AutorizzazioneException Se un account Operatore esiste gia'.
      */
-    public void creaOperatoreIniziale(String email, String password) 
-    throws ValidazioneException, AutorizzazioneException {
-        if(esisteOperatore()){
-            throw new UnsupportedOperationException("Da Implementare");
+    public void creaOperatoreIniziale(String email, String password)
+            throws ValidazioneException, AutorizzazioneException {
+        if (esisteOperatore()) {
+            throw new AutorizzazioneException("L'account Operatore e' gia' stato configurato.");
         }
         String emailValida = ValidatoreEmail.normalizzaEValida(email);
 
-        if (password == null || password.isBlank()){
+        if (password == null || password.isBlank()) {
             throw new ValidazioneException("La password e' obbligatoria.");
         }
         String passwordHash = hasher.hash(password);
         archivio.setOperatore(new Operatore(emailValida, passwordHash));
     }
-    
+
     /**
      * @brief Autentica un Docente o l'Operatore tramite e-mail e password (RF09.b).
      * @param email E-mail istituzionale dell'utente.
      * @param password Password in chiaro.
-     * @return L'istanza di Utente autenticata.
+     * @return Il Ruolo associato all'utente autenticato.
      * @throws AutorizzazioneException Se le credenziali non sono valide.
      */
-    public Utente login(String email, String password) throws AutorizzazioneException {
+    public Ruolo login(String email, String password) throws AutorizzazioneException {
+        if (email == null || password == null) {
+            throw new AutorizzazioneException("Credenziali non valide.");
+        }
         String emailCercata = ValidatoreEmail.normalizza(email);
 
         Operatore op = archivio.getOperatore();
-        if(op != null && op.getEmail().equals(emailCercata) && hasher.verifica(password, op.getPasswordHash())){
+        if (op != null && op.getEmail().equals(emailCercata) && hasher.verifica(password, op.getPasswordHash())) {
             this.utenteCorrente = op;
-            return op;
+            return op.getRuolo();
         }
 
-        for(Docente d: archivio.getDocenti().values()){
-            if(d.getEmail().equals(emailCercata) && hasher.verifica(password, d.getPasswordHash())){
+        for (Docente d : archivio.getDocenti().values()) {
+            if (d.getEmail().equals(emailCercata) && hasher.verifica(password, d.getPasswordHash())) {
                 this.utenteCorrente = d;
-                return d;
+                return d.getRuolo();
             }
         }
 
@@ -87,27 +92,29 @@ public class ServizioAutenticazione {
      * @brief Termina la sessione corrente e riporta l'applicazione in vista Studente (RF09.c).
      */
     public void logout() {
-        throw new UnsupportedOperationException("Da implementare");
+        this.utenteCorrente = null;
     }
 
     /**
-     * @brief Consente al Docente autenticato di modificare la propria password (RF09.e).
+     * @brief Consente all'utente autenticato (Docente o Operatore) di modificare la propria password (RF09.e).
      * @param passwordAttuale Password corrente per la verifica di identita'.
-     * @param nuovaPassword Nuova password scelta dal Docente.
-     * @throws AutorizzazioneException Se l'utente corrente non e' un Docente o la password attuale e' errata.
+     * @param nuovaPassword Nuova password scelta dall'utente.
+     * @throws AutorizzazioneException Se nessun utente e' autenticato o la password attuale e' errata.
      * @throws ValidazioneException Se la nuova password non rispetta i criteri minimi.
      */
-    public void cambiaPasswordDocente(String passwordAttuale, String nuovaPassword)
+    public void cambiaPassword(String passwordAttuale, String nuovaPassword)
             throws AutorizzazioneException, ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+        if (utenteCorrente == null) {
+            throw new AutorizzazioneException("Nessun utente autenticato.");
+        }
+        if (passwordAttuale == null || !hasher.verifica(passwordAttuale, utenteCorrente.getPasswordHash())) {
+            throw new AutorizzazioneException("La password attuale non e' corretta.");
+        }
+        if (nuovaPassword == null || nuovaPassword.isBlank()) {
+            throw new ValidazioneException("La nuova password e' obbligatoria.");
+        }
 
-    /**
-     * @brief Restituisce l'utente attualmente autenticato.
-     * @return Utente loggato, oppure null se si opera come Studente ospite.
-     */
-    public Utente getUtenteCorrente() {
-        return utenteCorrente;
+        utenteCorrente.setPasswordHash(hasher.hash(nuovaPassword));
     }
 
     /**
@@ -115,7 +122,7 @@ public class ServizioAutenticazione {
      * @return Ruolo corrente.
      */
     public Ruolo getRuoloCorrente() {
-        throw new UnsupportedOperationException("Da implementare");
+        return (utenteCorrente == null) ? Ruolo.STUDENTE : utenteCorrente.getRuolo();
     }
 
     /**
@@ -124,7 +131,9 @@ public class ServizioAutenticazione {
      * @throws AutorizzazioneException Se il ruolo corrente non corrisponde a quello atteso.
      */
     public void richiediRuolo(Ruolo ruoloAtteso) throws AutorizzazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (getRuoloCorrente() != ruoloAtteso) {
+            throw new AutorizzazioneException("Operazione non consentita per il ruolo corrente: " + getRuoloCorrente());
+        }
     }
 
     /**
@@ -133,7 +142,9 @@ public class ServizioAutenticazione {
      * @throws AutorizzazioneException Se non e' autenticato alcun Docente.
      */
     public Docente richiediDocenteCorrente() throws AutorizzazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (!(utenteCorrente instanceof Docente)) {
+            throw new AutorizzazioneException("Operazione riservata ai Docenti autenticati.");
+        }
+        return (Docente) utenteCorrente;
     }
-    
 }

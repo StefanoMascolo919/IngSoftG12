@@ -4,6 +4,7 @@ import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.Docente;
 import it.unisa.diem.softeng.g12.roomly.model.exception.DuplicatoException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import java.util.List;
 
 /**
@@ -17,7 +18,7 @@ public class GestoreDocenti {
     /**
      * @brief Inizializza il gestore dei docenti.
      * @param archivio Archivio dei dati condiviso dal sistema.
-     * @param Hasher Componente per l'hashsing della password provvisoria (RNF02).
+     * @param hasher Componente per l'hashsing della password provvisoria (RNF02).
      */
     public GestoreDocenti(ArchivioDati archivio, PasswordHasher hasher){
         this.archivio = archivio;
