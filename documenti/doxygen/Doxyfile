@@ -1,0 +1,34 @@
+# Doxyfile di ROOMLY - Gruppo 12
+# Genera la documentazione HTML delle interfacce pubbliche in documenti/doxygen/html.
+# Uso: dalla cartella documenti/doxygen eseguire "doxygen Doxyfile".
+
+PROJECT_NAME           = "ROOMLY"
+PROJECT_BRIEF          = "Gestione e prenotazione delle aule universitarie"
+PROJECT_NUMBER         = 1.0
+OUTPUT_DIRECTORY       = .
+OUTPUT_LANGUAGE        = Italian
+CREATE_SUBDIRS         = NO
+
+INPUT                  = ../../src/main/java
+FILE_PATTERNS          = *.java
+RECURSIVE              = YES
+INPUT_ENCODING         = UTF-8
+
+OPTIMIZE_OUTPUT_JAVA   = YES
+JAVADOC_AUTOBRIEF      = YES
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_PACKAGE        = NO
+EXTRACT_STATIC         = YES
+HIDE_UNDOC_MEMBERS     = NO
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = YES
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+
+HAVE_DOT               = NO
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = NO
+UML_LOOK               = YES

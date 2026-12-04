@@ -1,12 +1,14 @@
 package it.unisa.diem.softeng.g12.roomly.model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
  * @brief Descrive in modo immutabile un singolo conflitto rilevato durante la verifica (RF06).
  * ConflittoPrenotazione
  */
-public final class ConflittoPrenotazione {
+public final class ConflittoPrenotazione implements Serializable {
+    private static final long serialVersionUID = 1L;
     private final LocalDate data;
     private final String motivo;
     private final Prenotazione prenotazioneInConflitto;
@@ -43,7 +45,7 @@ public final class ConflittoPrenotazione {
      * @brief Restituisce l'eventuale prenotazione esistente in conflitto.
      * @return Prenotazione in conflitto, oppure null se il blocco dipende dall'indisponibilita' dell'aula.
      */
-    public Prenotazione getPrenotazioneInConflitto() {
+    public Prenotazione getPrenotazione() {
         return prenotazioneInConflitto;
     }
     

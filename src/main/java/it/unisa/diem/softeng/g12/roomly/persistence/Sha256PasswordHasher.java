@@ -1,4 +1,6 @@
-package it.unisa.diem.softeng.g12.roomly.service;
+package it.unisa.diem.softeng.g12.roomly.persistence;
+
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 
 /**
  * @brief Implementazione di PasswordHaser basata sull'algoritmo SHA-256 con salt (RNF02).

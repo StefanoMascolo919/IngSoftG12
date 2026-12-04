@@ -1,0 +1,24 @@
+var NAVTREEINDEX1 =
+{
+"functions_m.html":[0,3,0,9],
+"functions_n.html":[0,3,0,10],
+"functions_o.html":[0,3,0,11],
+"functions_p.html":[0,3,0,12],
+"functions_r.html":[0,3,0,13],
+"functions_s.html":[0,3,0,14],
+"functions_t.html":[0,3,0,15],
+"functions_u.html":[0,3,0,16],
+"functions_v.html":[0,3,0,17],
+"functions_vars.html":[0,3,2],
+"hierarchy.html":[0,2],
+"index.html":[],
+"interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html":[0,0,0,0,0,0,0,0,1,0],
+"interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html#a28b2fca751abc78990b405c64c005dea":[0,0,0,0,0,0,0,0,1,0,0],
+"interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html#a4e7cb5baa9701500da078814224f7d28":[0,0,0,0,0,0,0,0,1,0,1],
+"interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_prenotazioni.html":[0,0,0,0,0,0,0,0,1,2],
+"interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_prenotazioni.html#af03a2da089ee694acfaeddda22114fc7":[0,0,0,0,0,0,0,0,1,2,0],
+"interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_password_hasher.html":[0,0,0,0,0,0,0,0,1,4],
+"interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_password_hasher.html#aad4f103c53dabd47a0836430f39941bb":[0,0,0,0,0,0,0,0,1,4,1],
+"interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_password_hasher.html#ac25510fc8d2331508daf49757dbb5322":[0,0,0,0,0,0,0,0,1,4,0],
+"pages.html":[]
+};

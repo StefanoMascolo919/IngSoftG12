@@ -189,10 +189,11 @@ public class Aula implements Serializable {
      */
     public boolean aggiornaStatoSeScaduto(LocalDate dataCorrente){
         if(stato == StatoAula.NON_DISPONIBILE && dataRipristino!=null && dataCorrente!=null
-            && !dataCorrente.isBefore(dataRipristino)) {
-                return true;
-            }
-            return false;
+                && !dataCorrente.isBefore(dataRipristino)) {
+            ripristinaDisponibilita();
+            return true;
+        }
+        return false;
     }
 
     @Override 

@@ -1,0 +1,82 @@
+package it.unisa.diem.softeng.g12.roomly.controller;
+
+import it.unisa.diem.softeng.g12.roomly.model.FasciaOraria;
+import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * @brief Conversione e controllo del formato dei campi inseriti nella GUI.
+ *
+ * Classe di supporto dei controller: raccoglie in un solo punto la lettura di
+ * date (gg/mm/aaaa), ore (hh:mm) e numeri, così i controller non ripetono lo
+ * stesso codice. Un campo nel formato sbagliato produce una ValidazioneException
+ * con il nome del campo (RNF01).
+ */
+final class FormatoCampi {
+
+    /** Formato delle date mostrate e inserite nella GUI. */
+    static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    /** Formato delle ore mostrate e inserite nella GUI. */
+    static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm");
+
+    private FormatoCampi() {
+    }
+
+    /**
+     * @brief Legge una data obbligatoria.
+     * @param testo testo inserito
+     * @param campo nome del campo, per il messaggio di errore
+     * @return la data letta
+     * @throws ValidazioneException se il campo è vuoto o non è nel formato gg/mm/aaaa
+     */
+    static LocalDate data(String testo, String campo) throws ValidazioneException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Legge una data facoltativa.
+     * @param testo testo inserito, eventualmente vuoto
+     * @param campo nome del campo, per il messaggio di errore
+     * @return la data letta, oppure null se il campo è vuoto
+     * @throws ValidazioneException se il campo non è vuoto e non è nel formato gg/mm/aaaa
+     */
+    static LocalDate dataFacoltativa(String testo, String campo) throws ValidazioneException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Legge un'ora obbligatoria.
+     * @param testo testo inserito
+     * @param campo nome del campo, per il messaggio di errore
+     * @return l'ora letta
+     * @throws ValidazioneException se il campo è vuoto o non è nel formato hh:mm
+     */
+    static LocalTime ora(String testo, String campo) throws ValidazioneException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Legge ora di inizio e ora di fine e crea la fascia oraria.
+     * @param inizio testo dell'ora di inizio
+     * @param fine testo dell'ora di fine
+     * @return la fascia oraria
+     * @throws ValidazioneException se un'ora non è valida o l'inizio non precede la fine
+     */
+    static FasciaOraria fascia(String inizio, String fine) throws ValidazioneException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Legge un numero intero non negativo, ad esempio una capienza.
+     * @param testo testo inserito; vuoto vale 0
+     * @param campo nome del campo, per il messaggio di errore
+     * @return il numero letto
+     * @throws ValidazioneException se il testo non è un numero intero non negativo
+     */
+    static int intero(String testo, String campo) throws ValidazioneException {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+}

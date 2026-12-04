@@ -1,5 +1,6 @@
 package it.unisa.diem.softeng.g12.roomly.service;
 
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.Docente;
 import it.unisa.diem.softeng.g12.roomly.model.Operatore;
@@ -33,7 +34,7 @@ public class ServizioAutenticazione {
      * @return true se l'Operatore e' stato creato, false al primo avvio.
      */
     public boolean esisteOperatore() {
-        throw new UnsupportedOperationException("Da implementare");
+        return archivio.getOperatore() != null;
     }
 
     /**
@@ -41,12 +42,12 @@ public class ServizioAutenticazione {
      * @param email E-mail istituzionale dell'Operatore.
      * @param password Password scelta in chiaro (verra' salvata come hash).
      * @throws ValidazioneException Se e-mail o password non sono valide
-     * @throws Autorizzzione Exception Se un account Operatore esiste gia'.
+     * @throws AutorizzazioneException Se un account Operatore esiste già.
      */
     public void creaOperatoreIniziale(String email, String password) 
     throws ValidazioneException, AutorizzazioneException {
         if(esisteOperatore()){
-            throw new UnsupportedOperationException("Da Implementare");
+            throw new AutorizzazioneException("L'account Operatore esiste già.");
         }
         String emailValida = ValidatoreEmail.normalizzaEValida(email);
 
@@ -91,13 +92,13 @@ public class ServizioAutenticazione {
     }
 
     /**
-     * @brief Consente al Docente autenticato di modificare la propria password (RF09.e).
-     * @param passwordAttuale Password corrente per la verifica di identita'.
-     * @param nuovaPassword Nuova password scelta dal Docente.
-     * @throws AutorizzazioneException Se l'utente corrente non e' un Docente o la password attuale e' errata.
+     * @brief Consente al Docente o all'Operatore autenticato di modificare la propria password (RF09.e).
+     * @param passwordAttuale Password corrente per verificare l'identità.
+     * @param nuovaPassword Nuova password scelta.
+     * @throws AutorizzazioneException Se nessun utente è autenticato o la password attuale è errata.
      * @throws ValidazioneException Se la nuova password non rispetta i criteri minimi.
      */
-    public void cambiaPasswordDocente(String passwordAttuale, String nuovaPassword)
+    public void cambiaPassword(String passwordAttuale, String nuovaPassword)
             throws AutorizzazioneException, ValidazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }

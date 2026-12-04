@@ -2,6 +2,7 @@ package it.unisa.diem.softeng.g12.roomly.service;
 
 import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.Aula;
+import it.unisa.diem.softeng.g12.roomly.model.StatoAula;
 import it.unisa.diem.softeng.g12.roomly.model.exception.DuplicatoException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import java.time.LocalDate;
@@ -30,11 +31,14 @@ public class GestoreAule {
      * @param piano Piano dell'edificio.
      * @param capienza Capienza massima (strettamente positiva).
      * @param note Note o dotazioni tecniche facoltative.
+     * @param stato Stato iniziale scelto dall'Operatore (RF03.x.5).
+     * @param dataRipristino Data di ripristino se lo stato é NON_DISPONIBILE, altrimenti null (RF03.x.6).
+     * @param oggi Data corrente, per verificare che la data di ripristino non sia passata.
      * @return L'Aula appena creata.
      * @throws ValidazioneException Se i campi obbligatori non sono validi o la capienza e' minore o uguale a 0.
      * @throws DuplicatoException Se esiste gia' un'aula con lo stesso codice.
      */
-    public Aula inserisci(String codice, String nome, String edificio, String piano, int capienza, String note)
+    public Aula inserisci(String codice, String nome, String edificio, String piano, int capienza, String note, StatoAula stato, LocalDate dataRipristino, LocalDate oggi)
             throws ValidazioneException, DuplicatoException {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -109,7 +113,7 @@ public class GestoreAule {
      * @param oggi Data corrente di riferimento.
      * @return Lista delle aule.
      */
-    public List<Aula> elencaTutte(LocalDate oggi) {
+    public List<Aula> elenca(LocalDate oggi) {
         throw new UnsupportedOperationException("Da implementare");
     }
 

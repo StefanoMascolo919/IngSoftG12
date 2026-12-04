@@ -1,0 +1,4 @@
+var classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_duplicato_exception =
+[
+    [ "DuplicatoException", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_duplicato_exception.html#a55fa827d4c24b11c20ed66347b3f317f", null ]
+];

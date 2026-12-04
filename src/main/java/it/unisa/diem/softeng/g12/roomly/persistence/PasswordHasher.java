@@ -1,4 +1,4 @@
-package it.unisa.diem.softeng.g12.roomly.service;
+package it.unisa.diem.softeng.g12.roomly.persistence;
 
 /**
  * @brief Contratto astratto epr l'hashing e la verifica delle password (RNF02).
