@@ -165,7 +165,7 @@ public class GestorePrenotazioni {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-        /**
+     /**
      * @brief Restituisce le prenotazioni future che soddisfano un filtro (cascate di RF01.c, RF03.c, RF14.a).
      * @param filtro Criteri di selezione: il docente, l'aula oppure l'aula e il periodo di indisponibilità.
      * @param adesso Data e ora correnti: le prenotazioni già iniziate restano nello storico.

@@ -157,7 +157,7 @@ public class RichiestaPrenotazione implements Serializable {
      */
     public void rifiuta(){
         if(stato != StatoRichiesta.IN_ATTESA){
-            throw new IllegalStateException("Impossibile approvare una richiesta nello stato " + stato);
+            throw new IllegalStateException("Impossibile rifiutare una richiesta nello stato " + stato);
         }
         this.stato = StatoRichiesta.RIFIUTATA;
     }

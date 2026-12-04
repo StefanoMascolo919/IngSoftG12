@@ -25,7 +25,8 @@ Progetto di Ingegneria del Software, Gruppo 12.
 mvn clean compile     # compila
 mvn test              # esegue i test JUnit
 mvn javafx:run        # avvia l'applicazione
-doxygen Doxyfile      # genera la documentazione in documenti/doxygen
+cd documenti/doxygen
+doxygen Doxyfile      # genera la documentazione in documenti/doxygen/html
 ```
 
 ## Gruppo 12
