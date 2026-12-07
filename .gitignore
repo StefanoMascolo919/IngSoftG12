@@ -41,3 +41,4 @@ target/
 nbproject/private/
 nbactions.xml
 nb-configuration.xml
+/nbproject/

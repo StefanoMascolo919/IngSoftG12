@@ -6,7 +6,9 @@ import it.unisa.diem.softeng.g12.roomly.model.StatoAula;
 import it.unisa.diem.softeng.g12.roomly.model.exception.DuplicatoException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * @brief Gestisce anagrafica, ricerca e disponibilita' delle aule (RF03, RF04.a-b, RF14).
@@ -32,15 +34,51 @@ public class GestoreAule {
      * @param capienza Capienza massima (strettamente positiva).
      * @param note Note o dotazioni tecniche facoltative.
      * @param stato Stato iniziale scelto dall'Operatore (RF03.x.5).
-     * @param dataRipristino Data di ripristino se lo stato é NON_DISPONIBILE, altrimenti null (RF03.x.6).
+     * @param dataRipristino Data di ripristino se lo stato e' NON_DISPONIBILE, altrimenti null (RF03.x.6).
      * @param oggi Data corrente, per verificare che la data di ripristino non sia passata.
      * @return L'Aula appena creata.
      * @throws ValidazioneException Se i campi obbligatori non sono validi o la capienza e' minore o uguale a 0.
      * @throws DuplicatoException Se esiste gia' un'aula con lo stesso codice.
      */
-    public Aula inserisci(String codice, String nome, String edificio, String piano, int capienza, String note, StatoAula stato, LocalDate dataRipristino, LocalDate oggi)
+    public Aula inserisci(String codice, String nome, String edificio, String piano, int capienza, String note,
+            StatoAula stato, LocalDate dataRipristino, LocalDate oggi)
             throws ValidazioneException, DuplicatoException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (codice == null || codice.isBlank()) {
+            throw new ValidazioneException("Il codice identificativo dell'aula e' obbligatorio.");
+        }
+        validaCampiAula(nome, edificio, piano, capienza);
+        if (stato == null) {
+            throw new ValidazioneException("Lo stato iniziale dell'aula e' obbligatorio.");
+        }
+        if (oggi == null) {
+            throw new ValidazioneException("La data corrente di riferimento e' obbligatoria.");
+        }
+        if (stato == StatoAula.NON_DISPONIBILE && dataRipristino != null && dataRipristino.isBefore(oggi)) {
+            throw new ValidazioneException("La data di ripristino non puo' essere antecedente a oggi.");
+        }
+
+        String codicePulito = codice.trim();
+        if (archivio.getAule().containsKey(codicePulito)) {
+            throw new DuplicatoException("Esiste gia' un'aula con codice: " + codicePulito);
+        }
+
+        String notePulite = (note == null || note.isBlank()) ? "" : note.trim();
+        Aula nuova = new Aula(
+                codicePulito,
+                nome.trim(),
+                edificio.trim(),
+                piano.trim(),
+                capienza,
+                notePulite);
+
+        if (stato == StatoAula.NON_DISPONIBILE) {
+            nuova.impostaNonDisponibile(dataRipristino);
+        } else {
+            nuova.ripristinaDisponibilita();
+        }
+
+        archivio.getAule().put(codicePulito, nuova);
+        return nuova;
     }
 
     /**
@@ -56,7 +94,15 @@ public class GestoreAule {
      */
     public Aula modifica(String codice, String nome, String edificio, String piano, int capienza, String note)
             throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula aula = trovaPerCodice(codice);
+        validaCampiAula(nome, edificio, piano, capienza);
+
+        aula.setNome(nome.trim());
+        aula.setEdificio(edificio.trim());
+        aula.setPiano(piano.trim());
+        aula.setCapienza(capienza);
+        aula.setNoteDotazioni((note == null || note.isBlank()) ? "" : note.trim());
+        return aula;
     }
 
     /**
@@ -65,7 +111,8 @@ public class GestoreAule {
      * @throws ValidazioneException Se l'aula non esiste in archivio.
      */
     public void rimuovi(String codice) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula aula = trovaPerCodice(codice);
+        archivio.getAule().remove(aula.getCodiceIdentificativo());
     }
 
     /**
@@ -77,7 +124,14 @@ public class GestoreAule {
      */
     public void impostaIndisponibilita(String codice, LocalDate dataRipristino, LocalDate oggi)
             throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula aula = trovaPerCodice(codice);
+        if (oggi == null) {
+            throw new ValidazioneException("La data corrente di riferimento e' obbligatoria.");
+        }
+        if (dataRipristino != null && dataRipristino.isBefore(oggi)) {
+            throw new ValidazioneException("La data di ripristino non puo' essere antecedente a oggi.");
+        }
+        aula.impostaNonDisponibile(dataRipristino);
     }
 
     /**
@@ -86,7 +140,8 @@ public class GestoreAule {
      * @throws ValidazioneException Se l'aula non esiste in archivio.
      */
     public void ripristinaDisponibilita(String codice) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula aula = trovaPerCodice(codice);
+        aula.ripristinaDisponibilita();
     }
 
     /**
@@ -95,7 +150,16 @@ public class GestoreAule {
      * @return true se almeno un'aula ha cambiato stato, false altrimenti.
      */
     public boolean aggiornaStatoDisponibilita(LocalDate oggi) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (oggi == null) {
+            return false;
+        }
+        boolean modificataAlmenoUna = false;
+        for (Aula aula : archivio.getAule().values()) {
+            if (aula.aggiornaStatoSeScaduto(oggi)) {
+                modificataAlmenoUna = true;
+            }
+        }
+        return modificataAlmenoUna;
     }
 
     /**
@@ -105,7 +169,14 @@ public class GestoreAule {
      * @throws ValidazioneException Se l'aula non e' presente in archivio.
      */
     public Aula trovaPerCodice(String codice) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (codice == null || codice.isBlank()) {
+            throw new ValidazioneException("Il codice identificativo dell'aula e' obbligatorio.");
+        }
+        Aula trovata = archivio.getAule().get(codice.trim());
+        if (trovata == null) {
+            throw new ValidazioneException("Nessuna aula trovata con codice: " + codice.trim());
+        }
+        return trovata;
     }
 
     /**
@@ -114,7 +185,8 @@ public class GestoreAule {
      * @return Lista delle aule.
      */
     public List<Aula> elenca(LocalDate oggi) {
-        throw new UnsupportedOperationException("Da implementare");
+        aggiornaStatoDisponibilita(oggi);
+        return new ArrayList<>(archivio.getAule().values());
     }
 
     /**
@@ -125,6 +197,45 @@ public class GestoreAule {
      * @return Lista delle aule corrispondenti ai criteri.
      */
     public List<Aula> cerca(String testoNomeOCodice, Integer capienzaMinima, LocalDate oggi) {
-        throw new UnsupportedOperationException("Da implementare");
+        aggiornaStatoDisponibilita(oggi);
+
+        boolean hasTesto = testoNomeOCodice != null && !testoNomeOCodice.isBlank();
+        String filtroTesto = hasTesto ? testoNomeOCodice.trim().toLowerCase(Locale.ROOT) : "";
+
+        List<Aula> risultato = new ArrayList<>();
+        for (Aula aula : archivio.getAule().values()) {
+            if (capienzaMinima != null && aula.getCapienza() < capienzaMinima) {
+                continue;
+            }
+            if (hasTesto) {
+                String codice = aula.getCodiceIdentificativo() != null
+                        ? aula.getCodiceIdentificativo().toLowerCase(Locale.ROOT)
+                        : "";
+                String nome = aula.getNome() != null
+                        ? aula.getNome().toLowerCase(Locale.ROOT)
+                        : "";
+                if (!codice.contains(filtroTesto) && !nome.contains(filtroTesto)) {
+                    continue;
+                }
+            }
+            risultato.add(aula);
+        }
+        return risultato;
+    }
+
+    private void validaCampiAula(String nome, String edificio, String piano, int capienza)
+            throws ValidazioneException {
+        if (nome == null || nome.isBlank()) {
+            throw new ValidazioneException("Il nome dell'aula e' obbligatorio.");
+        }
+        if (edificio == null || edificio.isBlank()) {
+            throw new ValidazioneException("L'edificio dell'aula e' obbligatorio.");
+        }
+        if (piano == null || piano.isBlank()) {
+            throw new ValidazioneException("Il piano dell'aula e' obbligatorio.");
+        }
+        if (capienza <= 0) {
+            throw new ValidazioneException("La capienza dell'aula deve essere strettamente maggiore di zero.");
+        }
     }
 }
