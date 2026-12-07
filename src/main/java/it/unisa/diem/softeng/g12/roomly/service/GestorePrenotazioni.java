@@ -2,6 +2,7 @@ package it.unisa.diem.softeng.g12.roomly.service;
 
 import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.Aula;
+import it.unisa.diem.softeng.g12.roomly.model.ConflittoPrenotazione;
 import it.unisa.diem.softeng.g12.roomly.model.Docente;
 import it.unisa.diem.softeng.g12.roomly.model.FasciaOraria;
 import it.unisa.diem.softeng.g12.roomly.model.FiltroPrenotazioni;
@@ -11,10 +12,15 @@ import it.unisa.diem.softeng.g12.roomly.model.exception.ConflittoPrenotazioneExc
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 /**
- * @brief Gestisce ciclo di vita, filtraggio, ricerca aule libere e cascate delle prenotazioni (RF04.c, RF05, RF07, RF12, RF13).
+ * @brief Gestisce creazione, modifica, cancellazione e ricerca delle prenotazioni confermate (RF04, RF05, RF06, RF12, RF13).
  */
 public class GestorePrenotazioni {
 
@@ -24,7 +30,7 @@ public class GestorePrenotazioni {
     /**
      * @brief Inizializza il gestore delle prenotazioni.
      * @param archivio Archivio dati condiviso del sistema.
-     * @param verificatore Componente centralizzato per il controllo dei conflitti (RF06).
+     * @param verificatore Componente per la verifica delle sovrapposizioni temporali.
      */
     public GestorePrenotazioni(ArchivioDati archivio, VerificatoreSovrapposizioni verificatore) {
         this.archivio = archivio;
@@ -32,155 +38,346 @@ public class GestorePrenotazioni {
     }
 
     /**
-     * @brief Inserisce una prenotazione singola previa validazione e verifica sovrapposizioni (RF05.a, RF06).
-     * @param aula Aula da prenotare.
-     * @param docente Docente responsabile.
-     * @param tipoAttivita Tipologia dell'attivita'.
-     * @param denominazione Nome o descrizione dell'attivita'.
-     * @param data Data della prenotazione (non passata).
-     * @param fascia Fascia oraria richiesta.
-     * @param adesso Data e ora correnti: data e ora di inizio non possono essere già passate (RF05.x.3).
-     * @return La Prenotazione confermata e aggiunta in archivio.
-     * @throws ValidazioneException Se i campi sono invalidi o la data e' nel passato.
-     * @throws ConflittoPrenotazioneException Se l'aula non e' disponibile o esistono conflitti su aula/docente.
+     * @brief Inserisce una prenotazione singola verificando validita' dei campi e assenza di conflitti (RF05.a, RF06).
      */
     public Prenotazione inserisciSingola(
-            Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione,
-            LocalDate data, FasciaOraria fascia, LocalDateTime adesso)
+            Aula aula,
+            Docente docente,
+            TipoAttivita tipoAttivita,
+            String denominazione,
+            LocalDate data,
+            FasciaOraria fasciaOraria,
+            LocalDateTime adesso)
             throws ValidazioneException, ConflittoPrenotazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+
+        validaParametriComuni(aula, docente, tipoAttivita, denominazione, fasciaOraria, adesso);
+        if (data == null) {
+            throw new ValidazioneException("La data della prenotazione e' obbligatoria.");
+        }
+        if (LocalDateTime.of(data, fasciaOraria.getOraInizio()).isBefore(adesso)) {
+            throw new ValidazioneException("Non e' possibile inserire una prenotazione nel passato.");
+        }
+
+        List<ConflittoPrenotazione> conflitti = verificatore.verifica(
+                aula, docente, List.of(data), fasciaOraria, Collections.emptySet(), archivio.getPrenotazioni());
+        if (!conflitti.isEmpty()) {
+            throw new ConflittoPrenotazioneException("Conflitto rilevato nella prenotazione.", conflitti);
+        }
+
+        Prenotazione nuova = new Prenotazione(
+                UUID.randomUUID().toString(),
+                null,
+                aula,
+                docente,
+                tipoAttivita,
+                denominazione.trim(),
+                data,
+                fasciaOraria);
+
+        archivio.getPrenotazioni().add(nuova);
+        return nuova;
     }
 
     /**
-     * @brief Inserisce atomicamente una serie settimanale ricorrente (RF05.b, RF06).
-     * @param aula Aula da prenotare.
-     * @param docente Docente responsabile.
-     * @param tipoAttivita Tipologia dell'attivita'.
-     * @param denominazione Nome o descrizione dell'attivita'.
-     * @param dataInizio Data della prima occorrenza (non passata).
-     * @param dataTermine Data di fine ricorrenza compresa.
-     * @param fascia Fascia oraria richiesta.
-     * @param adesso Data e ora correnti: data e ora di inizio non possono essere già passate (RF05.x.3).
-     * @return Lista delle prenotazioni confermate appartenenti alla stessa serie.
-     * @throws ValidazioneException Se i parametri o le date non sono validi.
-     * @throws ConflittoPrenotazioneException Se almeno una data della serie presenta conflitti.
+     * @brief Inserisce atomicamente una serie ricorrente settimanale (RF05.b, RF06, RNF03).
      */
     public List<Prenotazione> inserisciRicorrente(
-            Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione,
-            LocalDate dataInizio, LocalDate dataTermine, FasciaOraria fascia, LocalDateTime adesso)
+            Aula aula,
+            Docente docente,
+            TipoAttivita tipoAttivita,
+            String denominazione,
+            LocalDate dataInizio,
+            LocalDate dataTermineRicorrenza,
+            FasciaOraria fasciaOraria,
+            LocalDateTime adesso)
             throws ValidazioneException, ConflittoPrenotazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+
+        validaParametriComuni(aula, docente, tipoAttivita, denominazione, fasciaOraria, adesso);
+        if (dataInizio == null || dataTermineRicorrenza == null) {
+            throw new ValidazioneException("Le date di inizio e termine ricorrenza sono obbligatorie.");
+        }
+        if (!dataTermineRicorrenza.isAfter(dataInizio)) {
+            throw new ValidazioneException("La data di termine ricorrenza deve essere successiva alla data iniziale.");
+        }
+        if (LocalDateTime.of(dataInizio, fasciaOraria.getOraInizio()).isBefore(adesso)) {
+            throw new ValidazioneException("Non e' possibile inserire una prenotazione nel passato.");
+        }
+
+        List<LocalDate> date = verificatore.generaDateRicorrenza(dataInizio, dataTermineRicorrenza);
+        List<ConflittoPrenotazione> conflitti = verificatore.verifica(
+                aula, docente, date, fasciaOraria, Collections.emptySet(), archivio.getPrenotazioni());
+        if (!conflitti.isEmpty()) {
+            throw new ConflittoPrenotazioneException("Conflitto rilevato nella serie ricorrente.", conflitti);
+        }
+
+        String idSerie = UUID.randomUUID().toString();
+        String denomPulita = denominazione.trim();
+        List<Prenotazione> create = new ArrayList<>();
+
+        for (LocalDate d : date) {
+            Prenotazione p = new Prenotazione(
+                    UUID.randomUUID().toString(),
+                    idSerie,
+                    aula,
+                    docente,
+                    tipoAttivita,
+                    denomPulita,
+                    d,
+                    fasciaOraria);
+            create.add(p);
+        }
+
+        archivio.getPrenotazioni().addAll(create);
+        return create;
     }
 
     /**
-     * @brief Modifica una sola occorrenza, anche se fa parte di una serie (RF12).
-     * @param idPrenotazione ID della prenotazione da modificare.
-     * @param nuovaAula Nuova aula assegnata.
-     * @param nuovoDocente Nuovo docente responsabile.
-     * @param nuovoTipo Nuova tipologia di attività.
-     * @param nuovaDenominazione Nuova denominazione.
-     * @param nuovaData Nuova data.
-     * @param nuovaFascia Nuova fascia oraria.
-     * @param adesso Data e ora correnti: la nuova data e ora di inizio non possono essere passate.
-     * @return La prenotazione modificata.
-     * @throws ValidazioneException Se la prenotazione non esiste o i nuovi dati non sono validi.
-     * @throws ConflittoPrenotazioneException Se la modifica crea un conflitto (RF06).
+     * @brief Modifica una singola occorrenza escludendola dal controllo conflitti (RF12, RF06).
      */
     public Prenotazione modificaOccorrenza(
-            String idPrenotazione, Aula nuovaAula, Docente nuovoDocente, TipoAttivita nuovoTipo,
-            String nuovaDenominazione, LocalDate nuovaData, FasciaOraria nuovaFascia, LocalDateTime adesso)
+            String id,
+            Aula nuovaAula,
+            Docente nuovoDocente,
+            TipoAttivita nuovoTipo,
+            String nuovaDenominazione,
+            LocalDate nuovaData,
+            FasciaOraria nuovaFascia,
+            LocalDateTime adesso)
             throws ValidazioneException, ConflittoPrenotazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+
+        Prenotazione target = trovaPerId(id);
+        validaParametriComuni(nuovaAula, nuovoDocente, nuovoTipo, nuovaDenominazione, nuovaFascia, adesso);
+        if (nuovaData == null) {
+            throw new ValidazioneException("La data della prenotazione e' obbligatoria.");
+        }
+        if (LocalDateTime.of(nuovaData, nuovaFascia.getOraInizio()).isBefore(adesso)) {
+            throw new ValidazioneException("Non e' possibile spostare una prenotazione nel passato.");
+        }
+
+        Set<String> esclusi = Set.of(target.getId());
+        List<ConflittoPrenotazione> conflitti = verificatore.verifica(
+                nuovaAula, nuovoDocente, List.of(nuovaData), nuovaFascia, esclusi, archivio.getPrenotazioni());
+        if (!conflitti.isEmpty()) {
+            throw new ConflittoPrenotazioneException("Conflitto rilevato nella modifica.", conflitti);
+        }
+
+        Prenotazione aggiornata = new Prenotazione(
+                target.getId(),
+                target.getIdSerie(),
+                nuovaAula,
+                nuovoDocente,
+                nuovoTipo,
+                nuovaDenominazione.trim(),
+                nuovaData,
+                nuovaFascia);
+
+        int idx = archivio.getPrenotazioni().indexOf(target);
+        archivio.getPrenotazioni().set(idx, aggiornata);
+        return aggiornata;
     }
 
     /**
-     * @brief Modifica tutte le occorrenze future della serie a cui appartiene la prenotazione (RF12).
-     *
-     * Le date delle occorrenze restano invariate; cambiano aula, docente, attività e fascia oraria.
-     * @param idPrenotazione ID di un'occorrenza della serie.
-     * @param nuovaAula Nuova aula assegnata.
-     * @param nuovoDocente Nuovo docente responsabile.
-     * @param nuovoTipo Nuova tipologia di attività.
-     * @param nuovaDenominazione Nuova denominazione.
-     * @param nuovaFascia Nuova fascia oraria.
-     * @param adesso Data e ora correnti: le occorrenze già passate non vengono modificate.
-     * @return Le occorrenze modificate.
-     * @throws ValidazioneException Se la prenotazione non esiste o non fa parte di una serie.
-     * @throws ConflittoPrenotazioneException Se almeno un'occorrenza sarebbe in conflitto.
+     * @brief Modifica l'occorrenza selezionata e tutte le successive future della stessa serie (RF12).
      */
     public List<Prenotazione> modificaSerieFutura(
-            String idPrenotazione, Aula nuovaAula, Docente nuovoDocente, TipoAttivita nuovoTipo,
-            String nuovaDenominazione, FasciaOraria nuovaFascia, LocalDateTime adesso)
+            String id,
+            Aula nuovaAula,
+            Docente nuovoDocente,
+            TipoAttivita nuovoTipo,
+            String nuovaDenominazione,
+            FasciaOraria nuovaFascia,
+            LocalDateTime adesso)
             throws ValidazioneException, ConflittoPrenotazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+
+        Prenotazione riferimento = trovaPerId(id);
+        if (!riferimento.isRicorrente()) {
+            return List.of(modificaOccorrenza(
+                    id, nuovaAula, nuovoDocente, nuovoTipo, nuovaDenominazione, riferimento.getData(), nuovaFascia, adesso));
+        }
+
+        validaParametriComuni(nuovaAula, nuovoDocente, nuovoTipo, nuovaDenominazione, nuovaFascia, adesso);
+
+        List<Prenotazione> daModificare = new ArrayList<>();
+        List<LocalDate> dateCoinvolte = new ArrayList<>();
+        Set<String> esclusi = new HashSet<>();
+
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (riferimento.getIdSerie().equals(p.getIdSerie())
+                    && !p.getData().isBefore(riferimento.getData())
+                    && p.isFuturaRispettoA(adesso)) {
+                daModificare.add(p);
+                dateCoinvolte.add(p.getData());
+                esclusi.add(p.getId());
+            }
+        }
+
+        if (daModificare.isEmpty()) {
+            throw new ValidazioneException("Nessuna occorrenza futura modificabile trovata per la serie.");
+        }
+
+        List<ConflittoPrenotazione> conflitti = verificatore.verifica(
+                nuovaAula, nuovoDocente, dateCoinvolte, nuovaFascia, esclusi, archivio.getPrenotazioni());
+        if (!conflitti.isEmpty()) {
+            throw new ConflittoPrenotazioneException("Conflitto rilevato nella modifica della serie.", conflitti);
+        }
+
+        String denomPulita = nuovaDenominazione.trim();
+        List<Prenotazione> aggiornate = new ArrayList<>();
+
+        for (Prenotazione vecchia : daModificare) {
+            Prenotazione nuova = new Prenotazione(
+                    vecchia.getId(),
+                    vecchia.getIdSerie(),
+                    nuovaAula,
+                    nuovoDocente,
+                    nuovoTipo,
+                    denomPulita,
+                    vecchia.getData(),
+                    nuovaFascia);
+            int idx = archivio.getPrenotazioni().indexOf(vecchia);
+            archivio.getPrenotazioni().set(idx, nuova);
+            aggiornate.add(nuova);
+        }
+
+        Collections.sort(aggiornate);
+        return aggiornate;
     }
 
     /**
-     * @brief Cancella una sola prenotazione, anche se fa parte di una serie (RF05.c).
-     * @param idPrenotazione ID della prenotazione da cancellare.
-     * @throws ValidazioneException Se la prenotazione non è presente in archivio.
+     * @brief Cancella una singola prenotazione (RF05.c).
      */
-    public void cancellaOccorrenza(String idPrenotazione) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+    public void cancellaOccorrenza(String id) throws ValidazioneException {
+        Prenotazione target = trovaPerId(id);
+        archivio.getPrenotazioni().remove(target);
     }
 
     /**
-     * @brief Cancella tutte le occorrenze future della serie a cui appartiene la prenotazione (RF05.d).
-     * @param idPrenotazione ID di un'occorrenza della serie.
-     * @param adesso Data e ora correnti: le occorrenze già passate restano nello storico.
-     * @throws ValidazioneException Se la prenotazione non esiste o non fa parte di una serie.
+     * @brief Cancella l'occorrenza selezionata e tutte le future della stessa serie preservando lo storico passato (RF05.d).
      */
-    public void cancellaSerieFutura(String idPrenotazione, LocalDateTime adesso) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+    public void cancellaSerieFutura(String id, LocalDateTime adesso) throws ValidazioneException {
+        Prenotazione riferimento = trovaPerId(id);
+        if (adesso == null) {
+            throw new ValidazioneException("L'istante corrente e' obbligatorio.");
+        }
+        if (!riferimento.isRicorrente()) {
+            archivio.getPrenotazioni().remove(riferimento);
+            return;
+        }
+
+        String idSerie = riferimento.getIdSerie();
+        LocalDate dataSoglia = riferimento.getData();
+
+        archivio.getPrenotazioni().removeIf(p ->
+                idSerie.equals(p.getIdSerie())
+                        && !p.getData().isBefore(dataSoglia)
+                        && p.isFuturaRispettoA(adesso));
     }
 
     /**
-     * @brief Restituisce tutte le prenotazioni ordinate cronologicamente (RF07.a).
-     * @return Lista ordinata di prenotazioni.
-     */
-    public List<Prenotazione> elencaTutte() {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-    /**
-     * @brief Filtra le prenotazioni secondo i criteri combinati e le ordina cronologicamente (RF07, RF13).
-     * @param filtro Criteri di filtraggio (null restituisce tutte le prenotazioni).
-     * @return Lista ordinata delle prenotazioni che soddisfano il filtro.
+     * @brief Restituisce le prenotazioni che soddisfano il filtro ordinate cronologicamente (RF07, RF13).
      */
     public List<Prenotazione> cerca(FiltroPrenotazioni filtro) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (filtro == null || filtro.soddisfa(p)) {
+                risultato.add(p);
+            }
+        }
+        Collections.sort(risultato);
+        return risultato;
     }
 
     /**
-     * @brief Trova le aule disponibili e libere in una specifica data e fascia oraria (RF04.c).
-     * @param data Giorno richiesto.
-     * @param fascia Fascia oraria richiesta.
-     * @param capienzaMinima Capienza minima richiesta (null se non filtrata).
-     * @param oggi Data corrente per verificare stati di ripristino aule.
-     * @return Lista delle aule libere che soddisfano i criteri.
-     * @throws ValidazioneException Se data o fascia sono nulle.
-     */
-    public List<Aula> cercaAuleLibere(LocalDate data, FasciaOraria fascia, Integer capienzaMinima, LocalDate oggi)
-            throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-     /**
-     * @brief Restituisce le prenotazioni future che soddisfano un filtro (cascate di RF01.c, RF03.c, RF14.a).
-     * @param filtro Criteri di selezione: il docente, l'aula oppure l'aula e il periodo di indisponibilità.
-     * @param adesso Data e ora correnti: le prenotazioni già iniziate restano nello storico.
-     * @return Le prenotazioni future coinvolte, in ordine cronologico.
+     * @brief Restituisce le prenotazioni future che soddisfano il filtro ordinate cronologicamente.
      */
     public List<Prenotazione> cercaFuture(FiltroPrenotazioni filtro, LocalDateTime adesso) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (p.isFuturaRispettoA(adesso) && (filtro == null || filtro.soddisfa(p))) {
+                risultato.add(p);
+            }
+        }
+        Collections.sort(risultato);
+        return risultato;
     }
 
     /**
-     * @brief Cancella le prenotazioni future che soddisfano un filtro (cascate di RF01.c, RF03.c, RF14.a).
-     * @param filtro Criteri di selezione, come in cercaFuture.
-     * @param adesso Data e ora correnti: le prenotazioni già iniziate restano nello storico.
+     * @brief Cancella tutte le prenotazioni future che soddisfano il filtro (usato nelle cancellazioni anagrafiche RF06.c).
      */
     public void cancellaFuture(FiltroPrenotazioni filtro, LocalDateTime adesso) {
-        throw new UnsupportedOperationException("Da implementare");
+        archivio.getPrenotazioni().removeIf(p ->
+                p.isFuturaRispettoA(adesso) && (filtro == null || filtro.soddisfa(p)));
+    }
+
+    /**
+     * @brief Restituisce le aule disponibili nella data e fascia oraria indicate, con eventuale capienza minima (RF04.c).
+     */
+    public List<Aula> cercaAuleLibere(LocalDate data, FasciaOraria fasciaOraria, Integer capienzaMinima, LocalDate oggi)
+            throws ValidazioneException {
+        if (data == null) {
+            throw new ValidazioneException("La data per la ricerca aule libere e' obbligatoria.");
+        }
+        if (fasciaOraria == null) {
+            throw new ValidazioneException("La fascia oraria per la ricerca aule libere e' obbligatoria.");
+        }
+        if (capienzaMinima != null && capienzaMinima <= 0) {
+            throw new ValidazioneException("La capienza minima deve essere strettamente maggiore di zero.");
+        }
+
+        List<Aula> libere = new ArrayList<>();
+        for (Aula aula : archivio.getAule().values()) {
+            if (oggi != null) {
+                aula.aggiornaStatoSeScaduto(oggi);
+            }
+            if (!aula.isDisponibileInData(data)) {
+                continue;
+            }
+            if (capienzaMinima != null && aula.getCapienza() < capienzaMinima) {
+                continue;
+            }
+            if (verificatore.isAulaLibera(aula, data, fasciaOraria, archivio.getPrenotazioni())) {
+                libere.add(aula);
+            }
+        }
+        return libere;
+    }
+
+    private Prenotazione trovaPerId(String id) throws ValidazioneException {
+        if (id == null || id.isBlank()) {
+            throw new ValidazioneException("L'identificativo della prenotazione e' obbligatorio.");
+        }
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (id.equals(p.getId())) {
+                return p;
+            }
+        }
+        throw new ValidazioneException("Nessuna prenotazione trovata con id: " + id);
+    }
+
+    private void validaParametriComuni(
+            Aula aula,
+            Docente docente,
+            TipoAttivita tipoAttivita,
+            String denominazione,
+            FasciaOraria fasciaOraria,
+            LocalDateTime adesso) throws ValidazioneException {
+        if (aula == null) {
+            throw new ValidazioneException("L'aula e' obbligatoria.");
+        }
+        if (docente == null) {
+            throw new ValidazioneException("Il docente responsabile e' obbligatorio.");
+        }
+        if (tipoAttivita == null) {
+            throw new ValidazioneException("Il tipo di attivita' e' obbligatorio.");
+        }
+        if (denominazione == null || denominazione.isBlank()) {
+            throw new ValidazioneException("La denominazione dell'attivita' e' obbligatoria.");
+        }
+        if (fasciaOraria == null) {
+            throw new ValidazioneException("La fascia oraria e' obbligatoria.");
+        }
+        if (adesso == null) {
+            throw new ValidazioneException("L'istante corrente e' obbligatorio.");
+        }
     }
 }
