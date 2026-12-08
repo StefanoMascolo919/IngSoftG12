@@ -101,7 +101,7 @@ public class GestoreRichieste {
     }
 
     /**
-     * @brief Approva una richiesta in attesa creando le relative prenotazioni confermate (RF11.a).
+     * @brief Approva una richiesta in attesa creando le relative prenotazioni confermate (RF11.b).
      */
     public List<Prenotazione> approva(String idRichiesta, LocalDateTime istanteCorrente)
             throws ValidazioneException, ConflittoPrenotazioneException {
@@ -147,7 +147,7 @@ public class GestoreRichieste {
     }
 
     /**
-     * @brief Rifiuta manualmente una richiesta in stato IN_ATTESA (RF11.b).
+     * @brief Rifiuta manualmente una richiesta in stato IN_ATTESA (RF11.c).
      */
     public void rifiuta(String idRichiesta) throws ValidazioneException {
         RichiestaPrenotazione richiesta = trovaPerId(idRichiesta);

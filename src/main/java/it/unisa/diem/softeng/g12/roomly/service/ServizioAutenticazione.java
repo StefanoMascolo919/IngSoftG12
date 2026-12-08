@@ -62,10 +62,10 @@ public class ServizioAutenticazione {
      * @brief Autentica un Docente o l'Operatore tramite e-mail e password (RF09.b).
      * @param email E-mail istituzionale dell'utente.
      * @param password Password in chiaro.
-     * @return Il Ruolo associato all'utente autenticato.
+     * @return L'utente autenticato (Operatore o Docente).
      * @throws AutorizzazioneException Se le credenziali non sono valide.
      */
-    public Ruolo login(String email, String password) throws AutorizzazioneException {
+    public Utente login(String email, String password) throws AutorizzazioneException {
         if (email == null || password == null) {
             throw new AutorizzazioneException("Credenziali non valide.");
         }
@@ -74,13 +74,13 @@ public class ServizioAutenticazione {
         Operatore op = archivio.getOperatore();
         if (op != null && op.getEmail().equals(emailCercata) && hasher.verifica(password, op.getPasswordHash())) {
             this.utenteCorrente = op;
-            return op.getRuolo();
+            return op;
         }
 
         for (Docente d : archivio.getDocenti().values()) {
             if (d.getEmail().equals(emailCercata) && hasher.verifica(password, d.getPasswordHash())) {
                 this.utenteCorrente = d;
-                return d.getRuolo();
+                return d;
             }
         }
 

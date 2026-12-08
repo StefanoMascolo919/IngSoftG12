@@ -16,7 +16,7 @@ import java.util.Set;
 /**
  * @brief Centralizza il controllo delle sovrapposizioni temporali e della disponibilita' aule (RF06).
  *
- * Utilizzato sia per prenotazioni singole/ricorrenti sia per le richieste dei docenti (UC06).
+ * Utilizzato sia per prenotazioni singole/ricorrenti sia per le richieste dei docenti (UC14).
  */
 public class VerificatoreSovrapposizioni {
 
