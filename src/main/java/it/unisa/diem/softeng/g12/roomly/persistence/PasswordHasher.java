@@ -1,9 +1,9 @@
 package it.unisa.diem.softeng.g12.roomly.persistence;
 
 /**
- * @brief Contratto astratto epr l'hashing e la verifica delle password (RNF02).
- * Isola l'algoritmo crittografico utilizzato, impedendo il sabataggio in chiaro delle credenziali nell'archivio.
- * PasswordHasher
+ * @brief Contratto astratto per l'hashing e la verifica delle password (RNF02).
+ *
+ * Isola l'algoritmo crittografico utilizzato, impedendo il salvataggio in chiaro delle credenziali nell'archivio.
  */
 public interface PasswordHasher {
     /**

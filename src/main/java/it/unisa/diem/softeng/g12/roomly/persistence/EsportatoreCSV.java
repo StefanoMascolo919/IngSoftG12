@@ -10,9 +10,9 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * @brief Implementazioni di EsportatorePrenotazioni in formato CSV (RF15).
- * Scrive per ogni prenotazione data, orario, aula, docente, tipo e denominazione dell'attivita'.
- * EsportatoreCSV
+ * @brief Implementazione di EsportatorePrenotazioni in formato CSV (RF15).
+ *
+ * Scrive per ogni prenotazione data, orario, aula, docente, tipo e denominazione dell'attività.
  */
 public class EsportatoreCSV implements EsportatorePrenotazioni {
 
@@ -27,10 +27,10 @@ public class EsportatoreCSV implements EsportatorePrenotazioni {
     @Override
     public void esporta(List<Prenotazione> prenotazioni, Path destinazione) throws PersistenzaException {
         if (prenotazioni == null) {
-            throw new PersistenzaException("La lista delle prenotazioni da esportare non puo' essere nulla.");
+            throw new PersistenzaException("La lista delle prenotazioni da esportare non può essere nulla.");
         }
         if (destinazione == null) {
-            throw new PersistenzaException("Il percorso di destinazione CSV non puo' essere nullo.");
+            throw new PersistenzaException("Il percorso di destinazione CSV non può essere nullo.");
         }
 
         try {
@@ -94,4 +94,4 @@ public class EsportatoreCSV implements EsportatorePrenotazioni {
         }
         return "\"" + valore.replace("\"", "\"\"") + "\"";
     }
-}
+}

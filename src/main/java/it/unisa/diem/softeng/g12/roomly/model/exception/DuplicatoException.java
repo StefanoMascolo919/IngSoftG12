@@ -4,7 +4,7 @@ package it.unisa.diem.softeng.g12.roomly.model.exception;
  * 
  * Requisiti: RF01.x.1-2, RF03.x.1.
  */
-public class DuplicatoException  extends RoomlyException{
+public class DuplicatoException extends RoomlyException{
     
     private static final long serialVersionUID = 1L;
 

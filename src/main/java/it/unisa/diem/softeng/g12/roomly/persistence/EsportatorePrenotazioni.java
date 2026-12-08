@@ -7,7 +7,6 @@ import java.util.List;
 
 /**
  * @brief Contratto astratto per l'esportazione dell'elenco delle prenotazioni (RF15).
- * EsportatorePrenotazioni
  */
 
 public interface EsportatorePrenotazioni {

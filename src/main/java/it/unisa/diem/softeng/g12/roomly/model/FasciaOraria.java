@@ -5,9 +5,9 @@ import java.io.Serializable;
 import java.time.LocalTime;
 import java.util.Objects;
 /**
- * @brief Rappresenta una fascia orario giornaliera [oraInizio, oraFine].
+ * @brief Rappresenta una fascia oraria giornaliera [oraInizio, oraFine].
  * 
- * Classe immutabile (Value Object) codivisa da Prenotazione e RIchiestaPrenotazione.
+ * Classe immutabile (Value Object) condivisa da Prenotazione e RichiestaPrenotazione.
  * Garantisce che oraInizio preceda oraFine e gestisce il controllo di sovrapposizione
  * ammettendo fasce consecutive (es. 9:00-11:00 e 11:00-13:00)
  */
@@ -20,9 +20,9 @@ public final class FasciaOraria implements Serializable, Comparable<FasciaOraria
     
     /**
      * @brief Crea una nuova fascia oraria validata
-     * @param oraInizio Orario di iniio della fascia
+     * @param oraInizio Orario di inizio della fascia
      * @param oraFine Orario di fine della fascia (successivo a oraInizio)
-     * @throws ValidazioneException se uno degli orari e' nullo o se oraInizio non precede oraFine
+     * @throws ValidazioneException se uno degli orari è nullo o se oraInizio non precede oraFine
      */
     public FasciaOraria(LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException{
         if (oraInizio == null || oraFine == null) {
@@ -51,8 +51,9 @@ public final class FasciaOraria implements Serializable, Comparable<FasciaOraria
 
     /**
      * @brief Verifica se questa fascia oraria si sovrappone a un'altra.
+     * 
      * Due fasce consecutive non sono considerate sovrapposizione
-     * @param altra :L'altra fascia oraria da confrontare
+     * @param altra L'altra fascia oraria da confrontare
      * @return true se gli intervalli si sovrappongono, false altrimenti
      */
     public boolean sovrappone(FasciaOraria altra){
@@ -75,6 +76,12 @@ public final class FasciaOraria implements Serializable, Comparable<FasciaOraria
         }
         return this.oraFine.compareTo(altra.oraFine);
     }
+    
+    /**
+     * @brief Due oggetti sono uguali se hanno lo stesso orario di inizio e di fine.
+     * @param o Oggetto da confrontare.
+     * @return true se o ha lo stesso orario di inizio e di fine, false altrimenti.
+     */
     @Override 
     public boolean equals(Object o){
         if (this == o){
@@ -86,10 +93,20 @@ public final class FasciaOraria implements Serializable, Comparable<FasciaOraria
         FasciaOraria that = (FasciaOraria) o;
         return Objects.equals(oraInizio, that.oraInizio) && Objects.equals(oraFine, that.oraFine);
     }
+    
+    /**
+     * @brief Codice hash coerente con equals, calcolato su orario di inizio e di fine.
+     * @return Il codice hash.
+     */
     @Override 
     public int hashCode() {
         return Objects.hash(oraInizio, oraFine);
     }
+    
+    /**
+     * @brief Rappresentazione testuale per i messaggi e il debug.
+     * @return Una descrizione leggibile.
+     */
     @Override
     public String toString(){
         return oraInizio + " - " + oraFine;

@@ -4,10 +4,10 @@ import java.io.Serializable;
 
 /**
  * @brief Classe astratta base per tutti gli utenti, anche quelli dotati di credenziali (Operatore e Docente),
- * che dovranno eeffettuare il login
+ * che devono effettuare il login
+ * 
  * Fattorizza e-mail istituzionale e hash della password (mai salvate in chiaro).
- * Lo Studente non eredita da questa classe perchè accede al sistema come ospite, senza login.
- * Utente
+ * Lo Studente non eredita da questa classe perché accede al sistema come ospite, senza login.
  */
 
 public abstract class Utente implements Serializable {
@@ -19,7 +19,7 @@ public abstract class Utente implements Serializable {
     /**
      * @brief Inizializza le credenziali comuni di un utente autenticato
      * @param email Indirizzo e-mail istituzionale dell'utente.
-     * @param passwordHash Impronta crittografica (hash) delle password.
+     * @param passwordHash Impronta crittografica (hash) della password.
      */
     protected Utente(String email, String passwordHash){
         this.email = email;
@@ -35,7 +35,7 @@ public abstract class Utente implements Serializable {
     }
 
     /**
-     * @brief aggiorna l'email istituzionale
+     * @brief Aggiorna l'email istituzionale.
      * @param email Nuova e-mail dell'utente.
      */
     public void setEmail(String email){
@@ -62,5 +62,5 @@ public abstract class Utente implements Serializable {
      * @brief Restituisce il ruolo associato a questo account.
      * @return Ruolo dell'utente (DOCENTE o OPERATORE)
      */
-    public abstract Ruolo getRuolo(); //serve a dire che ogni sottoclasse deve sapere il proprio ruolo: ogni figlia deve scriverlo
+    public abstract Ruolo getRuolo();
 }

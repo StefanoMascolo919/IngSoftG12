@@ -5,7 +5,6 @@ import java.util.List;
 
 /**
  * @brief Eccezione lanciata quando una prenotazione o richiesta presenta conflitti orari o aula non disponibile (RF06).
- * ConflittoPrenotazioneException
  */
 public class ConflittoPrenotazioneException extends RoomlyException {
     private static final long serialVersionUID = 1L;

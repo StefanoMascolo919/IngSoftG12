@@ -7,9 +7,9 @@ import java.util.Objects;
 
 /**
  * @brief Rappresenta una richiesta di prenotazione inviata da un docente all'operatore.
- * Nasce sempre nello stato IN_ATTESA (RF10.b) e puo' transitare in modo irreversibile nello stato
- * APPROVATA o RIUFIUTATA (STM01, RF11).
- * RichiestaPrenotazione
+ *
+ * Nasce sempre nello stato IN_ATTESA (RF10.b) e può transitare in modo irreversibile nello stato
+ * APPROVATA o RIFIUTATA (STM01, RF11).
  */
 public class RichiestaPrenotazione implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -29,11 +29,11 @@ public class RichiestaPrenotazione implements Serializable {
      * @param id Identificativo univoco della richiesta.
      * @param aula Aula richiesta.
      * @param docente Docente che invia la richiesta.
-     * @param tipoAttivita Tipologia di attivita' (LEZIONE, ESAME, SEMINARIO, ALTRO).
-     * @param denominazione Nome o descrizione dell'attivita'.
-     * @param dataInizio data della prenotazine (o prima occorrenza se ricorrente).
+     * @param tipoAttivita Tipologia di attività (LEZIONE, ESAME, SEMINARIO, ALTRO).
+     * @param denominazione Nome o descrizione dell'attività.
+     * @param dataInizio Data della prenotazione (o prima occorrenza se ricorrente).
      * @param fasciaOraria Intervallo orario richiesto.
-     * @param dataTermineRicorrenza Data di fine ricorrenza settimanale ( null se richiesta singola).
+     * @param dataTermineRicorrenza Data di fine ricorrenza settimanale (null se richiesta singola).
      */
     public RichiestaPrenotazione(String id, Aula aula, Docente docente, TipoAttivita tipoAttivita,
         String denominazione, LocalDate dataInizio, FasciaOraria fasciaOraria, LocalDate dataTermineRicorrenza){
@@ -73,7 +73,7 @@ public class RichiestaPrenotazione implements Serializable {
     }
 
     /**
-     * @brief Restituisce la tipologia di attivita' richiesta.
+     * @brief Restituisce la tipologia di attività richiesta.
      * @return TipoAttivita.
      */
     public TipoAttivita getTipoAttivita() {
@@ -81,7 +81,7 @@ public class RichiestaPrenotazione implements Serializable {
     }
 
     /**
-     * @brief Restituisce la denominazione dell'attivita'.
+     * @brief Restituisce la denominazione dell'attività.
      * @return Denominazione.
      */
     public String getDenominazione() {
@@ -106,7 +106,7 @@ public class RichiestaPrenotazione implements Serializable {
 
     /**
      * @brief Restituisce la data di termine della ricorrenza settimanale.
-     * @return Data di termine, oppure null se la richiesta e' singola.
+     * @return Data di termine, oppure null se la richiesta è singola.
      */
     public LocalDate getDataTermineRicorrenza() {
         return dataTermineRicorrenza;
@@ -122,14 +122,14 @@ public class RichiestaPrenotazione implements Serializable {
 
     /**
      * @brief Indica se la richiesta riguarda una serie settimanale ricorrente.
-     * @return true se e' ricorrente, false se e' singola.
+     * @return true se è ricorrente, false se è singola.
      */
     public boolean isRicorrente() {
         return dataTermineRicorrenza != null;
     }
 
     /**
-     * @briefVerifica se la richiesta e' scaduta rispetto a un dato istante ad un dato istante temporale (RF11.d)
+     * @brief Verifica se la richiesta è scaduta rispetto a un dato istante (RF11.d).
      * @param istante Data e ora corrente rispetto a cui valutare la scadenza.
      * @return true se la data e ora di inizio della richiesta sono già passate, altrimenti false.
      */
@@ -143,7 +143,7 @@ public class RichiestaPrenotazione implements Serializable {
 
     /**
      * @brief Transita la richiesta dallo stato IN_ATTESA allo stato APPROVATA.
-     * @throws IllegalStateException Se la richiesta non si trova piu' nello stato IN_ATTESA e si prova a modificarla nuovamente.
+     * @throws IllegalStateException Se la richiesta non si trova più nello stato IN_ATTESA e si prova a modificarla nuovamente.
      */
     public void approva(){
         if(stato!= StatoRichiesta.IN_ATTESA){
@@ -152,8 +152,8 @@ public class RichiestaPrenotazione implements Serializable {
         this.stato = StatoRichiesta.APPROVATA;
     }
     /**
-     * @brief Transita la richiesta dello stato IN_ATTESA allo stato RIUFIUTATA.
-     * @throws IllegalStateException Se la richiesta non si trova piu' nello stato IN_ATTESA e si prova a modificarla nuovamente.
+     * @brief Transita la richiesta dallo stato IN_ATTESA allo stato RIFIUTATA.
+     * @throws IllegalStateException Se la richiesta non si trova più nello stato IN_ATTESA e si prova a modificarla nuovamente.
      */
     public void rifiuta(){
         if(stato != StatoRichiesta.IN_ATTESA){
@@ -162,6 +162,11 @@ public class RichiestaPrenotazione implements Serializable {
         this.stato = StatoRichiesta.RIFIUTATA;
     }
 
+    /**
+     * @brief Due oggetti sono uguali se hanno lo stesso id.
+     * @param o Oggetto da confrontare.
+     * @return true se o ha lo stesso id, false altrimenti.
+     */
     @Override 
     public boolean equals(Object o) {
         if (this == o) {
@@ -174,11 +179,19 @@ public class RichiestaPrenotazione implements Serializable {
         return Objects.equals(id, that.id);
     }
 
+    /**
+     * @brief Codice hash coerente con equals, calcolato su id.
+     * @return Il codice hash.
+     */
     @Override
     public int hashCode() {
         return Objects.hash(id);
     }
 
+    /**
+     * @brief Rappresentazione testuale per i messaggi e il debug.
+     * @return Una descrizione leggibile.
+     */
     @Override
     public String toString() {
         return "[" + stato + "] " + dataInizio + " " + fasciaOraria

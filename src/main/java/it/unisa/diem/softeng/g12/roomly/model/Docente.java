@@ -2,10 +2,10 @@ package it.unisa.diem.softeng.g12.roomly.model;
 
 import java.util.Objects;
 /**
- * @brief Rappresenta un docente universitario registrato in ROOMLY
- * Il codice identificativo e' immutabile dopo la creazione (RF01.x.1).
- * Implementa COmprable per l'ordinamento alfabetico natuale per cognome e nome (RF02.a).
- * Docente
+ * @brief Rappresenta un docente universitario registrato in ROOMLY.
+ * 
+ * Il codice identificativo è immutabile dopo la creazione (RF01.x.1).
+ * Implementa Comparable per l'ordinamento alfabetico naturale per cognome e nome (RF02.a).
  */
 public class Docente extends Utente implements Comparable<Docente>{
     private static final long serialVersionUID= 1L;
@@ -30,7 +30,7 @@ public class Docente extends Utente implements Comparable<Docente>{
     }
 
     /**
-     * @brief Restituisce il docie identificativo univoco del docente.
+     * @brief Restituisce il codice identificativo univoco del docente.
      * @return Codice Identificativo.
      */
     public String getCodiceIdentificativo(){
@@ -96,6 +96,11 @@ public class Docente extends Utente implements Comparable<Docente>{
         return this.codiceIdentificativo.compareToIgnoreCase(altro.codiceIdentificativo);
     }
 
+    /**
+     * @brief Due oggetti sono uguali se hanno lo stesso codice identificativo.
+     * @param o Oggetto da confrontare.
+     * @return true se o ha lo stesso codice identificativo, false altrimenti.
+     */
     @Override 
     public boolean equals(Object o){
         if(this == o){
@@ -107,14 +112,22 @@ public class Docente extends Utente implements Comparable<Docente>{
         Docente that = (Docente) o;
         return Objects.equals(codiceIdentificativo, that.codiceIdentificativo);
     }
-
+    
+    /**
+     * @brief Codice hash coerente con equals, calcolato su codice identificativo.
+     * @return Il codice hash.
+     */
     @Override 
     public int hashCode(){
         return Objects.hash(codiceIdentificativo);
     }
 
+    /**
+     * @brief Rappresentazione testuale per i messaggi e il debug.
+     * @return Una descrizione leggibile.
+     */
     @Override 
     public String toString(){
-        return cognome + " " + nome + "(" + codiceIdentificativo + ")" ;
+        return cognome + " " + nome + " (" + codiceIdentificativo + ")";
     }
 }

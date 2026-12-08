@@ -4,8 +4,8 @@ import java.time.LocalDate;
 
 /**
  * @brief Parameter Object immutabile per filtrare l'elenco delle prenotazioni (RF07, RF13).
+ *
  * Tutti i criteri sono facoltativi (null o vuoto indica filtro non attivo) e combinabili in AND.
- * FiltroPrenotazioni
  */
 public final class FiltroPrenotazioni {
     private final String codiceAula;
@@ -20,7 +20,7 @@ public final class FiltroPrenotazioni {
      * @param codiceDocente Codice del docente da filtrare (null se non filtrato).
      * @param dataDa Data iniziale inclusa dell'intervallo (null se senza limite inferiore).
      * @param dataA Data finale inclusa dell'intervallo (null se senza limite superiore).
-     * @param tipoAttivita Tipo di attivita' da filtrare (null se non filtrato).
+     * @param tipoAttivita Tipo di attività da filtrare (null se non filtrato).
      */
     public FiltroPrenotazioni(String codiceAula, String codiceDocente,
         LocalDate dataDa, LocalDate dataA, TipoAttivita tipoAttivita) {
@@ -31,22 +31,42 @@ public final class FiltroPrenotazioni {
         this.tipoAttivita = tipoAttivita;
     }
 
+    /**
+     * @brief Restituisce il codice dell'aula cercata.
+     * @return Il codice dell'aula cercata, oppure null se il criterio non è impostato.
+     */
     public String getCodiceAula() {
         return codiceAula;
     }
 
+    /**
+     * @brief Restituisce il codice del docente cercato.
+     * @return Il codice del docente cercato, oppure null se il criterio non è impostato.
+     */
     public String getCodiceDocente() {
         return codiceDocente;
     }
 
+    /**
+     * @brief Restituisce la data iniziale del periodo.
+     * @return La data iniziale del periodo, oppure null se il criterio non è impostato.
+     */
     public LocalDate getDataDa() {
         return dataDa;
     }
 
+    /**
+     * @brief Restituisce la data finale del periodo.
+     * @return La data finale del periodo, oppure null se il criterio non è impostato.
+     */
     public LocalDate getDataA() {
         return dataA;
     }
 
+    /**
+     * @brief Restituisce il tipo di attività cercato.
+     * @return Il tipo di attività cercato, oppure null se il criterio non è impostato.
+     */
     public TipoAttivita getTipoAttivita() {
         return tipoAttivita;
     }
@@ -54,7 +74,7 @@ public final class FiltroPrenotazioni {
     /**
      * @brief Valuta se una prenotazione soddisfa tutti i criteri attivi del filtro.
      * @param p La prenotazione da verificare.
-     * @return true se la prenotazione rispetta tutti i criteri impostati, falsa altrimenti.
+     * @return true se la prenotazione rispetta tutti i criteri impostati, false altrimenti.
      */
     public boolean soddisfa(Prenotazione p){
         if (p == null) {
@@ -62,20 +82,20 @@ public final class FiltroPrenotazioni {
         }
         if (codiceAula != null && !codiceAula.isBlank() //filtro aula
              && !codiceAula.equalsIgnoreCase(p.getAula().getCodiceIdentificativo())){
-            return false; //verifica se é stato impostato il fitro aula, che la stringa non sia vuota, confronta il codice cercato con quello dell'aula della prenotazione, ignorando quelli diversi
+            return false; //filtro aula impostato e non vuoto: scarta le prenotazioni di un'altra aula
         }
         if (codiceDocente != null && !codiceDocente.isBlank() //filtro docente
         && !codiceDocente.equalsIgnoreCase(p.getDocente().getCodiceIdentificativo())) {
-            return false; //verifica se é stato impostato il filtro, che la stringa non sia vuota, confronta codice docente cercato con quello della prenotazione, ignorando quelli diversi
+            return false; //filtro docente impostato e non vuoto: scarta le prenotazioni di un altro docente
         }
         if (dataDa != null && p.getData().isBefore(dataDa)) { //filtro data iniziale
-            return false; //verifica se é stata scelta la data di inizio, se la data é precedente la prenotazione viene scartata
+            return false; //data iniziale impostata: scarta le prenotazioni precedenti
         }
         if (dataA != null && p.getData().isAfter(dataA)) { //filtro data finale
-            return false; //verifica se é stata scelta la data di inzizio, se la data é strettamente successiva veiene scartata.
+            return false; //data finale impostata: scarta le prenotazioni successive
         }
-        if (tipoAttivita != null && p.getTipoAttivita() != tipoAttivita) { //filtro per attivitá
-            return false; //verifica se l'utente ha selezionato una specifica attivitá, poi confronta i tipi di prenotazioni
+        if (tipoAttivita != null && p.getTipoAttivita() != tipoAttivita) { //filtro per attività
+            return false; //tipo di attività impostato: scarta le prenotazioni di un altro tipo
         }
         return true; //vengono mostrate le prenotazioni che hanno superato tutti gli if precedenti
     }

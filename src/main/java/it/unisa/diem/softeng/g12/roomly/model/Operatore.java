@@ -2,7 +2,6 @@ package it.unisa.diem.softeng.g12.roomly.model;
 
 /**
  * @brief Rappresenta l'unico account amministrativo del dipartimento (Operatore).
- * Operatore
  */
 
 public class Operatore extends Utente {
@@ -22,6 +21,7 @@ public class Operatore extends Utente {
      * @brief Restituisce il ruolo operatore
      * @return  Ruolo.OPERATORE.
      */
+    @Override
     public Ruolo getRuolo(){
         return Ruolo.OPERATORE;
     }

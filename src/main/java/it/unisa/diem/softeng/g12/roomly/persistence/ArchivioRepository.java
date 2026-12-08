@@ -4,10 +4,10 @@ import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.exception.PersistenzaException;
 
 /**
- * @brief Contratto astroatto per la persostenza dell'archivio applicativo di ROOMLY (RF08).
- * Disaccoppia i servizi di dominio dal meccanisco fiisco di lettura/scrittura su disco e consente l'iniezione
- * di implementazioni fittizie nei test JUNIT (RNF04).
- * ArchivioRepository
+ * @brief Contratto astratto per la persistenza dell'archivio applicativo di ROOMLY (RF08).
+ *
+ * Disaccoppia i servizi di dominio dal meccanismo fisico di lettura/scrittura su disco e consente l'iniezione
+ * di implementazioni fittizie nei test JUnit (RNF04).
  */
 public interface ArchivioRepository {
     /**

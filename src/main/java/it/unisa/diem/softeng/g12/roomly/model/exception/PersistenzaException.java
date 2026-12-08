@@ -1,6 +1,6 @@
 package it.unisa.diem.softeng.g12.roomly.model.exception;
 /**
- * @brief Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.
+ * @brief Segnala un errore di I/O durante il caricamento, salvataggio o esportazione.
  * 
  * Requisiti: RF08, RF15, RNF03.
  */

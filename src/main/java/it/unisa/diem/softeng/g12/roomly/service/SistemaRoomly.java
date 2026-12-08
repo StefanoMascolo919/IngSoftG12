@@ -19,7 +19,6 @@ import it.unisa.diem.softeng.g12.roomly.model.exception.PersistenzaException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import it.unisa.diem.softeng.g12.roomly.persistence.ArchivioRepository;
 import it.unisa.diem.softeng.g12.roomly.persistence.EsportatorePrenotazioni;
-import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
@@ -70,7 +69,7 @@ public class SistemaRoomly {
     // ==================== AUTENTICAZIONE E SESSIONE (RF09) ====================
 
     /**
-     * @brief Indica se l'account Operatore iniziale e' gia' stato configurato (RF09.d).
+     * @brief Indica se l'account Operatore iniziale è già stato configurato (RF09.d).
      * @return true se esiste un Operatore, false al primo avvio.
      */
     public boolean esisteOperatore() {
@@ -82,7 +81,7 @@ public class SistemaRoomly {
      * @param email E-mail istituzionale dell'Operatore.
      * @param password Password iniziale in chiaro.
      * @throws ValidazioneException Se i dati non sono validi.
-     * @throws AutorizzazioneException Se l'Operatore esiste gia'.
+     * @throws AutorizzazioneException Se l'Operatore esiste già.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
     public void creaOperatoreIniziale(String email, String password)
@@ -139,9 +138,9 @@ public class SistemaRoomly {
      * @param cognome Cognome del docente.
      * @param passwordProvvisoria Password provvisoria.
      * @return Il Docente creato.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se i dati non sono validi.
-     * @throws DuplicatoException Se codice o e-mail sono gia' presenti.
+     * @throws DuplicatoException Se codice o e-mail sono già presenti.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
     public Docente inserisciDocente(String codice, String email, String nome, String cognome, String passwordProvvisoria)
@@ -156,9 +155,9 @@ public class SistemaRoomly {
      * @param nuovoNome Nuovo nome.
      * @param nuovoCognome Nuovo cognome.
      * @return Il Docente aggiornato.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se i dati non sono validi o il docente non esiste.
-     * @throws DuplicatoException Se la nuova e-mail e' gia' in uso.
+     * @throws DuplicatoException Se la nuova e-mail è già in uso.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
     public Docente modificaDocente(String codice, String nuovaEmail, String nuovoNome, String nuovoCognome)
@@ -170,7 +169,7 @@ public class SistemaRoomly {
      * @brief Calcola il riepilogo preventivo degli impatti prima di cancellare un docente (RF01.c, RNF01).
      * @param codice Codice identificativo del docente.
      * @return RiepilogoImpatti con il numero di prenotazioni future e richieste in attesa coinvolte.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se il docente non esiste.
      */
     public RiepilogoImpatti calcolaImpattiDocente(String codice)
@@ -181,7 +180,7 @@ public class SistemaRoomly {
     /**
      * @brief Cancella un docente, rimuove le sue prenotazioni future, rifiuta le richieste in attesa e salva (RF01.c).
      * @param codice Codice identificativo del docente.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se il docente non esiste.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
@@ -218,11 +217,11 @@ public class SistemaRoomly {
      * @param capienza Capienza massima.
      * @param note Note o dotazioni tecniche facoltative.
      * @param stato Stato iniziale scelto dall'Operatore (RF03.x.5).
-     * @param dataRipristino Data di ripristino se lo stato é NON_DISPONIBILE, altrimenti null (RF03.x.6).
+     * @param dataRipristino Data di ripristino se lo stato è NON_DISPONIBILE, altrimenti null (RF03.x.6).
      * @return L'Aula creata.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se i dati non sono validi.
-     * @throws DuplicatoException Se esiste gia' un'aula con lo stesso codice.
+     * @throws DuplicatoException Se esiste già un'aula con lo stesso codice.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
     public Aula inserisciAula(String codice, String nome, String edificio, String piano, int capienza, String note, StatoAula stato, LocalDate dataRipristino)
@@ -239,7 +238,7 @@ public class SistemaRoomly {
      * @param capienza Nuova capienza.
      * @param note Nuove note o dotazioni.
      * @return L'Aula aggiornata.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se l'aula non esiste o i dati non sono validi.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
@@ -252,7 +251,7 @@ public class SistemaRoomly {
      * @brief Calcola il riepilogo preventivo degli impatti prima di cancellare un'aula (RF03.c, RNF01).
      * @param codice Codice identificativo dell'aula.
      * @return RiepilogoImpatti con prenotazioni future e richieste in attesa coinvolte.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se l'aula non esiste.
      */
     public RiepilogoImpatti calcolaImpattiAula(String codice)
@@ -263,7 +262,7 @@ public class SistemaRoomly {
     /**
      * @brief Cancella un'aula, rimuove le prenotazioni future, rifiuta le richieste in attesa e salva (RF03.c).
      * @param codice Codice identificativo dell'aula.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se l'aula non esiste.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
@@ -277,8 +276,8 @@ public class SistemaRoomly {
      * @param codice Codice identificativo dell'aula.
      * @param dataRipristino Data facoltativa di ripristino.
      * @return RiepilogoImpatti delle prenotazioni future e richieste in attesa nel periodo.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
-     * @throws ValidazioneException Se l'aula non esiste o la data e' invalida.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
+     * @throws ValidazioneException Se l'aula non esiste o la data è invalida.
      */
     public RiepilogoImpatti calcolaImpattiIndisponibilita(String codice, LocalDate dataRipristino)
             throws AutorizzazioneException, ValidazioneException {
@@ -289,8 +288,8 @@ public class SistemaRoomly {
      * @brief Imposta un'aula come NON_DISPONIBILE applicando gli effetti a cascata e salvando l'archivio (RF14.a).
      * @param codice Codice identificativo dell'aula.
      * @param dataRipristino Data facoltativa di ripristino.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
-     * @throws ValidazioneException Se l'aula non esiste o la data non e' valida.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
+     * @throws ValidazioneException Se l'aula non esiste o la data non è valida.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
     public void impostaIndisponibilitaAula(String codice, LocalDate dataRipristino)
@@ -299,9 +298,9 @@ public class SistemaRoomly {
     }
 
     /**
-     * @brief Ripristina manualmente la disponibilita' di un'aula e salva l'archivio (RF14.b).
+     * @brief Ripristina manualmente la disponibilità di un'aula e salva l'archivio (RF14.b).
      * @param codice Codice identificativo dell'aula.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se l'aula non esiste.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
@@ -334,12 +333,12 @@ public class SistemaRoomly {
      * @brief Inserisce una prenotazione singola (solo Operatore) e salva l'archivio (RF05.a).
      * @param codiceAula Codice dell'aula.
      * @param codiceDocente Codice del docente.
-     * @param tipoAttivita Tipologia di attivita'.
-     * @param denominazione Nome o descrizione dell'attivita'.
+     * @param tipoAttivita Tipologia di attività.
+     * @param denominazione Nome o descrizione dell'attività.
      * @param data Data della prenotazione.
      * @param fascia Fascia oraria.
      * @return La Prenotazione confermata.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se i dati non sono validi.
      * @throws ConflittoPrenotazioneException Se esistono conflitti orari o aula non disponibile.
      * @throws PersistenzaException Se il salvataggio fallisce.
@@ -355,13 +354,13 @@ public class SistemaRoomly {
      * @brief Inserisce una serie di prenotazioni ricorrenti settimanali (solo Operatore) e salva (RF05.b).
      * @param codiceAula Codice dell'aula.
      * @param codiceDocente Codice del docente.
-     * @param tipoAttivita Tipologia di attivita'.
-     * @param denominazione Nome o descrizione dell'attivita'.
+     * @param tipoAttivita Tipologia di attività.
+     * @param denominazione Nome o descrizione dell'attività.
      * @param dataInizio Prima data della serie.
      * @param dataTermine Data finale inclusa della serie.
      * @param fascia Fascia oraria.
      * @return Lista delle prenotazioni create.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      * @throws ValidazioneException Se i dati o le date non sono validi.
      * @throws ConflittoPrenotazioneException Se almeno una data presenta conflitti.
      * @throws PersistenzaException Se il salvataggio fallisce.
@@ -477,13 +476,13 @@ public class SistemaRoomly {
     /**
      * @brief Invia una richiesta di prenotazione per conto del Docente autenticato e salva l'archivio (RF10).
      * @param codiceAula Codice dell'aula richiesta.
-     * @param tipoAttivita Tipologia di attivita'.
-     * @param denominazione Nome o descrizione dell'attivita'.
+     * @param tipoAttivita Tipologia di attività.
+     * @param denominazione Nome o descrizione dell'attività.
      * @param dataInizio Data della prenotazione o prima occorrenza.
      * @param dataTermineRicorrenza Data di fine ricorrenza (null se richiesta singola).
      * @param fascia Fascia oraria richiesta.
      * @return La RichiestaPrenotazione creata in stato IN_ATTESA.
-     * @throws AutorizzazioneException Se l'utente corrente non e' un Docente autenticato.
+     * @throws AutorizzazioneException Se l'utente corrente non è un Docente autenticato.
      * @throws ValidazioneException Se i dati o le date non sono validi.
      * @throws ConflittoPrenotazioneException Se esistono conflitti orari o aula non disponibile.
      * @throws PersistenzaException Se il salvataggio fallisce.
@@ -496,12 +495,12 @@ public class SistemaRoomly {
     }
 
     /**
-     * @brief Approva una richiesta in attesa (solo Operatore), crea le prenotazioni e salva (RF11.a).
+     * @brief Approva una richiesta in attesa (solo Operatore), crea le prenotazioni e salva (RF11.b).
      * @param idRichiesta ID della richiesta.
      * @return Lista delle prenotazioni create.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
-     * @throws ValidazioneException Se la richiesta non esiste, non e' in attesa o e' scaduta.
-     * @throws ConflittoPrenotazioneException Se nel frattempo e' insorto un conflitto.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
+     * @throws ValidazioneException Se la richiesta non esiste, non è in attesa o è scaduta.
+     * @throws ConflittoPrenotazioneException Se nel frattempo è insorto un conflitto.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
     public List<Prenotazione> approvaRichiesta(String idRichiesta)
@@ -510,10 +509,10 @@ public class SistemaRoomly {
     }
 
     /**
-     * @brief Rifiuta manualmente una richiesta in attesa (solo Operatore) e salva (RF11.b).
+     * @brief Rifiuta manualmente una richiesta in attesa (solo Operatore) e salva (RF11.c).
      * @param idRichiesta ID della richiesta.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
-     * @throws ValidazioneException Se la richiesta non esiste o non e' in attesa.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
+     * @throws ValidazioneException Se la richiesta non esiste o non è in attesa.
      * @throws PersistenzaException Se il salvataggio fallisce.
      */
     public void rifiutaRichiesta(String idRichiesta)
@@ -524,7 +523,7 @@ public class SistemaRoomly {
     /**
      * @brief Restituisce le richieste in attesa di approvazione (solo Operatore, RF11).
      * @return Lista delle richieste in stato IN_ATTESA.
-     * @throws AutorizzazioneException Se il ruolo corrente non e' OPERATORE.
+     * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      */
     public List<RichiestaPrenotazione> elencaRichiesteInAttesa() throws AutorizzazioneException {
         throw new UnsupportedOperationException("Da implementare");
@@ -533,9 +532,9 @@ public class SistemaRoomly {
     /**
      * @brief Restituisce le richieste inviate dal Docente attualmente autenticato (RF10).
      * @return Lista delle richieste del Docente loggato.
-     * @throws AutorizzazioneException Se l'utente corrente non e' un Docente autenticato.
+     * @throws AutorizzazioneException Se l'utente corrente non è un Docente autenticato.
      */
     public List<RichiestaPrenotazione> elencaRichiesteDocente() throws AutorizzazioneException {
         throw new UnsupportedOperationException("Da implementare");
     }
-}
+}

@@ -10,7 +10,7 @@ import java.util.Map;
  * @brief Contenitore radice serializzabile dell'intero stato applicativo di ROOMLY.
  *
  * Aggrega l'unico account Operatore, le mappe di Docenti e Aule (indicizzate per
- * codice identificativo) e le liste di Prenotazioni e RichiestePrenotazione (RF08).
+ * codice identificativo) e le liste di Prenotazione e RichiestaPrenotazione (RF08).
  */
 public class ArchivioDati implements Serializable {
 
@@ -27,15 +27,15 @@ public class ArchivioDati implements Serializable {
      */
     public ArchivioDati() {
         this.operatore = null;              //al primo avvio in assoluto non esiste, quindi bisogna creare l'account Operatore con ServizioAutenticazione
-        this.docenti = new HashMap<>();     //associa codiceIdentificato ai docenti
-        this.aule = new HashMap<>();        //associa codiceIdentificato alle aule
+        this.docenti = new HashMap<>();     //associa codiceIdentificativo ai docenti
+        this.aule = new HashMap<>();        //associa codiceIdentificativo alle aule
         this.prenotazioni = new ArrayList<>();
         this.richieste = new ArrayList<>();
     }
 
     /**
      * @brief Restituisce l'account Operatore registrato nel sistema.
-     * @return Operatore, oppure null se il sistema e' al primo avvio.
+     * @return Operatore, oppure null se il sistema è al primo avvio.
      */
     public Operatore getOperatore() {
         return operatore;

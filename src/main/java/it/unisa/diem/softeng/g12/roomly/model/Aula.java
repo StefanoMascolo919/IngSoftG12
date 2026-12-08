@@ -5,10 +5,10 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 /**
- * @brief Rappresenta un'aula del dipartimento universitario in ROOMLY
- * Custodice l'anagrafica (con codice identificativo immutabile) e gestisce direttamente lo stato di disponibilita'
+ * @brief Rappresenta un'aula del dipartimento universitario in ROOMLY.
+ * 
+ * Custodisce l'anagrafica (con codice identificativo immutabile) e gestisce direttamente lo stato di disponibilità
  * e l'eventuale ripristino automatico alla data prevista (RF03, RF14).
- * Aula
  */
 public class Aula implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -23,7 +23,7 @@ public class Aula implements Serializable {
     private LocalDate dataRipristino;
 
     /**
-     * @brief Cra una nuova aula in stato DISPONIBILE.
+     * @brief Crea una nuova aula in stato DISPONIBILE.
      * @param codiceIdentificativo Codice univoco immutabile dell'aula
      * @param nome Nome descrittivo dell'aula
      * @param edificio Edificio in cui è posta l'aula.
@@ -43,7 +43,7 @@ public class Aula implements Serializable {
     }
 
     /**
-     * @brief Restitusice il codice identificativo univoco dell'aula
+     * @brief Restituisce il codice identificativo univoco dell'aula
      * @return Codice identificativo.
      */
     public String getCodiceIdentificativo(){
@@ -116,7 +116,7 @@ public class Aula implements Serializable {
 
     /**
      * @brief Restituisce le note sulle dotazioni tecniche dell'aula.
-     * @return Note dotazioni (puo' essere null o vuota).
+     * @return Note dotazioni (può essere null o vuota).
      */
     public String getNoteDotazioni() {
         return noteDotazioni;
@@ -131,7 +131,7 @@ public class Aula implements Serializable {
     }
 
     /**
-     * @brief Restituisce lo stato corrente di disponibilita' dell'aula.
+     * @brief Restituisce lo stato corrente di disponibilità dell'aula.
      * @return StatoAula.DISPONIBILE oppure StatoAula.NON_DISPONIBILE.
      */
     public StatoAula getStato() {
@@ -139,8 +139,8 @@ public class Aula implements Serializable {
     }
 
     /**
-     * @brief Restituisce la data prevista di ripristino della disponibilita'.
-     * @return Data di ripristino, oppure null se l'aula e' disponibile o non ha una data di fine indisponibilita'.
+     * @brief Restituisce la data prevista di ripristino della disponibilità.
+     * @return Data di ripristino, oppure null se l'aula è disponibile o non ha una data di fine indisponibilità.
      */
     public LocalDate getDataRipristino() {
         return dataRipristino;
@@ -148,7 +148,7 @@ public class Aula implements Serializable {
 
     /**
      * @brief Imposta l'aula come temporaneamente non disponibile.
-     * @param dataRipristino Data di ripristino automatico (puo' essere null se a tempo indeterminato).
+     * @param dataRipristino Data di ripristino automatico (può essere null se a tempo indeterminato).
      */
     public void impostaNonDisponibile(LocalDate dataRipristino) {
         this.stato = StatoAula.NON_DISPONIBILE;
@@ -164,10 +164,10 @@ public class Aula implements Serializable {
     }
 
     /**
-     * @brief Verifica se l'aula e' prenotabilel in una determinata data.
+     * @brief Verifica se l'aula è prenotabile in una determinata data.
      * 
-     * Restituisce true se l'aula e' gia' DISPONIBILE oppure se la data richiesta e' uguale
-     * o scucessiva alla dataRipristino prevista (RF14).
+     * Restituisce true se l'aula è già DISPONIBILE oppure se la data richiesta è uguale
+     * o successiva alla dataRipristino prevista (RF14).
      * 
      * @param data La data da controllare.
      * @return true se l'aula risulta disponibile in quella data, altrimenti false
@@ -176,16 +176,16 @@ public class Aula implements Serializable {
         if(stato == StatoAula.DISPONIBILE){
             return true;                    //aula disponibile: restituisce true
         }
-        if (data == null || dataRipristino == null){ //se non è disponibile, controlliamo perchè
-            return false;                   //se la data inserita non è valida oppure l'aula non è attualmente disponibile a
-        }                   //tempo indeterminato: restituisci false
-        return !data.isBefore(dataRipristino); //se la data di Ripristino c'è, si controlla se la data richiesta è uguale o successiva a quella di rispristino.
+        if (data == null || dataRipristino == null){ //se non è disponibile, controlliamo perché
+            return false;                   //data non valida oppure aula non disponibile a tempo indeterminato
+        }
+        return !data.isBefore(dataRipristino); //se la data di Ripristino c'è, si controlla se la data richiesta è uguale o successiva a quella di ripristino.
     }
 
     /**
      * @brief Riporta automaticamente l'aula a DISPONIBILE se la data corrente ha raggiunto dataRipristino.
      * @param dataCorrente La data odierna rispetto a cui valutare la scadenza
-     * @return true se lo stato e' stato aggiornato a DISPONIBILE, false se non e' cambiato nulla.
+     * @return true se lo stato è stato aggiornato a DISPONIBILE, false se non è cambiato nulla.
      */
     public boolean aggiornaStatoSeScaduto(LocalDate dataCorrente){
         if(stato == StatoAula.NON_DISPONIBILE && dataRipristino!=null && dataCorrente!=null
@@ -196,6 +196,11 @@ public class Aula implements Serializable {
         return false;
     }
 
+    /**
+     * @brief Due oggetti sono uguali se hanno lo stesso codice identificativo.
+     * @param o Oggetto da confrontare.
+     * @return true se o ha lo stesso codice identificativo, false altrimenti.
+     */
     @Override 
     public boolean equals(Object o){
         if(this==o){
@@ -208,11 +213,19 @@ public class Aula implements Serializable {
         return Objects.equals(codiceIdentificativo, that.codiceIdentificativo);
     }
 
+    /**
+     * @brief Codice hash coerente con equals, calcolato su codice identificativo.
+     * @return Il codice hash.
+     */
     @Override 
     public int hashCode(){
         return Objects.hash(codiceIdentificativo);
     }
 
+    /**
+     * @brief Rappresentazione testuale per i messaggi e il debug.
+     * @return Una descrizione leggibile.
+     */
     @Override 
     public String toString(){
         return codiceIdentificativo + " - " + nome + " (" + edificio + ", piano " + piano + ")";

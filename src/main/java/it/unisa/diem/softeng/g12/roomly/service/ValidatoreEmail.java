@@ -19,11 +19,11 @@ final class ValidatoreEmail {
      * @brief Ripulisce e controlla il formato di un indirizzo e-mail.
      * @param email E-mail inserita dall'utente.
      * @return E-mail normalizzata (senza spazi ai bordi e tutta minuscola).
-     * @throws ValidazioneException Se l'e-mail e' nulla, vuota o malformata.
+     * @throws ValidazioneException Se l'e-mail è nulla, vuota o malformata.
      */
     static String normalizzaEValida(String email) throws ValidazioneException {
         if (email == null) {
-            throw new ValidazioneException("L'e-mail e' obbligatoria.");
+            throw new ValidazioneException("L'e-mail è obbligatoria.");
         }
         String normalizzata = email.trim().toLowerCase();
         if (!PATTERN_EMAIL.matcher(normalizzata).matches()) {
@@ -34,6 +34,8 @@ final class ValidatoreEmail {
 
     /**
      * @brief Normalizza l'e-mail per i confronti (es. durante il login) senza lanciare eccezioni.
+     * @param email E-mail inserita.
+     * @return E-mail senza spazi ai bordi e in minuscolo, oppure stringa vuota se email è null.
      */
     static String normalizza(String email) {
         return (email == null) ? "" : email.trim().toLowerCase();

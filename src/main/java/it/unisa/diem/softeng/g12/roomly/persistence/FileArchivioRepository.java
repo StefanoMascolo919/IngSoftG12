@@ -14,14 +14,14 @@ import java.nio.file.StandardCopyOption;
 
 /**
  * @brief Implementazione di ArchivioRepository basata su file locale (RF08, V01).
- * Prevede il salvataggio atomico tramite file temporanea (.tmp) per evitare la corruzione dell'archivio esistente
- * in caso di errore di I/o (RNF03).
- * FileArchivioRepository
+ *
+ * Prevede il salvataggio atomico tramite file temporaneo (.tmp) per evitare la corruzione dell'archivio esistente
+ * in caso di errore di I/O (RNF03).
  */
 public class FileArchivioRepository implements ArchivioRepository{
     private final Path percorsoFile;
     /**
-     * @brief Crea una repository associato a uno specifico percorso su file system.
+     * @brief Crea un repository associato a uno specifico percorso su file system.
      * @param percorsoFile Percorso del file di archivio locale.
      */
     public FileArchivioRepository(Path percorsoFile){
@@ -30,7 +30,7 @@ public class FileArchivioRepository implements ArchivioRepository{
 
     /**
      * @brief Restituisce il percorso del file gestito dal repository.
-     * @return Percors del file di archivio.
+     * @return Percorso del file di archivio.
      */
     public Path getPercorsoFile(){
         return percorsoFile;
@@ -43,7 +43,7 @@ public class FileArchivioRepository implements ArchivioRepository{
     @Override 
     public ArchivioDati carica() throws PersistenzaException{
         if (percorsoFile == null) {
-            throw new PersistenzaException("Il percorso del file di archivio non puo' essere nullo.");
+            throw new PersistenzaException("Il percorso del file di archivio non può essere nullo.");
         }
         if (!Files.exists(percorsoFile)) {
             return new ArchivioDati();
@@ -71,10 +71,10 @@ public class FileArchivioRepository implements ArchivioRepository{
             throw new PersistenzaException("Impossibile salvare un archivio nullo.");
         }
         if (percorsoFile == null) {
-            throw new PersistenzaException("Il percorso del file di archivio non puo' essere nullo.");
+            throw new PersistenzaException("Il percorso del file di archivio non può essere nullo.");
         }
         if (percorsoFile.getFileName() == null) {
-            throw new PersistenzaException("Il percorso del file di archivio non e' valido: " + percorsoFile);
+            throw new PersistenzaException("Il percorso del file di archivio non è valido: " + percorsoFile);
         }
         Path parent = percorsoFile.getParent();
         Path tempFile = percorsoFile.resolveSibling(percorsoFile.getFileName().toString() + ".tmp");

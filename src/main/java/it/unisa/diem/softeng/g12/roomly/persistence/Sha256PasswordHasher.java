@@ -7,10 +7,9 @@ import java.security.SecureRandom;
 import java.util.Base64;
 
 /**
- * @brief Implementazione di PasswordHaser basata sull'algoritmo SHA-256 con salt (RNF02).
- * Sha256PasswordHasher
+ * @brief Implementazione di PasswordHasher basata sull'algoritmo SHA-256 con salt (RNF02).
  */
-public class Sha256PasswordHasher implements  PasswordHasher{
+public class Sha256PasswordHasher implements PasswordHasher{
     
     private static final String ALGORITMO = "SHA-256";
     private static final int LUNGHEZZA_SALT_BYTE = 16;
@@ -18,13 +17,13 @@ public class Sha256PasswordHasher implements  PasswordHasher{
     
     /**
      * @brief Calcola l'hash SHA-256 (con salt) della password in chiaro.
-     * @param passwordInChiaro Password da cifrare.
+     * @param passwordInChiaro Password di cui calcolare l'hash.
      * @return Stringa contenente salt e hash codificati.
      */
     @Override 
     public String hash(String passwordInChiaro){
         if (passwordInChiaro == null) {
-            throw new IllegalArgumentException("La password in chiaro non puo' essere nulla.");
+            throw new IllegalArgumentException("La password in chiaro non può essere nulla.");
         }
         byte[] salt = new byte[LUNGHEZZA_SALT_BYTE];
         secureRandom.nextBytes(salt);
@@ -39,7 +38,7 @@ public class Sha256PasswordHasher implements  PasswordHasher{
      * @brief Verifica la corrispondenza tra password in chiaro e hash SHA-256 salvato.
      * @param passwordInChiaro Password da controllare.
      * @param hashSalvato Hash precedentemente generato e salvato.
-     * @return true se la credenziali coincidono, false altrimenti.
+     * @return true se le credenziali coincidono, false altrimenti.
      */
     @Override 
     public boolean verifica(String passwordInChiaro, String hashSalvato){

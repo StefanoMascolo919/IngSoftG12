@@ -9,7 +9,7 @@ public class RoomlyException extends Exception{
     
     /**
      * @brief Crea una nuova eccezione con un messaggio descrittivo.
-     * @param message Descrizione dell'errrore da mostrare.
+     * @param message Descrizione dell'errore da mostrare.
      */
     public RoomlyException(String message){
         super(message);

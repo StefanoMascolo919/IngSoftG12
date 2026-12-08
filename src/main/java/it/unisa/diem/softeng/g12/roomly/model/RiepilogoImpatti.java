@@ -1,10 +1,9 @@
 package it.unisa.diem.softeng.g12.roomly.model;
 
 /**
- * @brief Riepilogo immutabile degli impatti di una cancella o indisponibilita' (RF01, RF03, RF14).
+ * @brief Riepilogo immutabile degli impatti di una cancellazione o di un'indisponibilità (RF01, RF03, RF14).
  * 
- * Utilizzato dal controller per mostrare una richiesta di conferma infromativa all'operatore (RNF01).
- * RiepilogoImpatti
+ * Restituito ai controller: la view lo usa per scegliere il messaggio di conferma per l'Operatore (RNF01).
  */
 public final class RiepilogoImpatti {
     private final int prenotazioniCoinvolte;
@@ -44,6 +43,10 @@ public final class RiepilogoImpatti {
         return prenotazioniCoinvolte > 0 || richiesteCoinvolte > 0;
     }
 
+    /**
+     * @brief Rappresentazione testuale per i messaggi e il debug.
+     * @return Una descrizione leggibile.
+     */
     @Override
     public String toString() {
         return "Prenotazioni coinvolte: " + prenotazioniCoinvolte

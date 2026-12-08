@@ -4,8 +4,8 @@ package it.unisa.diem.softeng.g12.roomly.model;
  */
 
 public enum StatoAula {
-    /**L'aula è attiva e può essere prenotata. */
+    /** L'aula è attiva e può essere prenotata. */
     DISPONIBILE,
-    /**L'aula è temporaneamente inagibile ed esclusa dalle prenotazioni. */
+    /** L'aula è temporaneamente inagibile ed esclusa dalle prenotazioni. */
     NON_DISPONIBILE
 }
