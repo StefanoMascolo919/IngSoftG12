@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Classe astratta base per tutti gli utenti, anche quelli dotati di credenziali (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_operatore.html" title="Rappresenta l&#39;unico account amministrativo del dipartimento (Operatore).">Operatore</a> e <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_docente.html" title="Rappresenta un docente universitario registrato in ROOMLY Il codice identificativo e&#39; immutabile dopo...">Docente</a>), che dovranno eeffettuare il login Fattorizza e-mail istituzionale e hash della password (mai salvate in chiaro).  
+<p>Classe astratta base per tutti gli utenti, anche quelli dotati di credenziali (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_operatore.html" title="Rappresenta l&#39;unico account amministrativo del dipartimento (Operatore).">Operatore</a> e <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_docente.html" title="Rappresenta un docente universitario registrato in ROOMLY.">Docente</a>), che devono effettuare il login.  
  <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.model.Utente</div>
@@ -121,7 +121,7 @@ Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.model.Utente</div>
  <div class="center">
   <img src="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_utente.png" usemap="#it_2Eunisa_2Ediem_2Esofteng_2Eg12_2Eroomly_2Emodel_2EUtente_map" alt=""/>
   <map id="it_2Eunisa_2Ediem_2Esofteng_2Eg12_2Eroomly_2Emodel_2EUtente_map" name="it_2Eunisa_2Ediem_2Esofteng_2Eg12_2Eroomly_2Emodel_2EUtente_map">
-<area href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_docente.html" title="Rappresenta un docente universitario registrato in ROOMLY Il codice identificativo e&#39; immutabile dopo..." alt="it.unisa.diem.softeng.g12.roomly.model.Docente" shape="rect" coords="0,112,293,136"/>
+<area href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_docente.html" title="Rappresenta un docente universitario registrato in ROOMLY." alt="it.unisa.diem.softeng.g12.roomly.model.Docente" shape="rect" coords="0,112,293,136"/>
 <area href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_operatore.html" title="Rappresenta l&#39;unico account amministrativo del dipartimento (Operatore)." alt="it.unisa.diem.softeng.g12.roomly.model.Operatore" shape="rect" coords="303,112,596,136"/>
   </map>
 </div></div>
@@ -131,7 +131,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a8c32890228e3e20b80dd928be94c2d2d" id="r_a8c32890228e3e20b80dd928be94c2d2d"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a8c32890228e3e20b80dd928be94c2d2d">getEmail</a> ()</td></tr>
 <tr class="memdesc:a8c32890228e3e20b80dd928be94c2d2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'e-mail istituzionale.  <br /></td></tr>
 <tr class="memitem:a3f218085b9d1e22df47b01971cca6b58" id="r_a3f218085b9d1e22df47b01971cca6b58"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3f218085b9d1e22df47b01971cca6b58">setEmail</a> (String email)</td></tr>
-<tr class="memdesc:a3f218085b9d1e22df47b01971cca6b58"><td class="mdescLeft">&#160;</td><td class="mdescRight">aggiorna l'email istituzionale  <br /></td></tr>
+<tr class="memdesc:a3f218085b9d1e22df47b01971cca6b58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna l'email istituzionale.  <br /></td></tr>
 <tr class="memitem:a0751dba44de69941d6ed7f0cd852bdaf" id="r_a0751dba44de69941d6ed7f0cd852bdaf"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a0751dba44de69941d6ed7f0cd852bdaf">getPasswordHash</a> ()</td></tr>
 <tr class="memdesc:a0751dba44de69941d6ed7f0cd852bdaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'hash della password salvata.  <br /></td></tr>
 <tr class="memitem:aca9d8312d4766e3d7f6b8f30a1870e27" id="r_aca9d8312d4766e3d7f6b8f30a1870e27"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aca9d8312d4766e3d7f6b8f30a1870e27">setPasswordHash</a> (String passwordHash)</td></tr>
@@ -145,8 +145,8 @@ Membri protetti</h2></td></tr>
 <tr class="memdesc:a0d8300681529b2776ca6c383207ac20e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza le credenziali comuni di un utente autenticato.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Classe astratta base per tutti gli utenti, anche quelli dotati di credenziali (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_operatore.html" title="Rappresenta l&#39;unico account amministrativo del dipartimento (Operatore).">Operatore</a> e <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_docente.html" title="Rappresenta un docente universitario registrato in ROOMLY Il codice identificativo e&#39; immutabile dopo...">Docente</a>), che dovranno eeffettuare il login Fattorizza e-mail istituzionale e hash della password (mai salvate in chiaro). </p>
-<p>Lo Studente non eredita da questa classe perchè accede al sistema come ospite, senza login. <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_utente.html" title="Classe astratta base per tutti gli utenti, anche quelli dotati di credenziali (Operatore e Docente),...">Utente</a> </p>
+<div class="textblock"><p>Classe astratta base per tutti gli utenti, anche quelli dotati di credenziali (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_operatore.html" title="Rappresenta l&#39;unico account amministrativo del dipartimento (Operatore).">Operatore</a> e <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_docente.html" title="Rappresenta un docente universitario registrato in ROOMLY.">Docente</a>), che devono effettuare il login. </p>
+<p>Fattorizza e-mail istituzionale e hash della password (mai salvate in chiaro). Lo Studente non eredita da questa classe perché accede al sistema come ospite, senza login. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="a0d8300681529b2776ca6c383207ac20e" name="a0d8300681529b2776ca6c383207ac20e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0d8300681529b2776ca6c383207ac20e">&#9670;&#160;</a></span>Utente()</h2>
@@ -179,7 +179,7 @@ Membri protetti</h2></td></tr>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">email</td><td>Indirizzo e-mail istituzionale dell'utente. </td></tr>
-    <tr><td class="paramname">passwordHash</td><td>Impronta crittografica (hash) delle password. </td></tr>
+    <tr><td class="paramname">passwordHash</td><td>Impronta crittografica (hash) della password. </td></tr>
   </table>
   </dd>
 </dl>
@@ -272,7 +272,7 @@ Membri protetti</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>aggiorna l'email istituzionale </p>
+<p>Aggiorna l'email istituzionale. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">email</td><td>Nuova e-mail dell'utente. </td></tr>
@@ -308,7 +308,7 @@ Membri protetti</h2></td></tr>
 </div>
 </div>
 <hr/>La documentazione per questa classe è stata generata a partire dal seguente file:<ul>
-<li>/Users/stefanomascolo/Desktop/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/model/<b>Utente.java</b></li>
+<li>C:/Users/sorre/Documents/NetBeansProjects/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/model/<b>Utente.java</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

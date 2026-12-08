@@ -274,6 +274,14 @@ public class GestorePrenotazioni {
     }
 
     /**
+     * @brief Restituisce tutte le prenotazioni ordinate cronologicamente (RF07.a).
+     * @return Lista ordinata di prenotazioni.
+     */
+    public List<Prenotazione> elencaTutte() {
+        return cerca(null);
+    }
+    
+    /**
      * @brief Restituisce le prenotazioni che soddisfano il filtro ordinate cronologicamente (RF07, RF13).
      */
     public List<Prenotazione> cerca(FiltroPrenotazioni filtro) {

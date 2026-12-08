@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Rappresenta una fascia orario giornaliera [oraInizio, oraFine].  
+<p>Rappresenta una fascia oraria giornaliera [oraInizio, oraFine].  
  <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.model.FasciaOraria</div>
@@ -134,16 +134,16 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:a37f619de19bd17d712d5cd108479e610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se questa fascia oraria si sovrappone a un'altra.  <br /></td></tr>
 <tr class="memitem:a195fd580eb36780e8992df6490b572c2" id="r_a195fd580eb36780e8992df6490b572c2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a195fd580eb36780e8992df6490b572c2">compareTo</a> (<a class="el" href="#af12fd07f5dec805089a34e44e69f3927">FasciaOraria</a> altra)</td></tr>
 <tr class="memdesc:a195fd580eb36780e8992df6490b572c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta cronologicamente due fasce orarie.  <br /></td></tr>
-<tr class="memitem:a2d4441e2e0142466f0f1496de5feef60" id="r_a2d4441e2e0142466f0f1496de5feef60"><td class="memItemLeft"><a id="a2d4441e2e0142466f0f1496de5feef60" name="a2d4441e2e0142466f0f1496de5feef60"></a>
-boolean&#160;</td><td class="memItemRight"><b>equals</b> (Object o)</td></tr>
-<tr class="memitem:a79072392ae0992cdbe22d878231c5f72" id="r_a79072392ae0992cdbe22d878231c5f72"><td class="memItemLeft"><a id="a79072392ae0992cdbe22d878231c5f72" name="a79072392ae0992cdbe22d878231c5f72"></a>
-int&#160;</td><td class="memItemRight"><b>hashCode</b> ()</td></tr>
-<tr class="memitem:a9957710bb1ca83ec850bb50b042eed32" id="r_a9957710bb1ca83ec850bb50b042eed32"><td class="memItemLeft"><a id="a9957710bb1ca83ec850bb50b042eed32" name="a9957710bb1ca83ec850bb50b042eed32"></a>
-String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
+<tr class="memitem:a2d4441e2e0142466f0f1496de5feef60" id="r_a2d4441e2e0142466f0f1496de5feef60"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a2d4441e2e0142466f0f1496de5feef60">equals</a> (Object o)</td></tr>
+<tr class="memdesc:a2d4441e2e0142466f0f1496de5feef60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Due oggetti sono uguali se hanno lo stesso orario di inizio e di fine.  <br /></td></tr>
+<tr class="memitem:a79072392ae0992cdbe22d878231c5f72" id="r_a79072392ae0992cdbe22d878231c5f72"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a79072392ae0992cdbe22d878231c5f72">hashCode</a> ()</td></tr>
+<tr class="memdesc:a79072392ae0992cdbe22d878231c5f72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Codice hash coerente con equals, calcolato su orario di inizio e di fine.  <br /></td></tr>
+<tr class="memitem:a9957710bb1ca83ec850bb50b042eed32" id="r_a9957710bb1ca83ec850bb50b042eed32"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a9957710bb1ca83ec850bb50b042eed32">toString</a> ()</td></tr>
+<tr class="memdesc:a9957710bb1ca83ec850bb50b042eed32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rappresentazione testuale per i messaggi e il debug.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Rappresenta una fascia orario giornaliera [oraInizio, oraFine]. </p>
-<p>Classe immutabile (Value Object) codivisa da <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html" title="Rappresenta un singola prenotazione confermata sul calendario di ROOMLY.">Prenotazione</a> e RIchiestaPrenotazione. Garantisce che oraInizio preceda oraFine e gestisce il controllo di sovrapposizione ammettendo fasce consecutive (es. 9:00-11:00 e 11:00-13:00) </p>
+<div class="textblock"><p>Rappresenta una fascia oraria giornaliera [oraInizio, oraFine]. </p>
+<p>Classe immutabile (Value Object) condivisa da <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html" title="Rappresenta una singola prenotazione confermata sul calendario di ROOMLY.">Prenotazione</a> e <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_richiesta_prenotazione.html" title="Rappresenta una richiesta di prenotazione inviata da un docente all&#39;operatore.">RichiestaPrenotazione</a>. Garantisce che oraInizio preceda oraFine e gestisce il controllo di sovrapposizione ammettendo fasce consecutive (es. 9:00-11:00 e 11:00-13:00) </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="af12fd07f5dec805089a34e44e69f3927" name="af12fd07f5dec805089a34e44e69f3927"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af12fd07f5dec805089a34e44e69f3927">&#9670;&#160;</a></span>FasciaOraria()</h2>
@@ -167,14 +167,14 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 <p>Crea una nuova fascia oraria validata. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">oraInizio</td><td>Orario di iniio della fascia </td></tr>
+    <tr><td class="paramname">oraInizio</td><td>Orario di inizio della fascia </td></tr>
     <tr><td class="paramname">oraFine</td><td>Orario di fine della fascia (successivo a oraInizio) </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html" title="Segnala un dato non valido inserito dall&#39;utente: campo obbligatorio mancante, e-mail non valida,...">ValidazioneException</a></td><td>se uno degli orari e' nullo o se oraInizio non precede oraFine </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html" title="Segnala un dato non valido inserito dall&#39;utente: campo obbligatorio mancante, e-mail non valida,...">ValidazioneException</a></td><td>se uno degli orari è nullo o se oraInizio non precede oraFine </td></tr>
   </table>
   </dd>
 </dl>
@@ -205,6 +205,32 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Valore negativo se precede, 0 se uguale, positivo se segue </dd></dl>
+
+</div>
+</div>
+<a id="a2d4441e2e0142466f0f1496de5feef60" name="a2d4441e2e0142466f0f1496de5feef60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d4441e2e0142466f0f1496de5feef60">&#9670;&#160;</a></span>equals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.softeng.g12.roomly.model.FasciaOraria.equals </td>
+          <td>(</td>
+          <td class="paramtype">Object</td>          <td class="paramname"><span class="paramname"><em>o</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Due oggetti sono uguali se hanno lo stesso orario di inizio e di fine. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">o</td><td>Oggetto da confrontare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se o ha lo stesso orario di inizio e di fine, false altrimenti. </dd></dl>
 
 </div>
 </div>
@@ -248,6 +274,26 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 
 </div>
 </div>
+<a id="a79072392ae0992cdbe22d878231c5f72" name="a79072392ae0992cdbe22d878231c5f72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79072392ae0992cdbe22d878231c5f72">&#9670;&#160;</a></span>hashCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int it.unisa.diem.softeng.g12.roomly.model.FasciaOraria.hashCode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Codice hash coerente con equals, calcolato su orario di inizio e di fine. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Il codice hash. </dd></dl>
+
+</div>
+</div>
 <a id="a37f619de19bd17d712d5cd108479e610" name="a37f619de19bd17d712d5cd108479e610"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a37f619de19bd17d712d5cd108479e610">&#9670;&#160;</a></span>sovrappone()</h2>
 
@@ -266,7 +312,7 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 <p>Verifica se questa fascia oraria si sovrappone a un'altra. </p>
 <p>Due fasce consecutive non sono considerate sovrapposizione </p><dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">altra</td><td>:L'altra fascia oraria da confrontare </td></tr>
+    <tr><td class="paramname">altra</td><td>L'altra fascia oraria da confrontare </td></tr>
   </table>
   </dd>
 </dl>
@@ -274,8 +320,28 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 
 </div>
 </div>
+<a id="a9957710bb1ca83ec850bb50b042eed32" name="a9957710bb1ca83ec850bb50b042eed32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9957710bb1ca83ec850bb50b042eed32">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String it.unisa.diem.softeng.g12.roomly.model.FasciaOraria.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rappresentazione testuale per i messaggi e il debug. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Una descrizione leggibile. </dd></dl>
+
+</div>
+</div>
 <hr/>La documentazione per questa classe è stata generata a partire dal seguente file:<ul>
-<li>/Users/stefanomascolo/Desktop/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/model/<b>FasciaOraria.java</b></li>
+<li>C:/Users/sorre/Documents/NetBeansProjects/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/model/<b>FasciaOraria.java</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

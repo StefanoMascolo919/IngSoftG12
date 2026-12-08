@@ -113,27 +113,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Controller per gestione prenotazoni, filtri, ricerca aule libere ed esportazione CSV (RF04.c, RF05, RF07, RF12, RF13, RF15).  
+<p>Comandi della sezione Prenotazioni: ricerca, aule libere, inserimento, modifica, cancellazione ed esportazione CSV (RF04.c, RF05, RF07, RF12, RF13, RF15).  
  <a href="#details">Continua...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:aedee70b9e5edd8753420a8ef35d22a79" id="r_aedee70b9e5edd8753420a8ef35d22a79"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aedee70b9e5edd8753420a8ef35d22a79">PrenotazioniController</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html">SistemaRoomly</a> sistema)</td></tr>
-<tr class="memdesc:aedee70b9e5edd8753420a8ef35d22a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza il controller iniettando il Facade di sistema.  <br /></td></tr>
-<tr class="memitem:a5cd7fcb6f04b107cc4bd2b9a46f1f2b3" id="r_a5cd7fcb6f04b107cc4bd2b9a46f1f2b3"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5cd7fcb6f04b107cc4bd2b9a46f1f2b3">onInserisciSingola</a> (String codiceAula, String codiceDocente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione, LocalDate data, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_fascia_oraria.html">FasciaOraria</a> fascia)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html">AutorizzazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
-<tr class="memdesc:a5cd7fcb6f04b107cc4bd2b9a46f1f2b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce l'inserimento di una prenotazione singola (RF05.a).  <br /></td></tr>
-<tr class="memitem:afc51fff718fa8ceffa490ed2a5f53363" id="r_afc51fff718fa8ceffa490ed2a5f53363"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afc51fff718fa8ceffa490ed2a5f53363">onInserisciRicorrente</a> (String codiceAula, String codiceDocente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione, LocalDate dataInizio, LocalDate dataTermine, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_fascia_oraria.html">FasciaOraria</a> fascia)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html">AutorizzazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
-<tr class="memdesc:afc51fff718fa8ceffa490ed2a5f53363"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce l'inserimento atomico di una prenotazione ricorrente settimanale (RF05.b, RF06).  <br /></td></tr>
-<tr class="memitem:aef0c8aa8a65ce3eaec8c26f14bb8878e" id="r_aef0c8aa8a65ce3eaec8c26f14bb8878e"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aef0c8aa8a65ce3eaec8c26f14bb8878e">onModificaPrenotazione</a> (String idPrenotazione, String nuovoCodiceAula, String nuovoCodiceDocente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> nuovoTipo, String nuovaDenominazione, LocalDate nuovaData, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_fascia_oraria.html">FasciaOraria</a> nuovaFascia, boolean includiSuccessive)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html">AutorizzazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
-<tr class="memdesc:aef0c8aa8a65ce3eaec8c26f14bb8878e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce la modifica di una prenotazione singola o di una serie futura (RF12).  <br /></td></tr>
-<tr class="memitem:a557f46e1bf37cdb3a72d807b5bafca0c" id="r_a557f46e1bf37cdb3a72d807b5bafca0c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a557f46e1bf37cdb3a72d807b5bafca0c">onCancellaPrenotazione</a> (String idPrenotazione, boolean includiSuccessive)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html">AutorizzazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
-<tr class="memdesc:a557f46e1bf37cdb3a72d807b5bafca0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce la cancellazione di una prenotazione singola o delle occorrenze future della serie (RF05.c-d).  <br /></td></tr>
-<tr class="memitem:a2e21412bcf04a045869b905774bf3371" id="r_a2e21412bcf04a045869b905774bf3371"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2e21412bcf04a045869b905774bf3371">onFiltraPrenotazioni</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_filtro_prenotazioni.html">FiltroPrenotazioni</a> filtro)</td></tr>
-<tr class="memdesc:a2e21412bcf04a045869b905774bf3371"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce le prenotazioni filtrate in ordine cronologico (RF07, RF13).  <br /></td></tr>
-<tr class="memitem:a0df116efd1795973e54516a17a48503c" id="r_a0df116efd1795973e54516a17a48503c"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0df116efd1795973e54516a17a48503c">onCercaAuleLibere</a> (LocalDate data, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_fascia_oraria.html">FasciaOraria</a> fascia, Integer capienzaMinima)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:a0df116efd1795973e54516a17a48503c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule disponibili e libere in una specifica data e fascia oraria (RF04.c).  <br /></td></tr>
-<tr class="memitem:a054464c355d3870cebb567d2fb72dca7" id="r_a054464c355d3870cebb567d2fb72dca7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a054464c355d3870cebb567d2fb72dca7">onEsportaCSV</a> (Path destinazione)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
-<tr class="memdesc:a054464c355d3870cebb567d2fb72dca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esporta l'elenco completo delle prenotazioni nel file CSV scelto dall'utente (RF15).  <br /></td></tr>
 <tr class="memitem:aedee70b9e5edd8753420a8ef35d22a79" id="r_aedee70b9e5edd8753420a8ef35d22a79"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aedee70b9e5edd8753420a8ef35d22a79">PrenotazioniController</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html">SistemaRoomly</a> sistema)</td></tr>
 <tr class="memdesc:aedee70b9e5edd8753420a8ef35d22a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea il controller.  <br /></td></tr>
 <tr class="memitem:afccaf82c067f927b39e16f891b00b6e7" id="r_afccaf82c067f927b39e16f891b00b6e7"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afccaf82c067f927b39e16f891b00b6e7">onCerca</a> (String codiceAula, String codiceDocente, String dataDa, String dataA, <a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
@@ -156,37 +140,10 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:a054464c355d3870cebb567d2fb72dca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esporta tutte le prenotazioni in un file CSV (RF15).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Controller per gestione prenotazoni, filtri, ricerca aule libere ed esportazione CSV (RF04.c, RF05, RF07, RF12, RF13, RF15). </p>
-<p>Comandi della sezione Prenotazioni: ricerca, aule libere, inserimento, modifica, cancellazione ed esportazione CSV (RF04.c, RF05, RF07, RF12, RF13, RF15).</p>
-<p>PrenotazioneController </p>
+<div class="textblock"><p>Comandi della sezione Prenotazioni: ricerca, aule libere, inserimento, modifica, cancellazione ed esportazione CSV (RF04.c, RF05, RF07, RF12, RF13, RF15). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="aedee70b9e5edd8753420a8ef35d22a79" name="aedee70b9e5edd8753420a8ef35d22a79"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aedee70b9e5edd8753420a8ef35d22a79">&#9670;&#160;</a></span>PrenotazioniController() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController.PrenotazioniController </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html">SistemaRoomly</a></td>          <td class="paramname"><span class="paramname"><em>sistema</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Inizializza il controller iniettando il Facade di sistema. </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">sistema</td><td>Istanza centrale di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html" title="Facade centrale di ROOMLY: punto d&#39;ingresso unico per il livello controller.">SistemaRoomly</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="aedee70b9e5edd8753420a8ef35d22a79" name="aedee70b9e5edd8753420a8ef35d22a79"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aedee70b9e5edd8753420a8ef35d22a79">&#9670;&#160;</a></span>PrenotazioniController() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aedee70b9e5edd8753420a8ef35d22a79">&#9670;&#160;</a></span>PrenotazioniController()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -236,45 +193,6 @@ Membri pubblici</h2></td></tr>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_roomly_exception.html" title="Classe base di tutte le eccezioni di dominio di ROOMLY.">RoomlyException</a></td><td>se la prenotazione non esiste o il salvataggio non riesce </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a557f46e1bf37cdb3a72d807b5bafca0c" name="a557f46e1bf37cdb3a72d807b5bafca0c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a557f46e1bf37cdb3a72d807b5bafca0c">&#9670;&#160;</a></span>onCancellaPrenotazione()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController.onCancellaPrenotazione </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idPrenotazione</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>includiSuccessive</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html">AutorizzazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Gestisce la cancellazione di una prenotazione singola o delle occorrenze future della serie (RF05.c-d). </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">idPrenotazione</td><td>ID della prenotazione. </td></tr>
-    <tr><td class="paramname">includiSuccessive</td><td>true per cancellare anche le occorrenze successive. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Numero di prenotazioni cancellate. </dd></dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html" title="Segnala credenziali errate, password attuale non valida o un&#39;operazione non permessa al ruolo corrent...">AutorizzazioneException</a></td><td>Se l'utente corrente non e' Operatore. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html" title="Segnala un dato non valido inserito dall&#39;utente: campo obbligatorio mancante, e-mail non valida,...">ValidazioneException</a></td><td>Se la prenotazione non esiste. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.">PersistenzaException</a></td><td>Se il salvataggio fallisce. </td></tr>
   </table>
   </dd>
 </dl>
@@ -367,51 +285,8 @@ Membri pubblici</h2></td></tr>
 
 </div>
 </div>
-<a id="a0df116efd1795973e54516a17a48503c" name="a0df116efd1795973e54516a17a48503c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0df116efd1795973e54516a17a48503c">&#9670;&#160;</a></span>onCercaAuleLibere() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController.onCercaAuleLibere </td>
-          <td>(</td>
-          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_fascia_oraria.html">FasciaOraria</a></td>          <td class="paramname"><span class="paramname"><em>fascia</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>capienzaMinima</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Cerca le aule disponibili e libere in una specifica data e fascia oraria (RF04.c). </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">data</td><td>Giorno richiesto. </td></tr>
-    <tr><td class="paramname">fascia</td><td>Fascia oraria richiesta. </td></tr>
-    <tr><td class="paramname">capienzaMinima</td><td>Capienza minima richiesta (null se non filtrata). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista delle aule libere. </dd></dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html" title="Segnala un dato non valido inserito dall&#39;utente: campo obbligatorio mancante, e-mail non valida,...">ValidazioneException</a></td><td>Se data o fascia sono nulle. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="a7873635973df3a28ce4d8f5899f15a71" name="a7873635973df3a28ce4d8f5899f15a71"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7873635973df3a28ce4d8f5899f15a71">&#9670;&#160;</a></span>onCercaAuleLibere() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7873635973df3a28ce4d8f5899f15a71">&#9670;&#160;</a></span>onCercaAuleLibere()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -460,38 +335,7 @@ Membri pubblici</h2></td></tr>
 </div>
 </div>
 <a id="a054464c355d3870cebb567d2fb72dca7" name="a054464c355d3870cebb567d2fb72dca7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a054464c355d3870cebb567d2fb72dca7">&#9670;&#160;</a></span>onEsportaCSV() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController.onEsportaCSV </td>
-          <td>(</td>
-          <td class="paramtype">Path</td>          <td class="paramname"><span class="paramname"><em>destinazione</em></span></td><td>)</td>
-          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Esporta l'elenco completo delle prenotazioni nel file CSV scelto dall'utente (RF15). </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">destinazione</td><td>Percorso del file CSV di destinazione. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.">PersistenzaException</a></td><td>Se la scrittura del file fallisce. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a054464c355d3870cebb567d2fb72dca7" name="a054464c355d3870cebb567d2fb72dca7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a054464c355d3870cebb567d2fb72dca7">&#9670;&#160;</a></span>onEsportaCSV() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a054464c355d3870cebb567d2fb72dca7">&#9670;&#160;</a></span>onEsportaCSV()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -521,34 +365,8 @@ Membri pubblici</h2></td></tr>
 
 </div>
 </div>
-<a id="a2e21412bcf04a045869b905774bf3371" name="a2e21412bcf04a045869b905774bf3371"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e21412bcf04a045869b905774bf3371">&#9670;&#160;</a></span>onFiltraPrenotazioni()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController.onFiltraPrenotazioni </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_filtro_prenotazioni.html">FiltroPrenotazioni</a></td>          <td class="paramname"><span class="paramname"><em>filtro</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Restituisce le prenotazioni filtrate in ordine cronologico (RF07, RF13). </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">filtro</td><td>Criteri combinabili (null per l'elenco completo). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista ordinata delle prenotazioni. </dd></dl>
-
-</div>
-</div>
 <a id="a92f976630cd12d57b224b719f14e9ad7" name="a92f976630cd12d57b224b719f14e9ad7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a92f976630cd12d57b224b719f14e9ad7">&#9670;&#160;</a></span>onInserisciRicorrente() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a92f976630cd12d57b224b719f14e9ad7">&#9670;&#160;</a></span>onInserisciRicorrente()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -619,78 +437,8 @@ Membri pubblici</h2></td></tr>
 
 </div>
 </div>
-<a id="afc51fff718fa8ceffa490ed2a5f53363" name="afc51fff718fa8ceffa490ed2a5f53363"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afc51fff718fa8ceffa490ed2a5f53363">&#9670;&#160;</a></span>onInserisciRicorrente() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController.onInserisciRicorrente </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codiceAula</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codiceDocente</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_tipo_attivita.html">TipoAttivita</a></td>          <td class="paramname"><span class="paramname"><em>tipoAttivita</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazione</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataInizio</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataTermine</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_fascia_oraria.html">FasciaOraria</a></td>          <td class="paramname"><span class="paramname"><em>fascia</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html">AutorizzazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Gestisce l'inserimento atomico di una prenotazione ricorrente settimanale (RF05.b, RF06). </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">codiceAula</td><td>Codice dell'aula. </td></tr>
-    <tr><td class="paramname">codiceDocente</td><td>Codice del docente. </td></tr>
-    <tr><td class="paramname">tipoAttivita</td><td>Tipologia di attivita'. </td></tr>
-    <tr><td class="paramname">denominazione</td><td>Denominazione dell'attivita'. </td></tr>
-    <tr><td class="paramname">dataInizio</td><td>Prima data della serie. </td></tr>
-    <tr><td class="paramname">dataTermine</td><td>Data finale inclusa della serie. </td></tr>
-    <tr><td class="paramname">fascia</td><td>Fascia oraria. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista delle prenotazioni create. </dd></dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html" title="Segnala credenziali errate, password attuale non valida o un&#39;operazione non permessa al ruolo corrent...">AutorizzazioneException</a></td><td>Se l'utente corrente non e' Operatore. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html" title="Segnala un dato non valido inserito dall&#39;utente: campo obbligatorio mancante, e-mail non valida,...">ValidazioneException</a></td><td>Se i dati o le date non sono validi. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html" title="Eccezione lanciata quando una prenotazione o richiesta presenta conflitti orari o aula non disponibil...">ConflittoPrenotazioneException</a></td><td>Se almeno una data presenta conflitti. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.">PersistenzaException</a></td><td>Se il salvataggio fallisce. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="ab791a18bab9042927ecbdf3abdb06d77" name="ab791a18bab9042927ecbdf3abdb06d77"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab791a18bab9042927ecbdf3abdb06d77">&#9670;&#160;</a></span>onInserisciSingola() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab791a18bab9042927ecbdf3abdb06d77">&#9670;&#160;</a></span>onInserisciSingola()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -749,70 +497,6 @@ Membri pubblici</h2></td></tr>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_roomly_exception.html" title="Classe base di tutte le eccezioni di dominio di ROOMLY.">RoomlyException</a></td><td>se i dati non sono validi, c'è un conflitto o il salvataggio non riesce </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a5cd7fcb6f04b107cc4bd2b9a46f1f2b3" name="a5cd7fcb6f04b107cc4bd2b9a46f1f2b3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5cd7fcb6f04b107cc4bd2b9a46f1f2b3">&#9670;&#160;</a></span>onInserisciSingola() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController.onInserisciSingola </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codiceAula</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codiceDocente</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_tipo_attivita.html">TipoAttivita</a></td>          <td class="paramname"><span class="paramname"><em>tipoAttivita</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazione</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_fascia_oraria.html">FasciaOraria</a></td>          <td class="paramname"><span class="paramname"><em>fascia</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html">AutorizzazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Gestisce l'inserimento di una prenotazione singola (RF05.a). </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">codiceAula</td><td>Codice dell'aula. </td></tr>
-    <tr><td class="paramname">codiceDocente</td><td>Codice del docente. </td></tr>
-    <tr><td class="paramname">tipoAttivita</td><td>Tipologia di attivita'. </td></tr>
-    <tr><td class="paramname">denominazione</td><td>Denominazione dell'attivita'. </td></tr>
-    <tr><td class="paramname">data</td><td>Data della prenotazione. </td></tr>
-    <tr><td class="paramname">fascia</td><td>Fascia oraria. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>La <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html" title="Rappresenta un singola prenotazione confermata sul calendario di ROOMLY.">Prenotazione</a> confermata. </dd></dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html" title="Segnala credenziali errate, password attuale non valida o un&#39;operazione non permessa al ruolo corrent...">AutorizzazioneException</a></td><td>Se l'utente corrente non e' Operatore. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html" title="Segnala un dato non valido inserito dall&#39;utente: campo obbligatorio mancante, e-mail non valida,...">ValidazioneException</a></td><td>Se i dati non sono validi. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html" title="Eccezione lanciata quando una prenotazione o richiesta presenta conflitti orari o aula non disponibil...">ConflittoPrenotazioneException</a></td><td>Se esistono conflitti o aula non disponibile. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.">PersistenzaException</a></td><td>Se il salvataggio fallisce. </td></tr>
   </table>
   </dd>
 </dl>
@@ -891,82 +575,6 @@ Membri pubblici</h2></td></tr>
 
 </div>
 </div>
-<a id="aef0c8aa8a65ce3eaec8c26f14bb8878e" name="aef0c8aa8a65ce3eaec8c26f14bb8878e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef0c8aa8a65ce3eaec8c26f14bb8878e">&#9670;&#160;</a></span>onModificaPrenotazione()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController.onModificaPrenotazione </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idPrenotazione</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovoCodiceAula</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovoCodiceDocente</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_tipo_attivita.html">TipoAttivita</a></td>          <td class="paramname"><span class="paramname"><em>nuovoTipo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovaDenominazione</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>nuovaData</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_fascia_oraria.html">FasciaOraria</a></td>          <td class="paramname"><span class="paramname"><em>nuovaFascia</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>includiSuccessive</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html">AutorizzazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Gestisce la modifica di una prenotazione singola o di una serie futura (RF12). </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">idPrenotazione</td><td>ID della prenotazione. </td></tr>
-    <tr><td class="paramname">nuovoCodiceAula</td><td>Nuovo codice aula. </td></tr>
-    <tr><td class="paramname">nuovoCodiceDocente</td><td>Nuovo codice docente. </td></tr>
-    <tr><td class="paramname">nuovoTipo</td><td>Nuova tipologia di attivita'. </td></tr>
-    <tr><td class="paramname">nuovaDenominazione</td><td>Nuova denominazione. </td></tr>
-    <tr><td class="paramname">nuovaData</td><td>Nuova data. </td></tr>
-    <tr><td class="paramname">nuovaFascia</td><td>Nuova fascia oraria. </td></tr>
-    <tr><td class="paramname">includiSuccessive</td><td>true per applicare la modifica anche alle occorrenze successive. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista delle prenotazioni aggiornate. </dd></dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html" title="Segnala credenziali errate, password attuale non valida o un&#39;operazione non permessa al ruolo corrent...">AutorizzazioneException</a></td><td>Se l'utente corrente non e' Operatore. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_validazione_exception.html" title="Segnala un dato non valido inserito dall&#39;utente: campo obbligatorio mancante, e-mail non valida,...">ValidazioneException</a></td><td>Se la prenotazione o i nuovi dati non sono validi. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_conflitto_prenotazione_exception.html" title="Eccezione lanciata quando una prenotazione o richiesta presenta conflitti orari o aula non disponibil...">ConflittoPrenotazioneException</a></td><td>Se la modifica genera conflitti. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.">PersistenzaException</a></td><td>Se il salvataggio fallisce. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="a30d05603d0f2b44efd74f819c83680b6" name="a30d05603d0f2b44efd74f819c83680b6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a30d05603d0f2b44efd74f819c83680b6">&#9670;&#160;</a></span>onModificaSerieFutura()</h2>
 
@@ -1033,9 +641,8 @@ Membri pubblici</h2></td></tr>
 
 </div>
 </div>
-<hr/>La documentazione per questa classe è stata generata a partire dai seguenti file:<ul>
-<li>/Users/stefanomascolo/Desktop/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/controller/<b>PrenotazioneController.java</b></li>
-<li>/Users/stefanomascolo/Desktop/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/controller/<b>PrenotazioniController.java</b></li>
+<hr/>La documentazione per questa classe è stata generata a partire dal seguente file:<ul>
+<li>C:/Users/sorre/Documents/NetBeansProjects/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/controller/<b>PrenotazioniController.java</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

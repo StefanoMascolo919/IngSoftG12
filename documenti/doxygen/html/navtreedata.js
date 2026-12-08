@@ -41,7 +41,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html#a83b8b6c97e37966b520ad5b05a7b2285"
+"classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html#a255f8c71f0625609114374f169eec28e"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';

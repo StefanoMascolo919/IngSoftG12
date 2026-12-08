@@ -132,12 +132,11 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:adc08c8164279702c319aef1d270f30ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la motivazione testuale del conflitto.  <br /></td></tr>
 <tr class="memitem:a774a64e6a73d635491907852d59b3688" id="r_a774a64e6a73d635491907852d59b3688"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a774a64e6a73d635491907852d59b3688">getPrenotazione</a> ()</td></tr>
 <tr class="memdesc:a774a64e6a73d635491907852d59b3688"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'eventuale prenotazione esistente in conflitto.  <br /></td></tr>
-<tr class="memitem:ae718d100113f42ed6208f1e12cb6da99" id="r_ae718d100113f42ed6208f1e12cb6da99"><td class="memItemLeft"><a id="ae718d100113f42ed6208f1e12cb6da99" name="ae718d100113f42ed6208f1e12cb6da99"></a>
-String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
+<tr class="memitem:ae718d100113f42ed6208f1e12cb6da99" id="r_ae718d100113f42ed6208f1e12cb6da99"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ae718d100113f42ed6208f1e12cb6da99">toString</a> ()</td></tr>
+<tr class="memdesc:ae718d100113f42ed6208f1e12cb6da99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rappresentazione testuale per i messaggi e il debug.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Descrive in modo immutabile un singolo conflitto rilevato durante la verifica (RF06). </p>
-<p><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_conflitto_prenotazione.html" title="Descrive in modo immutabile un singolo conflitto rilevato durante la verifica (RF06).">ConflittoPrenotazione</a> </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="aee4d930f35a1253102466a1413d23d42" name="aee4d930f35a1253102466a1413d23d42"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aee4d930f35a1253102466a1413d23d42">&#9670;&#160;</a></span>ConflittoPrenotazione()</h2>
@@ -166,9 +165,9 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 <p>Crea un nuovo oggetto conflitto. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">data</td><td>Data in cui si e' verificato il conflitto </td></tr>
+    <tr><td class="paramname">data</td><td>Data in cui si è verificato il conflitto </td></tr>
     <tr><td class="paramname">motivo</td><td>Descrizione leggibile del conflitto (es. aula occupata, docente occupato, aula non disponibile). </td></tr>
-    <tr><td class="paramname">prenotazioneInConflitto</td><td>Eventuale prenotazione gia' esistente che causa il conflitto(null se l'aula e' non disponibile). </td></tr>
+    <tr><td class="paramname">prenotazioneInConflitto</td><td>Eventuale prenotazione già esistente che causa il conflitto (null se l'aula è non disponibile). </td></tr>
   </table>
   </dd>
 </dl>
@@ -232,12 +231,32 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce l'eventuale prenotazione esistente in conflitto. </p>
-<dl class="section return"><dt>Restituisce</dt><dd><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html" title="Rappresenta un singola prenotazione confermata sul calendario di ROOMLY.">Prenotazione</a> in conflitto, oppure null se il blocco dipende dall'indisponibilita' dell'aula. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html" title="Rappresenta una singola prenotazione confermata sul calendario di ROOMLY.">Prenotazione</a> in conflitto, oppure null se il blocco dipende dall'indisponibilità dell'aula. </dd></dl>
+
+</div>
+</div>
+<a id="ae718d100113f42ed6208f1e12cb6da99" name="ae718d100113f42ed6208f1e12cb6da99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae718d100113f42ed6208f1e12cb6da99">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String it.unisa.diem.softeng.g12.roomly.model.ConflittoPrenotazione.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rappresentazione testuale per i messaggi e il debug. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Una descrizione leggibile. </dd></dl>
 
 </div>
 </div>
 <hr/>La documentazione per questa classe è stata generata a partire dal seguente file:<ul>
-<li>/Users/stefanomascolo/Desktop/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/model/<b>ConflittoPrenotazione.java</b></li>
+<li>C:/Users/sorre/Documents/NetBeansProjects/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/model/<b>ConflittoPrenotazione.java</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

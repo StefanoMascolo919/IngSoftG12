@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Rappresenta un'aula del dipartimento universitario in ROOMLY Custodice l'anagrafica (con codice identificativo immutabile) e gestisce direttamente lo stato di disponibilita' e l'eventuale ripristino automatico alla data prevista (RF03, RF14).  
+<p>Rappresenta un'aula del dipartimento universitario in ROOMLY.  
  <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.model.Aula</div>
@@ -125,9 +125,9 @@ Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.model.Aula</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
 <tr class="memitem:a958d47234ca90c524bc77d8e0c079c54" id="r_a958d47234ca90c524bc77d8e0c079c54"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a958d47234ca90c524bc77d8e0c079c54">Aula</a> (String codiceIdentificativo, String nome, String edificio, String piano, int capienza, String noteDotazioni)</td></tr>
-<tr class="memdesc:a958d47234ca90c524bc77d8e0c079c54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cra una nuova aula in stato DISPONIBILE.  <br /></td></tr>
+<tr class="memdesc:a958d47234ca90c524bc77d8e0c079c54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una nuova aula in stato DISPONIBILE.  <br /></td></tr>
 <tr class="memitem:a31d9642380798ce1fba50437781c7c90" id="r_a31d9642380798ce1fba50437781c7c90"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a31d9642380798ce1fba50437781c7c90">getCodiceIdentificativo</a> ()</td></tr>
-<tr class="memdesc:a31d9642380798ce1fba50437781c7c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restitusice il codice identificativo univoco dell'aula.  <br /></td></tr>
+<tr class="memdesc:a31d9642380798ce1fba50437781c7c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice identificativo univoco dell'aula.  <br /></td></tr>
 <tr class="memitem:afc0da78937891d107b4f97e32fb4bf79" id="r_afc0da78937891d107b4f97e32fb4bf79"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#afc0da78937891d107b4f97e32fb4bf79">getNome</a> ()</td></tr>
 <tr class="memdesc:afc0da78937891d107b4f97e32fb4bf79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il nome dell'aula.  <br /></td></tr>
 <tr class="memitem:a2f89233246516bcf9e55cea71b417859" id="r_a2f89233246516bcf9e55cea71b417859"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2f89233246516bcf9e55cea71b417859">setNome</a> (String nome)</td></tr>
@@ -149,28 +149,28 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a57bc14d7bce907ffcf2a417d74a4f585" id="r_a57bc14d7bce907ffcf2a417d74a4f585"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a57bc14d7bce907ffcf2a417d74a4f585">setNoteDotazioni</a> (String noteDotazioni)</td></tr>
 <tr class="memdesc:a57bc14d7bce907ffcf2a417d74a4f585"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna le note sulle dotazioni tecniche.  <br /></td></tr>
 <tr class="memitem:a2acab1fd22817455c7e3a480d9ff31fa" id="r_a2acab1fd22817455c7e3a480d9ff31fa"><td class="memItemLeft"><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_stato_aula.html">StatoAula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2acab1fd22817455c7e3a480d9ff31fa">getStato</a> ()</td></tr>
-<tr class="memdesc:a2acab1fd22817455c7e3a480d9ff31fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce lo stato corrente di disponibilita' dell'aula.  <br /></td></tr>
+<tr class="memdesc:a2acab1fd22817455c7e3a480d9ff31fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce lo stato corrente di disponibilità dell'aula.  <br /></td></tr>
 <tr class="memitem:aa33f7f43121dd2c9232829cdf835c335" id="r_aa33f7f43121dd2c9232829cdf835c335"><td class="memItemLeft">LocalDate&#160;</td><td class="memItemRight"><a class="el" href="#aa33f7f43121dd2c9232829cdf835c335">getDataRipristino</a> ()</td></tr>
-<tr class="memdesc:aa33f7f43121dd2c9232829cdf835c335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la data prevista di ripristino della disponibilita'.  <br /></td></tr>
+<tr class="memdesc:aa33f7f43121dd2c9232829cdf835c335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la data prevista di ripristino della disponibilità.  <br /></td></tr>
 <tr class="memitem:a735dabf972f8b522798a56fa56477c16" id="r_a735dabf972f8b522798a56fa56477c16"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a735dabf972f8b522798a56fa56477c16">impostaNonDisponibile</a> (LocalDate dataRipristino)</td></tr>
 <tr class="memdesc:a735dabf972f8b522798a56fa56477c16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta l'aula come temporaneamente non disponibile.  <br /></td></tr>
 <tr class="memitem:aac99bb0150255adf5f70174671259f6f" id="r_aac99bb0150255adf5f70174671259f6f"><td class="memItemLeft"><a id="aac99bb0150255adf5f70174671259f6f" name="aac99bb0150255adf5f70174671259f6f"></a>
 void&#160;</td><td class="memItemRight"><b>ripristinaDisponibilita</b> ()</td></tr>
 <tr class="memdesc:aac99bb0150255adf5f70174671259f6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ripristina manualmente l'aula allo stato DISPONIBILE azzerando la data di ripristino. <br /></td></tr>
 <tr class="memitem:a001618e210663fe0e332f82f81061e3b" id="r_a001618e210663fe0e332f82f81061e3b"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a001618e210663fe0e332f82f81061e3b">isDisponibileInData</a> (LocalDate data)</td></tr>
-<tr class="memdesc:a001618e210663fe0e332f82f81061e3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se l'aula e' prenotabilel in una determinata data.  <br /></td></tr>
+<tr class="memdesc:a001618e210663fe0e332f82f81061e3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se l'aula è prenotabile in una determinata data.  <br /></td></tr>
 <tr class="memitem:a0fbe453b2eff5f164a5efeb90d549014" id="r_a0fbe453b2eff5f164a5efeb90d549014"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a0fbe453b2eff5f164a5efeb90d549014">aggiornaStatoSeScaduto</a> (LocalDate dataCorrente)</td></tr>
 <tr class="memdesc:a0fbe453b2eff5f164a5efeb90d549014"><td class="mdescLeft">&#160;</td><td class="mdescRight">Riporta automaticamente l'aula a DISPONIBILE se la data corrente ha raggiunto dataRipristino.  <br /></td></tr>
-<tr class="memitem:abbcd8a4bcf5d3f2f15834c685a5daec3" id="r_abbcd8a4bcf5d3f2f15834c685a5daec3"><td class="memItemLeft"><a id="abbcd8a4bcf5d3f2f15834c685a5daec3" name="abbcd8a4bcf5d3f2f15834c685a5daec3"></a>
-boolean&#160;</td><td class="memItemRight"><b>equals</b> (Object o)</td></tr>
-<tr class="memitem:a72c72de07f12f1b2009ce87a016a0a6e" id="r_a72c72de07f12f1b2009ce87a016a0a6e"><td class="memItemLeft"><a id="a72c72de07f12f1b2009ce87a016a0a6e" name="a72c72de07f12f1b2009ce87a016a0a6e"></a>
-int&#160;</td><td class="memItemRight"><b>hashCode</b> ()</td></tr>
-<tr class="memitem:a0abc18a0fe09173d0c542cdbec43ab41" id="r_a0abc18a0fe09173d0c542cdbec43ab41"><td class="memItemLeft"><a id="a0abc18a0fe09173d0c542cdbec43ab41" name="a0abc18a0fe09173d0c542cdbec43ab41"></a>
-String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
+<tr class="memitem:abbcd8a4bcf5d3f2f15834c685a5daec3" id="r_abbcd8a4bcf5d3f2f15834c685a5daec3"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#abbcd8a4bcf5d3f2f15834c685a5daec3">equals</a> (Object o)</td></tr>
+<tr class="memdesc:abbcd8a4bcf5d3f2f15834c685a5daec3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Due oggetti sono uguali se hanno lo stesso codice identificativo.  <br /></td></tr>
+<tr class="memitem:a72c72de07f12f1b2009ce87a016a0a6e" id="r_a72c72de07f12f1b2009ce87a016a0a6e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a72c72de07f12f1b2009ce87a016a0a6e">hashCode</a> ()</td></tr>
+<tr class="memdesc:a72c72de07f12f1b2009ce87a016a0a6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Codice hash coerente con equals, calcolato su codice identificativo.  <br /></td></tr>
+<tr class="memitem:a0abc18a0fe09173d0c542cdbec43ab41" id="r_a0abc18a0fe09173d0c542cdbec43ab41"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a0abc18a0fe09173d0c542cdbec43ab41">toString</a> ()</td></tr>
+<tr class="memdesc:a0abc18a0fe09173d0c542cdbec43ab41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rappresentazione testuale per i messaggi e il debug.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Rappresenta un'aula del dipartimento universitario in ROOMLY Custodice l'anagrafica (con codice identificativo immutabile) e gestisce direttamente lo stato di disponibilita' e l'eventuale ripristino automatico alla data prevista (RF03, RF14). </p>
-<p><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula del dipartimento universitario in ROOMLY Custodice l&#39;anagrafica (con codice ident...">Aula</a> </p>
+<div class="textblock"><p>Rappresenta un'aula del dipartimento universitario in ROOMLY. </p>
+<p>Custodisce l'anagrafica (con codice identificativo immutabile) e gestisce direttamente lo stato di disponibilità e l'eventuale ripristino automatico alla data prevista (RF03, RF14). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="a958d47234ca90c524bc77d8e0c079c54" name="a958d47234ca90c524bc77d8e0c079c54"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a958d47234ca90c524bc77d8e0c079c54">&#9670;&#160;</a></span>Aula()</h2>
@@ -211,7 +211,7 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Cra una nuova aula in stato DISPONIBILE. </p>
+<p>Crea una nuova aula in stato DISPONIBILE. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">codiceIdentificativo</td><td>Codice univoco immutabile dell'aula </td></tr>
@@ -249,7 +249,33 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se lo stato e' stato aggiornato a DISPONIBILE, false se non e' cambiato nulla. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se lo stato è stato aggiornato a DISPONIBILE, false se non è cambiato nulla. </dd></dl>
+
+</div>
+</div>
+<a id="abbcd8a4bcf5d3f2f15834c685a5daec3" name="abbcd8a4bcf5d3f2f15834c685a5daec3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbcd8a4bcf5d3f2f15834c685a5daec3">&#9670;&#160;</a></span>equals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.softeng.g12.roomly.model.Aula.equals </td>
+          <td>(</td>
+          <td class="paramtype">Object</td>          <td class="paramname"><span class="paramname"><em>o</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Due oggetti sono uguali se hanno lo stesso codice identificativo. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">o</td><td>Oggetto da confrontare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se o ha lo stesso codice identificativo, false altrimenti. </dd></dl>
 
 </div>
 </div>
@@ -288,7 +314,7 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restitusice il codice identificativo univoco dell'aula. </p>
+<p>Restituisce il codice identificativo univoco dell'aula. </p>
 <dl class="section return"><dt>Restituisce</dt><dd>Codice identificativo. </dd></dl>
 
 </div>
@@ -308,8 +334,8 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce la data prevista di ripristino della disponibilita'. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Data di ripristino, oppure null se l'aula e' disponibile o non ha una data di fine indisponibilita'. </dd></dl>
+<p>Restituisce la data prevista di ripristino della disponibilità. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Data di ripristino, oppure null se l'aula è disponibile o non ha una data di fine indisponibilità. </dd></dl>
 
 </div>
 </div>
@@ -369,7 +395,7 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce le note sulle dotazioni tecniche dell'aula. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Note dotazioni (puo' essere null o vuota). </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Note dotazioni (può essere null o vuota). </dd></dl>
 
 </div>
 </div>
@@ -408,8 +434,28 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce lo stato corrente di disponibilita' dell'aula. </p>
+<p>Restituisce lo stato corrente di disponibilità dell'aula. </p>
 <dl class="section return"><dt>Restituisce</dt><dd><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_stato_aula.html#ad4e3cfe1366100064a5bc38a86376fe1" title="L&#39;aula è attiva e può essere prenotata.">StatoAula.DISPONIBILE</a> oppure <a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_stato_aula.html#a1cb636c5011fd7b1f33f4ccb12ce0841" title="L&#39;aula è temporaneamente inagibile ed esclusa dalle prenotazioni.">StatoAula.NON_DISPONIBILE</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a72c72de07f12f1b2009ce87a016a0a6e" name="a72c72de07f12f1b2009ce87a016a0a6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72c72de07f12f1b2009ce87a016a0a6e">&#9670;&#160;</a></span>hashCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int it.unisa.diem.softeng.g12.roomly.model.Aula.hashCode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Codice hash coerente con equals, calcolato su codice identificativo. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Il codice hash. </dd></dl>
 
 </div>
 </div>
@@ -431,7 +477,7 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 <p>Imposta l'aula come temporaneamente non disponibile. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dataRipristino</td><td>Data di ripristino automatico (puo' essere null se a tempo indeterminato). </td></tr>
+    <tr><td class="paramname">dataRipristino</td><td>Data di ripristino automatico (può essere null se a tempo indeterminato). </td></tr>
   </table>
   </dd>
 </dl>
@@ -453,8 +499,8 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se l'aula e' prenotabilel in una determinata data. </p>
-<p>Restituisce true se l'aula e' gia' DISPONIBILE oppure se la data richiesta e' uguale o scucessiva alla dataRipristino prevista (RF14).</p>
+<p>Verifica se l'aula è prenotabile in una determinata data. </p>
+<p>Restituisce true se l'aula è già DISPONIBILE oppure se la data richiesta è uguale o successiva alla dataRipristino prevista (RF14).</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>La data da controllare. </td></tr>
@@ -590,8 +636,28 @@ String&#160;</td><td class="memItemRight"><b>toString</b> ()</td></tr>
 
 </div>
 </div>
+<a id="a0abc18a0fe09173d0c542cdbec43ab41" name="a0abc18a0fe09173d0c542cdbec43ab41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0abc18a0fe09173d0c542cdbec43ab41">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String it.unisa.diem.softeng.g12.roomly.model.Aula.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rappresentazione testuale per i messaggi e il debug. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Una descrizione leggibile. </dd></dl>
+
+</div>
+</div>
 <hr/>La documentazione per questa classe è stata generata a partire dal seguente file:<ul>
-<li>/Users/stefanomascolo/Desktop/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/model/<b>Aula.java</b></li>
+<li>C:/Users/sorre/Documents/NetBeansProjects/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/model/<b>Aula.java</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

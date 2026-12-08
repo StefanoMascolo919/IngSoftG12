@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Implementazione di <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html" title="Contratto astroatto per la persostenza dell&#39;archivio applicativo di ROOMLY (RF08).">ArchivioRepository</a> basata su file locale (RF08, V01).  
+<p>Implementazione di <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html" title="Contratto astratto per la persistenza dell&#39;archivio applicativo di ROOMLY (RF08).">ArchivioRepository</a> basata su file locale (RF08, V01).  
  <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.persistence.FileArchivioRepository</div>
@@ -121,14 +121,14 @@ Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.persistence.FileArch
  <div class="center">
   <img src="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_file_archivio_repository.png" usemap="#it_2Eunisa_2Ediem_2Esofteng_2Eg12_2Eroomly_2Epersistence_2EFileArchivioRepository_map" alt=""/>
   <map id="it_2Eunisa_2Ediem_2Esofteng_2Eg12_2Eroomly_2Epersistence_2EFileArchivioRepository_map" name="it_2Eunisa_2Ediem_2Esofteng_2Eg12_2Eroomly_2Epersistence_2EFileArchivioRepository_map">
-<area href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html" title="Contratto astroatto per la persostenza dell&#39;archivio applicativo di ROOMLY (RF08)." alt="it.unisa.diem.softeng.g12.roomly.persistence.ArchivioRepository" shape="rect" coords="0,0,396,24"/>
+<area href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html" title="Contratto astratto per la persistenza dell&#39;archivio applicativo di ROOMLY (RF08)." alt="it.unisa.diem.softeng.g12.roomly.persistence.ArchivioRepository" shape="rect" coords="0,0,396,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
 <tr class="memitem:aab4b2eb1e160c69b57adf9287d1cc2e4" id="r_aab4b2eb1e160c69b57adf9287d1cc2e4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aab4b2eb1e160c69b57adf9287d1cc2e4">FileArchivioRepository</a> (Path percorsoFile)</td></tr>
-<tr class="memdesc:aab4b2eb1e160c69b57adf9287d1cc2e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una repository associato a uno specifico percorso su file system.  <br /></td></tr>
+<tr class="memdesc:aab4b2eb1e160c69b57adf9287d1cc2e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un repository associato a uno specifico percorso su file system.  <br /></td></tr>
 <tr class="memitem:ab343e9cc06b319898dfcb09d50afc800" id="r_ab343e9cc06b319898dfcb09d50afc800"><td class="memItemLeft">Path&#160;</td><td class="memItemRight"><a class="el" href="#ab343e9cc06b319898dfcb09d50afc800">getPercorsoFile</a> ()</td></tr>
 <tr class="memdesc:ab343e9cc06b319898dfcb09d50afc800"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il percorso del file gestito dal repository.  <br /></td></tr>
 <tr class="memitem:a0fbd380bd5f0064dabe4e4fc9e9145d1" id="r_a0fbd380bd5f0064dabe4e4fc9e9145d1"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_archivio_dati.html">ArchivioDati</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0fbd380bd5f0064dabe4e4fc9e9145d1">carica</a> ()  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a></td></tr>
@@ -137,8 +137,8 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:a7ca57a819e0f7a1a92ede86a9ac8ee31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva l'archivio su file locale in modo atomico tramite file temporaneo (RNF03).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Implementazione di <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html" title="Contratto astroatto per la persostenza dell&#39;archivio applicativo di ROOMLY (RF08).">ArchivioRepository</a> basata su file locale (RF08, V01). </p>
-<p>Prevede il salvataggio atomico tramite file temporanea (.tmp) per evitare la corruzione dell'archivio esistente in caso di errore di I/o (RNF03). <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_file_archivio_repository.html" title="Implementazione di ArchivioRepository basata su file locale (RF08, V01).">FileArchivioRepository</a> </p>
+<div class="textblock"><p>Implementazione di <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_archivio_repository.html" title="Contratto astratto per la persistenza dell&#39;archivio applicativo di ROOMLY (RF08).">ArchivioRepository</a> basata su file locale (RF08, V01). </p>
+<p>Prevede il salvataggio atomico tramite file temporaneo (.tmp) per evitare la corruzione dell'archivio esistente in caso di errore di I/O (RNF03). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="aab4b2eb1e160c69b57adf9287d1cc2e4" name="aab4b2eb1e160c69b57adf9287d1cc2e4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aab4b2eb1e160c69b57adf9287d1cc2e4">&#9670;&#160;</a></span>FileArchivioRepository()</h2>
@@ -155,7 +155,7 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Crea una repository associato a uno specifico percorso su file system. </p>
+<p>Crea un repository associato a uno specifico percorso su file system. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">percorsoFile</td><td>Percorso del file di archivio locale. </td></tr>
@@ -185,7 +185,7 @@ Membri pubblici</h2></td></tr>
 <dl class="section return"><dt>Restituisce</dt><dd>L'archivio caricato. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.">PersistenzaException</a></td><td>In caso di errore di lettura o file corrotto. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggio o esportazione.">PersistenzaException</a></td><td>In caso di errore di lettura o file corrotto. </td></tr>
   </table>
   </dd>
 </dl>
@@ -210,7 +210,7 @@ Membri pubblici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce il percorso del file gestito dal repository. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Percors del file di archivio. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Percorso del file di archivio. </dd></dl>
 
 </div>
 </div>
@@ -238,7 +238,7 @@ Membri pubblici</h2></td></tr>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.">PersistenzaException</a></td><td>In caso di errore di scrittura o spostamento del file. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggio o esportazione.">PersistenzaException</a></td><td>In caso di errore di scrittura o spostamento del file. </td></tr>
   </table>
   </dd>
 </dl>
@@ -248,7 +248,7 @@ Membri pubblici</h2></td></tr>
 </div>
 </div>
 <hr/>La documentazione per questa classe è stata generata a partire dal seguente file:<ul>
-<li>/Users/stefanomascolo/Desktop/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/persistence/<b>FileArchivioRepository.java</b></li>
+<li>C:/Users/sorre/Documents/NetBeansProjects/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/persistence/<b>FileArchivioRepository.java</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

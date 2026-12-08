@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Implementazioni di <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_prenotazioni.html" title="Contratto astratto per l&#39;esportazione dell&#39;elenco delle prenotazioni (RF15).">EsportatorePrenotazioni</a> in formato CSV (RF15).  
+<p>Implementazione di <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_prenotazioni.html" title="Contratto astratto per l&#39;esportazione dell&#39;elenco delle prenotazioni (RF15).">EsportatorePrenotazioni</a> in formato CSV (RF15).  
  <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.persistence.EsportatoreCSV</div>
@@ -127,12 +127,12 @@ Diagramma delle classi per it.unisa.diem.softeng.g12.roomly.persistence.Esportat
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a23c6b9f9aced6a28cad231df272fce72" id="r_a23c6b9f9aced6a28cad231df272fce72"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a23c6b9f9aced6a28cad231df272fce72">esporta</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; prenotazioni, Path destinazione)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a></td></tr>
+<tr class="memitem:a23c6b9f9aced6a28cad231df272fce72" id="r_a23c6b9f9aced6a28cad231df272fce72"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a23c6b9f9aced6a28cad231df272fce72">esporta</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; prenotazioni, Path destinazione)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
 <tr class="memdesc:a23c6b9f9aced6a28cad231df272fce72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esporta l'elenco delle prenotazioni in un file CSV.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Implementazioni di <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_prenotazioni.html" title="Contratto astratto per l&#39;esportazione dell&#39;elenco delle prenotazioni (RF15).">EsportatorePrenotazioni</a> in formato CSV (RF15). </p>
-<p>Scrive per ogni prenotazione data, orario, aula, docente, tipo e denominazione dell'attivita'. <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_c_s_v.html" title="Implementazioni di EsportatorePrenotazioni in formato CSV (RF15).">EsportatoreCSV</a> </p>
+<div class="textblock"><p>Implementazione di <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1persistence_1_1_esportatore_prenotazioni.html" title="Contratto astratto per l&#39;esportazione dell&#39;elenco delle prenotazioni (RF15).">EsportatorePrenotazioni</a> in formato CSV (RF15). </p>
+<p>Scrive per ogni prenotazione data, orario, aula, docente, tipo e denominazione dell'attività. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
 <a id="a23c6b9f9aced6a28cad231df272fce72" name="a23c6b9f9aced6a28cad231df272fce72"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a23c6b9f9aced6a28cad231df272fce72">&#9670;&#160;</a></span>esporta()</h2>
@@ -157,13 +157,13 @@ Membri pubblici</h2></td></tr>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazioni</td><td>Elenco completo delle prenotazioni da esportare. </td></tr>
-    <tr><td class="paramname">destinazione</td><td>Percorso del file .csv di destinazione </td></tr>
+    <tr><td class="paramname">destinazione</td><td>Percorso del file .csv di destinazione. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggo o esportazione.">PersistenzaException</a></td><td>Se si verifica un errore di I/O durante la creazione del file. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O durante il caricamento, salvataggio o esportazione.">PersistenzaException</a></td><td>Se si verifica un errore di I/O durante la creazione del file. </td></tr>
   </table>
   </dd>
 </dl>
@@ -173,7 +173,7 @@ Membri pubblici</h2></td></tr>
 </div>
 </div>
 <hr/>La documentazione per questa classe è stata generata a partire dal seguente file:<ul>
-<li>/Users/stefanomascolo/Desktop/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/persistence/<b>EsportatoreCSV.java</b></li>
+<li>C:/Users/sorre/Documents/NetBeansProjects/IngSoftG12/src/main/java/it/unisa/diem/softeng/g12/roomly/persistence/<b>EsportatoreCSV.java</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

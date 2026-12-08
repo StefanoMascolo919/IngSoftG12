@@ -54,6 +54,13 @@ var annotated_dup =
                   [ "SistemaRoomly", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_sistema_roomly" ],
                   [ "VerificatoreSovrapposizioni", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_verificatore_sovrapposizioni.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1service_1_1_verificatore_sovrapposizioni" ]
                 ] ],
+                [ "view", null, [
+                  [ "AulePanel", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_aule_panel.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_aule_panel" ],
+                  [ "DocentiPanel", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_docenti_panel.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_docenti_panel" ],
+                  [ "MainFrame", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_main_frame.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_main_frame" ],
+                  [ "PrenotazioniPanel", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_prenotazioni_panel.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_prenotazioni_panel" ],
+                  [ "RichiestePanel", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_richieste_panel.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_richieste_panel" ]
+                ] ],
                 [ "App", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1_app.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1_app" ]
               ] ]
             ] ]
