@@ -5,6 +5,7 @@ import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 /**
  * @brief Conversione e controllo del formato dei campi inseriti nella GUI.
@@ -33,7 +34,14 @@ final class FormatoCampi {
      * @throws ValidazioneException se il campo è vuoto o non è nel formato gg/mm/aaaa
      */
     static LocalDate data(String testo, String campo) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (testo == null || testo.isBlank()) {
+            throw new ValidazioneException("Il campo '" + campo + "' è obbligatorio.");
+        }
+        try {
+            return LocalDate.parse(testo.trim(), FORMATO_DATA);
+        } catch (DateTimeParseException e) {
+            throw new ValidazioneException("Il campo '" + campo + "' deve essere nel formato gg/mm/aaaa.");
+        }
     }
 
     /**
@@ -44,7 +52,10 @@ final class FormatoCampi {
      * @throws ValidazioneException se il campo non è vuoto e non è nel formato gg/mm/aaaa
      */
     static LocalDate dataFacoltativa(String testo, String campo) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (testo == null || testo.isBlank()) {
+            return null;
+        }
+        return data(testo, campo);
     }
 
     /**
@@ -55,7 +66,14 @@ final class FormatoCampi {
      * @throws ValidazioneException se il campo è vuoto o non è nel formato hh:mm
      */
     static LocalTime ora(String testo, String campo) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (testo == null || testo.isBlank()) {
+            throw new ValidazioneException("Il campo '" + campo + "' è obbligatorio.");
+        }
+        try {
+            return LocalTime.parse(testo.trim(), FORMATO_ORA);
+        } catch (DateTimeParseException e) {
+            throw new ValidazioneException("Il campo '" + campo + "' deve essere nel formato hh:mm.");
+        }
     }
 
     /**
@@ -66,7 +84,9 @@ final class FormatoCampi {
      * @throws ValidazioneException se un'ora non è valida o l'inizio non precede la fine
      */
     static FasciaOraria fascia(String inizio, String fine) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalTime oraInizio = ora(inizio, "Ora di inizio");
+        LocalTime oraFine = ora(fine, "Ora di fine");
+        return new FasciaOraria(oraInizio, oraFine);
     }
 
     /**
@@ -77,6 +97,17 @@ final class FormatoCampi {
      * @throws ValidazioneException se il testo non è un numero intero non negativo
      */
     static int intero(String testo, String campo) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (testo == null || testo.isBlank()) {
+            return 0;
+        }
+        try {
+            int valore = Integer.parseInt(testo.trim());
+            if (valore < 0) {
+                throw new ValidazioneException("Il campo '" + campo + "' deve essere un numero intero non negativo.");
+            }
+            return valore;
+        } catch (NumberFormatException e) {
+            throw new ValidazioneException("Il campo '" + campo + "' deve essere un numero intero non negativo.");
+        }
     }
 }

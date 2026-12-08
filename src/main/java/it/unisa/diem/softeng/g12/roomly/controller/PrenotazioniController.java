@@ -1,12 +1,15 @@
 package it.unisa.diem.softeng.g12.roomly.controller;
 
 import it.unisa.diem.softeng.g12.roomly.model.Aula;
+import it.unisa.diem.softeng.g12.roomly.model.FasciaOraria;
+import it.unisa.diem.softeng.g12.roomly.model.FiltroPrenotazioni;
 import it.unisa.diem.softeng.g12.roomly.model.Prenotazione;
 import it.unisa.diem.softeng.g12.roomly.model.TipoAttivita;
 import it.unisa.diem.softeng.g12.roomly.model.exception.RoomlyException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import it.unisa.diem.softeng.g12.roomly.service.SistemaRoomly;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -39,7 +42,13 @@ public class PrenotazioniController {
      */
     public List<Prenotazione> onCerca(String codiceAula, String codiceDocente, String dataDa, String dataA,
                                       TipoAttivita tipoAttivita) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate da = FormatoCampi.dataFacoltativa(dataDa, "Data da");
+        LocalDate a = FormatoCampi.dataFacoltativa(dataA, "Data a");
+        if (da != null && a != null && a.isBefore(da)) {
+            throw new ValidazioneException("La data finale non può precedere la data iniziale.");
+        }
+        FiltroPrenotazioni filtro = new FiltroPrenotazioni(codiceAula, codiceDocente, da, a, tipoAttivita);
+        return sistema.cercaPrenotazioni(filtro);
     }
 
     /**
@@ -53,7 +62,12 @@ public class PrenotazioniController {
      */
     public List<Aula> onCercaAuleLibere(String data, String oraInizio, String oraFine, String capienzaMinima)
             throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate giorno = FormatoCampi.data(data, "Data");
+        FasciaOraria fascia = FormatoCampi.fascia(oraInizio, oraFine);
+        Integer capMin = (capienzaMinima == null || capienzaMinima.isBlank())
+                ? null
+                : FormatoCampi.intero(capienzaMinima, "Capienza minima");
+        return sistema.cercaAuleLibere(giorno, fascia, capMin);
     }
 
     /**
@@ -70,7 +84,9 @@ public class PrenotazioniController {
     public void onInserisciSingola(String codiceAula, String codiceDocente, String data, String oraInizio,
                                    String oraFine, TipoAttivita tipoAttivita, String denominazione)
             throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate giorno = FormatoCampi.data(data, "Data");
+        FasciaOraria fascia = FormatoCampi.fascia(oraInizio, oraFine);
+        sistema.inserisciPrenotazioneSingola(codiceAula, codiceDocente, tipoAttivita, denominazione, giorno, fascia);
     }
 
     /**
@@ -88,7 +104,11 @@ public class PrenotazioniController {
     public void onInserisciRicorrente(String codiceAula, String codiceDocente, String dataInizio,
                                       String dataTermine, String oraInizio, String oraFine,
                                       TipoAttivita tipoAttivita, String denominazione) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate inizio = FormatoCampi.data(dataInizio, "Data di inizio");
+        LocalDate termine = FormatoCampi.data(dataTermine, "Data di termine");
+        FasciaOraria fascia = FormatoCampi.fascia(oraInizio, oraFine);
+        sistema.inserisciPrenotazioneRicorrente(
+                codiceAula, codiceDocente, tipoAttivita, denominazione, inizio, termine, fascia);
     }
 
     /**
@@ -106,7 +126,9 @@ public class PrenotazioniController {
     public void onModificaOccorrenza(String id, String codiceAula, String codiceDocente, String data,
                                      String oraInizio, String oraFine, TipoAttivita tipoAttivita,
                                      String denominazione) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate giorno = FormatoCampi.data(data, "Data");
+        FasciaOraria fascia = FormatoCampi.fascia(oraInizio, oraFine);
+        sistema.modificaOccorrenza(id, codiceAula, codiceDocente, tipoAttivita, denominazione, giorno, fascia);
     }
 
     /**
@@ -123,7 +145,8 @@ public class PrenotazioniController {
     public void onModificaSerieFutura(String id, String codiceAula, String codiceDocente, String oraInizio,
                                       String oraFine, TipoAttivita tipoAttivita, String denominazione)
             throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        FasciaOraria fascia = FormatoCampi.fascia(oraInizio, oraFine);
+        sistema.modificaSerieFutura(id, codiceAula, codiceDocente, tipoAttivita, denominazione, fascia);
     }
 
     /**
@@ -132,7 +155,7 @@ public class PrenotazioniController {
      * @throws RoomlyException se la prenotazione non esiste o il salvataggio non riesce
      */
     public void onCancellaOccorrenza(String id) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.cancellaOccorrenza(id);
     }
 
     /**
@@ -141,7 +164,7 @@ public class PrenotazioniController {
      * @throws RoomlyException se la prenotazione non esiste o il salvataggio non riesce
      */
     public void onCancellaSerieFutura(String id) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.cancellaSerieFutura(id);
     }
 
     /**
@@ -150,6 +173,6 @@ public class PrenotazioniController {
      * @throws RoomlyException se la scrittura non riesce
      */
     public void onEsportaCSV(Path destinazione) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.esportaPrenotazioniCSV(destinazione);
     }
 }

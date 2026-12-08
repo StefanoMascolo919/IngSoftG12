@@ -7,6 +7,7 @@ import it.unisa.diem.softeng.g12.roomly.model.StatoAula;
 import it.unisa.diem.softeng.g12.roomly.model.exception.RoomlyException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import it.unisa.diem.softeng.g12.roomly.service.SistemaRoomly;
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -32,7 +33,10 @@ public class AnagraficheController {
      * @return i docenti in ordine di cognome e nome
      */
     public List<Docente> onCercaDocenti(String testo) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (testo == null || testo.isBlank()) {
+            return sistema.elencaDocenti();
+        }
+        return sistema.cercaDocenti(testo);
     }
 
     /**
@@ -43,7 +47,13 @@ public class AnagraficheController {
      * @throws ValidazioneException se la capienza non è un numero valido
      */
     public List<Aula> onCercaAule(String testo, String capienzaMinima) throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        Integer capMin = (capienzaMinima == null || capienzaMinima.isBlank())
+                ? null
+                : FormatoCampi.intero(capienzaMinima, "Capienza minima");
+        if ((testo == null || testo.isBlank()) && capMin == null) {
+            return sistema.elencaAule();
+        }
+        return sistema.cercaAule(testo, capMin);
     }
 
     /**
@@ -57,7 +67,7 @@ public class AnagraficheController {
      */
     public void onInserisciDocente(String codice, String nome, String cognome, String email,
                                    String passwordProvvisoria) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.inserisciDocente(codice, email, nome, cognome, passwordProvvisoria);
     }
 
     /**
@@ -70,7 +80,7 @@ public class AnagraficheController {
      */
     public void onModificaDocente(String codice, String nome, String cognome, String email)
             throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.modificaDocente(codice, email, nome, cognome);
     }
 
     /**
@@ -88,7 +98,12 @@ public class AnagraficheController {
     public void onInserisciAula(String codice, String nome, String edificio, String piano, String capienza,
                                 String noteDotazioni, StatoAula stato, String dataRipristino)
             throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (capienza == null || capienza.isBlank()) {
+            throw new ValidazioneException("Il campo 'Capienza' è obbligatorio.");
+        }
+        int cap = FormatoCampi.intero(capienza, "Capienza");
+        LocalDate ripristino = FormatoCampi.dataFacoltativa(dataRipristino, "Data di ripristino");
+        sistema.inserisciAula(codice, nome, edificio, piano, cap, noteDotazioni, stato, ripristino);
     }
 
     /**
@@ -103,7 +118,11 @@ public class AnagraficheController {
      */
     public void onModificaAula(String codice, String nome, String edificio, String piano, String capienza,
                                String noteDotazioni) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (capienza == null || capienza.isBlank()) {
+            throw new ValidazioneException("Il campo 'Capienza' è obbligatorio.");
+        }
+        int cap = FormatoCampi.intero(capienza, "Capienza");
+        sistema.modificaAula(codice, nome, edificio, piano, cap, noteDotazioni);
     }
 
     /**
@@ -113,7 +132,7 @@ public class AnagraficheController {
      * @throws RoomlyException se il docente non esiste
      */
     public RiepilogoImpatti onImpattiDocente(String codice) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        return sistema.calcolaImpattiDocente(codice);
     }
 
     /**
@@ -123,7 +142,7 @@ public class AnagraficheController {
      * @throws RoomlyException se l'aula non esiste
      */
     public RiepilogoImpatti onImpattiAula(String codice) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        return sistema.calcolaImpattiAula(codice);
     }
 
     /**
@@ -132,7 +151,7 @@ public class AnagraficheController {
      * @throws RoomlyException se il docente non esiste o il salvataggio non riesce
      */
     public void onCancellaDocente(String codice) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.cancellaDocente(codice);
     }
 
     /**
@@ -141,7 +160,7 @@ public class AnagraficheController {
      * @throws RoomlyException se l'aula non esiste o il salvataggio non riesce
      */
     public void onCancellaAula(String codice) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.cancellaAula(codice);
     }
 
     /**
@@ -153,7 +172,8 @@ public class AnagraficheController {
      */
     public RiepilogoImpatti onImpattiIndisponibilita(String codice, String dataRipristino)
             throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate ripristino = FormatoCampi.dataFacoltativa(dataRipristino, "Data di ripristino");
+        return sistema.calcolaImpattiIndisponibilita(codice, ripristino);
     }
 
     /**
@@ -163,7 +183,8 @@ public class AnagraficheController {
      * @throws RoomlyException se i dati non sono validi o il salvataggio non riesce
      */
     public void onImpostaIndisponibilita(String codice, String dataRipristino) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate ripristino = FormatoCampi.dataFacoltativa(dataRipristino, "Data di ripristino");
+        sistema.impostaIndisponibilitaAula(codice, ripristino);
     }
 
     /**
@@ -172,6 +193,6 @@ public class AnagraficheController {
      * @throws RoomlyException se l'aula non esiste o il salvataggio non riesce
      */
     public void onRipristinaDisponibilita(String codice) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.ripristinaDisponibilitaAula(codice);
     }
 }

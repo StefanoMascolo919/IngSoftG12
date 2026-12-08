@@ -1,9 +1,11 @@
 package it.unisa.diem.softeng.g12.roomly.controller;
 
+import it.unisa.diem.softeng.g12.roomly.model.FasciaOraria;
 import it.unisa.diem.softeng.g12.roomly.model.RichiestaPrenotazione;
 import it.unisa.diem.softeng.g12.roomly.model.TipoAttivita;
 import it.unisa.diem.softeng.g12.roomly.model.exception.RoomlyException;
 import it.unisa.diem.softeng.g12.roomly.service.SistemaRoomly;
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -36,7 +38,10 @@ public class RichiesteController {
     public void onInviaRichiesta(String codiceAula, String dataInizio, String dataTermine, String oraInizio,
                                  String oraFine, TipoAttivita tipoAttivita, String denominazione)
             throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate inizio = FormatoCampi.data(dataInizio, "Data di inizio");
+        LocalDate termine = FormatoCampi.dataFacoltativa(dataTermine, "Data di termine");
+        FasciaOraria fascia = FormatoCampi.fascia(oraInizio, oraFine);
+        sistema.inviaRichiesta(codiceAula, tipoAttivita, denominazione, inizio, termine, fascia);
     }
 
     /**
@@ -45,7 +50,7 @@ public class RichiesteController {
      * @throws RoomlyException se l'utente corrente non è un Docente
      */
     public List<RichiestaPrenotazione> onElencaMieRichieste() throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        return sistema.elencaRichiesteDocente();
     }
 
     /**
@@ -54,7 +59,7 @@ public class RichiesteController {
      * @throws RoomlyException se l'utente corrente non è l'Operatore
      */
     public List<RichiestaPrenotazione> onElencaInAttesa() throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        return sistema.elencaRichiesteInAttesa();
     }
 
     /**
@@ -63,7 +68,7 @@ public class RichiesteController {
      * @throws RoomlyException se la richiesta non è «In attesa», c'è un conflitto o il salvataggio non riesce
      */
     public void onApprova(String id) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.approvaRichiesta(id);
     }
 
     /**
@@ -72,6 +77,6 @@ public class RichiesteController {
      * @throws RoomlyException se la richiesta non è «In attesa» o il salvataggio non riesce
      */
     public void onRifiuta(String id) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.rifiutaRichiesta(id);
     }
 }

@@ -27,7 +27,7 @@ public class AuthController {
      * @return true se la view deve chiedere i dati dell'Operatore
      */
     public boolean onPrimoAvvio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return !sistema.esisteOperatore();
     }
 
     /**
@@ -37,7 +37,7 @@ public class AuthController {
      * @throws RoomlyException se i dati non sono validi o il salvataggio non riesce
      */
     public void onCreaOperatore(String email, String password) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.creaOperatoreIniziale(email, password);
     }
 
     /**
@@ -48,14 +48,14 @@ public class AuthController {
      * @throws RoomlyException se le credenziali sono errate
      */
     public Ruolo onLogin(String email, String password) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        return sistema.login(email, password);
     }
 
     /**
      * @brief Esegue il logout e torna alla vista Studente (RF09.c).
      */
     public void onLogout() {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.logout();
     }
 
     /**
@@ -65,6 +65,14 @@ public class AuthController {
      * @throws RoomlyException se la password attuale è errata o la nuova non è valida
      */
     public void onCambiaPassword(String attuale, String nuova) throws RoomlyException {
-        throw new UnsupportedOperationException("Da implementare");
+        sistema.cambiaPassword(attuale, nuova);
+    }
+
+    /**
+     * @brief Restituisce il ruolo attivo nella sessione corrente.
+     * @return ruolo corrente (STUDENTE di default)
+     */
+    public Ruolo getRuoloCorrente() {
+        return sistema.getRuoloCorrente();
     }
 }
