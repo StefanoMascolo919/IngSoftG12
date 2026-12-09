@@ -1,6 +1,5 @@
 package it.unisa.diem.softeng.g12.roomly.service;
 
-import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import it.unisa.diem.softeng.g12.roomly.model.ArchivioDati;
 import it.unisa.diem.softeng.g12.roomly.model.Aula;
 import it.unisa.diem.softeng.g12.roomly.model.Docente;
@@ -19,9 +18,12 @@ import it.unisa.diem.softeng.g12.roomly.model.exception.PersistenzaException;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import it.unisa.diem.softeng.g12.roomly.persistence.ArchivioRepository;
 import it.unisa.diem.softeng.g12.roomly.persistence.EsportatorePrenotazioni;
+import it.unisa.diem.softeng.g12.roomly.persistence.PasswordHasher;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * @brief Facade centrale di ROOMLY: punto d'ingresso unico per il livello controller.
@@ -53,17 +55,35 @@ public class SistemaRoomly {
             ArchivioRepository repository,
             EsportatorePrenotazioni esportatore,
             PasswordHasher hasher) {
-        this.repository = repository;
-        this.esportatore = esportatore;
-        this.hasher = hasher;
+        this.repository = Objects.requireNonNull(repository, "Il repository è obbligatorio.");
+        this.esportatore = Objects.requireNonNull(esportatore, "L'esportatore è obbligatorio.");
+        this.hasher = Objects.requireNonNull(hasher, "Il PasswordHasher è obbligatorio.");
     }
 
     /**
      * @brief Avvia il sistema caricando l'archivio, inizializzando i gestori e aggiornando stati/scadenze (RF08.a, RF11.d, RF14).
-     * @throws PersistenzaException Se il caricamento dell'archivio da disco fallisce.
+     * @throws PersistenzaException Se il caricamento o il salvataggio dell'archivio da disco fallisce.
      */
     public void avvia() throws PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        ArchivioDati caricato = repository.carica();
+        this.archivio = (caricato != null) ? caricato : new ArchivioDati();
+
+        this.auth = new ServizioAutenticazione(archivio, hasher);
+        this.verificatore = new VerificatoreSovrapposizioni();
+        this.gestoreDocenti = new GestoreDocenti(archivio, hasher);
+        this.gestoreAule = new GestoreAule(archivio);
+        this.gestorePrenotazioni = new GestorePrenotazioni(archivio, verificatore);
+        this.gestoreRichieste = new GestoreRichieste(archivio, verificatore, gestorePrenotazioni);
+
+        LocalDate oggi = LocalDate.now();
+        LocalDateTime adesso = LocalDateTime.now();
+
+        boolean auleAggiornate = gestoreAule.aggiornaStatoDisponibilita(oggi);
+        int richiesteRifiutate = gestoreRichieste.rifiutaScadute(adesso);
+
+        if (auleAggiornate || richiesteRifiutate > 0) {
+            repository.salva(archivio);
+        }
     }
 
     // ==================== AUTENTICAZIONE E SESSIONE (RF09) ====================
@@ -73,7 +93,8 @@ public class SistemaRoomly {
      * @return true se esiste un Operatore, false al primo avvio.
      */
     public boolean esisteOperatore() {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return auth.esisteOperatore();
     }
 
     /**
@@ -86,7 +107,9 @@ public class SistemaRoomly {
      */
     public void creaOperatoreIniziale(String email, String password)
             throws ValidazioneException, AutorizzazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.creaOperatoreIniziale(email, password);
+        repository.salva(archivio);
     }
 
     /**
@@ -97,14 +120,16 @@ public class SistemaRoomly {
      * @throws AutorizzazioneException Se le credenziali non sono corrette.
      */
     public Ruolo login(String email, String password) throws AutorizzazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return auth.login(email, password).getRuolo();
     }
 
     /**
      * @brief Termina la sessione attiva tornando alla vista Studente (RF09.c).
      */
     public void logout() {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.logout();
     }
 
     /**
@@ -117,7 +142,9 @@ public class SistemaRoomly {
      */
     public void cambiaPassword(String passwordAttuale, String nuovaPassword)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.cambiaPassword(passwordAttuale, nuovaPassword);
+        repository.salva(archivio);
     }
 
     /**
@@ -125,7 +152,8 @@ public class SistemaRoomly {
      * @return Ruolo corrente (STUDENTE di default).
      */
     public Ruolo getRuoloCorrente() {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return auth.getRuoloCorrente();
     }
 
     // ==================== GESTIONE DOCENTI (RF01, RF02) ====================
@@ -145,7 +173,11 @@ public class SistemaRoomly {
      */
     public Docente inserisciDocente(String codice, String email, String nome, String cognome, String passwordProvvisoria)
             throws AutorizzazioneException, ValidazioneException, DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Docente creato = gestoreDocenti.inserisci(codice, email, nome, cognome, passwordProvvisoria);
+        repository.salva(archivio);
+        return creato;
     }
 
     /**
@@ -162,7 +194,11 @@ public class SistemaRoomly {
      */
     public Docente modificaDocente(String codice, String nuovaEmail, String nuovoNome, String nuovoCognome)
             throws AutorizzazioneException, ValidazioneException, DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Docente aggiornato = gestoreDocenti.modifica(codice, nuovaEmail, nuovoNome, nuovoCognome);
+        repository.salva(archivio);
+        return aggiornato;
     }
 
     /**
@@ -174,7 +210,15 @@ public class SistemaRoomly {
      */
     public RiepilogoImpatti calcolaImpattiDocente(String codice)
             throws AutorizzazioneException, ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Docente docente = gestoreDocenti.trovaPerCodice(codice);
+
+        FiltroPrenotazioni filtro = new FiltroPrenotazioni(null, docente.getCodiceIdentificativo(), null, null, null);
+        int prenotazioniCoinvolte = gestorePrenotazioni.cercaFuture(filtro, LocalDateTime.now()).size();
+        int richiesteCoinvolte = gestoreRichieste.cercaInAttesa(filtro).size();
+
+        return new RiepilogoImpatti(prenotazioniCoinvolte, richiesteCoinvolte);
     }
 
     /**
@@ -186,7 +230,16 @@ public class SistemaRoomly {
      */
     public void cancellaDocente(String codice)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Docente docente = gestoreDocenti.trovaPerCodice(codice);
+
+        FiltroPrenotazioni filtro = new FiltroPrenotazioni(null, docente.getCodiceIdentificativo(), null, null, null);
+        gestorePrenotazioni.cancellaFuture(filtro, LocalDateTime.now());
+        gestoreRichieste.rifiutaInAttesa(filtro);
+        gestoreDocenti.rimuovi(docente.getCodiceIdentificativo());
+
+        repository.salva(archivio);
     }
 
     /**
@@ -194,7 +247,8 @@ public class SistemaRoomly {
      * @return Lista ordinata di docenti.
      */
     public List<Docente> elencaDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return gestoreDocenti.elencaOrdinati();
     }
 
     /**
@@ -203,7 +257,8 @@ public class SistemaRoomly {
      * @return Lista ordinata dei docenti corrispondenti.
      */
     public List<Docente> cercaDocenti(String criterio) {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return gestoreDocenti.cerca(criterio);
     }
 
     // ==================== GESTIONE AULE (RF03, RF04, RF14) ====================
@@ -226,7 +281,11 @@ public class SistemaRoomly {
      */
     public Aula inserisciAula(String codice, String nome, String edificio, String piano, int capienza, String note, StatoAula stato, LocalDate dataRipristino)
             throws AutorizzazioneException, ValidazioneException, DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Aula creata = gestoreAule.inserisci(codice, nome, edificio, piano, capienza, note, stato, dataRipristino, LocalDate.now());
+        repository.salva(archivio);
+        return creata;
     }
 
     /**
@@ -244,7 +303,11 @@ public class SistemaRoomly {
      */
     public Aula modificaAula(String codice, String nome, String edificio, String piano, int capienza, String note)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Aula aggiornata = gestoreAule.modifica(codice, nome, edificio, piano, capienza, note);
+        repository.salva(archivio);
+        return aggiornata;
     }
 
     /**
@@ -256,7 +319,15 @@ public class SistemaRoomly {
      */
     public RiepilogoImpatti calcolaImpattiAula(String codice)
             throws AutorizzazioneException, ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Aula aula = gestoreAule.trovaPerCodice(codice);
+
+        FiltroPrenotazioni filtro = new FiltroPrenotazioni(aula.getCodiceIdentificativo(), null, null, null, null);
+        int prenotazioniCoinvolte = gestorePrenotazioni.cercaFuture(filtro, LocalDateTime.now()).size();
+        int richiesteCoinvolte = gestoreRichieste.cercaInAttesa(filtro).size();
+
+        return new RiepilogoImpatti(prenotazioniCoinvolte, richiesteCoinvolte);
     }
 
     /**
@@ -268,7 +339,16 @@ public class SistemaRoomly {
      */
     public void cancellaAula(String codice)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Aula aula = gestoreAule.trovaPerCodice(codice);
+
+        FiltroPrenotazioni filtro = new FiltroPrenotazioni(aula.getCodiceIdentificativo(), null, null, null, null);
+        gestorePrenotazioni.cancellaFuture(filtro, LocalDateTime.now());
+        gestoreRichieste.rifiutaInAttesa(filtro);
+        gestoreAule.rimuovi(aula.getCodiceIdentificativo());
+
+        repository.salva(archivio);
     }
 
     /**
@@ -281,7 +361,20 @@ public class SistemaRoomly {
      */
     public RiepilogoImpatti calcolaImpattiIndisponibilita(String codice, LocalDate dataRipristino)
             throws AutorizzazioneException, ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        Aula aula = gestoreAule.trovaPerCodice(codice);
+
+        LocalDate oggi = LocalDate.now();
+        if (dataRipristino != null && dataRipristino.isBefore(oggi)) {
+            throw new ValidazioneException("La data di ripristino non può essere antecedente a oggi.");
+        }
+
+        FiltroPrenotazioni filtro = creaFiltroIndisponibilita(aula.getCodiceIdentificativo(), oggi, dataRipristino);
+        int prenotazioniCoinvolte = gestorePrenotazioni.cercaFuture(filtro, LocalDateTime.now()).size();
+        int richiesteCoinvolte = gestoreRichieste.cercaInAttesa(filtro).size();
+
+        return new RiepilogoImpatti(prenotazioniCoinvolte, richiesteCoinvolte);
     }
 
     /**
@@ -294,7 +387,18 @@ public class SistemaRoomly {
      */
     public void impostaIndisponibilitaAula(String codice, LocalDate dataRipristino)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+
+        LocalDate oggi = LocalDate.now();
+        gestoreAule.impostaIndisponibilita(codice, dataRipristino, oggi);
+
+        Aula aula = gestoreAule.trovaPerCodice(codice);
+        FiltroPrenotazioni filtro = creaFiltroIndisponibilita(aula.getCodiceIdentificativo(), oggi, dataRipristino);
+        gestorePrenotazioni.cancellaFuture(filtro, LocalDateTime.now());
+        gestoreRichieste.rifiutaInAttesa(filtro);
+
+        repository.salva(archivio);
     }
 
     /**
@@ -306,7 +410,10 @@ public class SistemaRoomly {
      */
     public void ripristinaDisponibilitaAula(String codice)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        gestoreAule.ripristinaDisponibilita(codice);
+        repository.salva(archivio);
     }
 
     /**
@@ -314,7 +421,8 @@ public class SistemaRoomly {
      * @return Lista delle aule.
      */
     public List<Aula> elencaAule() {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return gestoreAule.elenca(LocalDate.now());
     }
 
     /**
@@ -324,7 +432,8 @@ public class SistemaRoomly {
      * @return Lista delle aule corrispondenti.
      */
     public List<Aula> cercaAule(String testoNomeOCodice, Integer capienzaMinima) {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return gestoreAule.cerca(testoNomeOCodice, capienzaMinima, LocalDate.now());
     }
 
     // ==================== GESTIONE PRENOTAZIONI E CSV (RF04.c, RF05, RF07, RF12, RF13, RF15) ====================
@@ -347,7 +456,16 @@ public class SistemaRoomly {
             String codiceAula, String codiceDocente, TipoAttivita tipoAttivita,
             String denominazione, LocalDate data, FasciaOraria fascia)
             throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+
+        Aula aula = gestoreAule.trovaPerCodice(codiceAula);
+        Docente docente = gestoreDocenti.trovaPerCodice(codiceDocente);
+
+        Prenotazione creata = gestorePrenotazioni.inserisciSingola(
+                aula, docente, tipoAttivita, denominazione, data, fascia, LocalDateTime.now());
+        repository.salva(archivio);
+        return creata;
     }
 
     /**
@@ -369,7 +487,16 @@ public class SistemaRoomly {
             String codiceAula, String codiceDocente, TipoAttivita tipoAttivita,
             String denominazione, LocalDate dataInizio, LocalDate dataTermine, FasciaOraria fascia)
             throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+
+        Aula aula = gestoreAule.trovaPerCodice(codiceAula);
+        Docente docente = gestoreDocenti.trovaPerCodice(codiceDocente);
+
+        List<Prenotazione> create = gestorePrenotazioni.inserisciRicorrente(
+                aula, docente, tipoAttivita, denominazione, dataInizio, dataTermine, fascia, LocalDateTime.now());
+        repository.salva(archivio);
+        return create;
     }
 
     /**
@@ -391,7 +518,16 @@ public class SistemaRoomly {
             String idPrenotazione, String nuovoCodiceAula, String nuovoCodiceDocente,
             TipoAttivita nuovoTipo, String nuovaDenominazione, LocalDate nuovaData, FasciaOraria nuovaFascia)
             throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+
+        Aula nuovaAula = gestoreAule.trovaPerCodice(nuovoCodiceAula);
+        Docente nuovoDocente = gestoreDocenti.trovaPerCodice(nuovoCodiceDocente);
+
+        Prenotazione aggiornata = gestorePrenotazioni.modificaOccorrenza(
+                idPrenotazione, nuovaAula, nuovoDocente, nuovoTipo, nuovaDenominazione, nuovaData, nuovaFascia, LocalDateTime.now());
+        repository.salva(archivio);
+        return aggiornata;
     }
 
     /**
@@ -412,7 +548,16 @@ public class SistemaRoomly {
             String idPrenotazione, String nuovoCodiceAula, String nuovoCodiceDocente,
             TipoAttivita nuovoTipo, String nuovaDenominazione, FasciaOraria nuovaFascia)
             throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+
+        Aula nuovaAula = gestoreAule.trovaPerCodice(nuovoCodiceAula);
+        Docente nuovoDocente = gestoreDocenti.trovaPerCodice(nuovoCodiceDocente);
+
+        List<Prenotazione> aggiornate = gestorePrenotazioni.modificaSerieFutura(
+                idPrenotazione, nuovaAula, nuovoDocente, nuovoTipo, nuovaDenominazione, nuovaFascia, LocalDateTime.now());
+        repository.salva(archivio);
+        return aggiornate;
     }
 
     /**
@@ -424,7 +569,10 @@ public class SistemaRoomly {
      */
     public void cancellaOccorrenza(String idPrenotazione)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        gestorePrenotazioni.cancellaOccorrenza(idPrenotazione);
+        repository.salva(archivio);
     }
 
     /**
@@ -436,7 +584,10 @@ public class SistemaRoomly {
      */
     public void cancellaSerieFutura(String idPrenotazione)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        gestorePrenotazioni.cancellaSerieFutura(idPrenotazione, LocalDateTime.now());
+        repository.salva(archivio);
     }
 
     /**
@@ -445,7 +596,8 @@ public class SistemaRoomly {
      * @return Lista ordinata delle prenotazioni.
      */
     public List<Prenotazione> cercaPrenotazioni(FiltroPrenotazioni filtro) {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return gestorePrenotazioni.cerca(filtro);
     }
 
     /**
@@ -458,7 +610,8 @@ public class SistemaRoomly {
      */
     public List<Aula> cercaAuleLibere(LocalDate data, FasciaOraria fascia, Integer capienzaMinima)
             throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        return gestorePrenotazioni.cercaAuleLibere(data, fascia, capienzaMinima, LocalDate.now());
     }
 
     /**
@@ -468,7 +621,9 @@ public class SistemaRoomly {
      * @throws PersistenzaException Se si verifica un errore durante la scrittura del file.
      */
     public void esportaPrenotazioniCSV(Path destinazione) throws AutorizzazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        esportatore.esporta(gestorePrenotazioni.elencaTutte(), destinazione);
     }
 
     // ==================== GESTIONE RICHIESTE DOCENTI (RF10, RF11) ====================
@@ -491,7 +646,15 @@ public class SistemaRoomly {
             String codiceAula, TipoAttivita tipoAttivita, String denominazione,
             LocalDate dataInizio, LocalDate dataTermineRicorrenza, FasciaOraria fascia)
             throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        Docente docenteCorrente = auth.richiediDocenteCorrente();
+        Aula aula = gestoreAule.trovaPerCodice(codiceAula);
+
+        RichiestaPrenotazione creata = gestoreRichieste.inviaRichiesta(
+                aula, docenteCorrente, tipoAttivita, denominazione,
+                dataInizio, dataTermineRicorrenza, fascia, LocalDateTime.now());
+        repository.salva(archivio);
+        return creata;
     }
 
     /**
@@ -505,7 +668,12 @@ public class SistemaRoomly {
      */
     public List<Prenotazione> approvaRichiesta(String idRichiesta)
             throws AutorizzazioneException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+
+        List<Prenotazione> create = gestoreRichieste.approva(idRichiesta, LocalDateTime.now());
+        repository.salva(archivio);
+        return create;
     }
 
     /**
@@ -517,7 +685,10 @@ public class SistemaRoomly {
      */
     public void rifiutaRichiesta(String idRichiesta)
             throws AutorizzazioneException, ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        gestoreRichieste.rifiuta(idRichiesta);
+        repository.salva(archivio);
     }
 
     /**
@@ -526,7 +697,9 @@ public class SistemaRoomly {
      * @throws AutorizzazioneException Se il ruolo corrente non è OPERATORE.
      */
     public List<RichiestaPrenotazione> elencaRichiesteInAttesa() throws AutorizzazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        auth.richiediRuolo(Ruolo.OPERATORE);
+        return gestoreRichieste.elencaInAttesa();
     }
 
     /**
@@ -535,6 +708,21 @@ public class SistemaRoomly {
      * @throws AutorizzazioneException Se l'utente corrente non è un Docente autenticato.
      */
     public List<RichiestaPrenotazione> elencaRichiesteDocente() throws AutorizzazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        verificaAvviato();
+        Docente docenteCorrente = auth.richiediDocenteCorrente();
+        return gestoreRichieste.elencaPerDocente(docenteCorrente.getCodiceIdentificativo());
     }
-}
+
+    // ==================== HELPER PRIVATI ====================
+
+    private void verificaAvviato() {
+        if (archivio == null) {
+            throw new IllegalStateException("SistemaRoomly non ancora avviato. Invocare avvia() prima di operare.");
+        }
+    }
+
+    private FiltroPrenotazioni creaFiltroIndisponibilita(String codiceAula, LocalDate oggi, LocalDate dataRipristino) {
+        LocalDate dataA = (dataRipristino != null) ? dataRipristino.minusDays(1) : null;
+        return new FiltroPrenotazioni(codiceAula, null, oggi, dataA, null);
+    }
+}
