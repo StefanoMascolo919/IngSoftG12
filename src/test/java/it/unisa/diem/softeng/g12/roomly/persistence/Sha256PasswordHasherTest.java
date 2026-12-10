@@ -30,6 +30,28 @@ class Sha256PasswordHasherTest {
         assertTrue(hasher.verifica(password, hash));
     }
 
+    @Test
+    void testHashConPasswordNullaLanciaIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> hasher.hash(null));
+    }
+
+    @Test
+    void testStessaPasswordProduceHashDiversiGrazieAlSalt() {
+        String password = "PasswordSicura2026!";
+        String hash1 = hasher.hash(password);
+        String hash2 = hasher.hash(password);
+
+        assertNotEquals(hash1, hash2);
+        assertTrue(hasher.verifica(password, hash1));
+        assertTrue(hasher.verifica(password, hash2));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {":soloHash", "soloSalt:", "a:b:c", "!!!:???"})
+    void testVerificaConHashMalformatoOBase64InvalidoRestituisceFalse(String hashMalformato) {
+        assertFalse(hasher.verifica("Segreta123", hashMalformato));
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"passwordSicura2026!", "PasswordSicura2026", "altro", ""})
     void testVerificaConPasswordErrataRestituisceFalse(String tentativoErrato) {

@@ -127,6 +127,18 @@ class ServizioAutenticazioneTest {
 
         assertThrows(AutorizzazioneException.class, () -> auth.login("admin@unisa.it", "VecchiaPass1!"));
         assertEquals(Ruolo.OPERATORE, auth.login("admin@unisa.it", "NuovaPass2!").getRuolo());
+        auth.logout();
+
+        // Cambio password riuscito anche per il Docente
+        Docente docente = new Docente("D001", "gverdi@unisa.it", "Giuseppe", "Verdi", hasher.hash("Provv1!"));
+        archivio.getDocenti().put("D001", docente);
+        auth.login("gverdi@unisa.it", "Provv1!");
+
+        auth.cambiaPassword("Provv1!", "NuovaDoc2!");
+        auth.logout();
+
+        assertThrows(AutorizzazioneException.class, () -> auth.login("gverdi@unisa.it", "Provv1!"));
+        assertSame(docente, auth.login("gverdi@unisa.it", "NuovaDoc2!"));
     }
 
     @Test
@@ -152,6 +164,7 @@ class ServizioAutenticazioneTest {
     void testRichiediRuoloERichiediDocenteCorrente() throws ValidazioneException, AutorizzazioneException {
         // Stato iniziale STUDENTE
         assertDoesNotThrow(() -> auth.richiediRuolo(Ruolo.STUDENTE));
+        assertThrows(AutorizzazioneException.class, () -> auth.richiediRuolo(Ruolo.DOCENTE));
         assertThrows(AutorizzazioneException.class, () -> auth.richiediRuolo(Ruolo.OPERATORE));
         assertThrows(AutorizzazioneException.class, () -> auth.richiediDocenteCorrente());
 
@@ -159,6 +172,7 @@ class ServizioAutenticazioneTest {
         auth.creaOperatoreIniziale("admin@unisa.it", "AdminPass1!");
         auth.login("admin@unisa.it", "AdminPass1!");
         assertDoesNotThrow(() -> auth.richiediRuolo(Ruolo.OPERATORE));
+        assertThrows(AutorizzazioneException.class, () -> auth.richiediRuolo(Ruolo.STUDENTE));
         assertThrows(AutorizzazioneException.class, () -> auth.richiediRuolo(Ruolo.DOCENTE));
         assertThrows(AutorizzazioneException.class, () -> auth.richiediDocenteCorrente());
         auth.logout();
@@ -169,6 +183,12 @@ class ServizioAutenticazioneTest {
         auth.login("gverdi@unisa.it", "DocPass1!");
         assertDoesNotThrow(() -> auth.richiediRuolo(Ruolo.DOCENTE));
         assertSame(docente, auth.richiediDocenteCorrente());
+        assertThrows(AutorizzazioneException.class, () -> auth.richiediRuolo(Ruolo.STUDENTE));
         assertThrows(AutorizzazioneException.class, () -> auth.richiediRuolo(Ruolo.OPERATORE));
+        auth.logout();
+
+        // Verifica che dopo il logout del Docente si torni effettivamente a STUDENTE
+        assertDoesNotThrow(() -> auth.richiediRuolo(Ruolo.STUDENTE));
+        assertThrows(AutorizzazioneException.class, () -> auth.richiediDocenteCorrente());
     }
 }

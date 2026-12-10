@@ -86,4 +86,35 @@ public class VerificatoreSovrapposizioniTest {
         assertThrows(ValidazioneException.class, () -> verificatore.generaDateRicorrenza(inizio, inizio));
         assertThrows(ValidazioneException.class, () -> verificatore.generaDateRicorrenza(null, termine));
     }
+
+    @Test
+    public void testConflittoSimultaneoAulaEDocenteERipristinoEsatto() {
+        LocalDate data = LocalDate.of(2026, 6, 10);
+        Prenotazione esistente = new Prenotazione(
+                "P1", null, aula1, docente1, TipoAttivita.LEZIONE, "Corso", data, fascia09_11);
+
+        // Stessa aula E stesso docente -> genera 2 conflitti distinti
+        List<ConflittoPrenotazione> doppi = verificatore.verifica(
+                aula1, docente1, List.of(data), fascia10_12, Collections.emptySet(), List.of(esistente));
+        assertEquals(2, doppi.size());
+
+        // Aula indisponibile fino esattamente al 10 giugno -> il 10 giugno è disponibile
+        aula2.impostaNonDisponibile(data);
+        assertTrue(verificatore.isAulaLibera(aula2, data, fascia09_11, Collections.emptyList()));
+
+        // Difese su parametri null
+        assertTrue(verificatore.verifica(null, docente1, List.of(data), fascia09_11, null, null).isEmpty());
+        assertFalse(verificatore.isAulaLibera(null, data, fascia09_11, Collections.emptyList()));
+    }
+
+    @Test
+    public void testGeneraDateRicorrenzaIntervalloNonMultiploDiSette() throws Exception {
+        LocalDate inizio = LocalDate.of(2026, 6, 8);
+        // 10 giorni dopo (18 giugno): deve generare solo 8 e 15 giugno (il 22 supera il termine)
+        List<LocalDate> date = verificatore.generaDateRicorrenza(inizio, LocalDate.of(2026, 6, 18));
+        assertEquals(List.of(LocalDate.of(2026, 6, 8), LocalDate.of(2026, 6, 15)), date);
+
+        // Termine precedente a inizio -> ValidazioneException
+        assertThrows(ValidazioneException.class, () -> verificatore.generaDateRicorrenza(inizio, inizio.minusDays(1)));
+    }
 }

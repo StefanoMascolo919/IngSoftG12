@@ -1,6 +1,5 @@
 package it.unisa.diem.softeng.g12.roomly.controller;
 
-import it.unisa.diem.softeng.g12.roomly.model.Aula;
 import it.unisa.diem.softeng.g12.roomly.model.Docente;
 import it.unisa.diem.softeng.g12.roomly.model.RiepilogoImpatti;
 import it.unisa.diem.softeng.g12.roomly.model.StatoAula;

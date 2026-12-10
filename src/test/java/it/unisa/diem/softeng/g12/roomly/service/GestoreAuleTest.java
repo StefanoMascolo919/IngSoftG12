@@ -78,6 +78,23 @@ public class GestoreAuleTest {
     }
 
     @Test
+    public void testModificaERimuoviErroriValidazione() throws Exception {
+        gestore.inserisci("A01", "Aula 1", "Edificio F", "Terra", 50, "", StatoAula.DISPONIBILE, null, oggi);
+
+        // Stato o data corrente null in inserimento
+        assertThrows(ValidazioneException.class, () ->
+                gestore.inserisci("A02", "Aula 2", "Edificio F", "Terra", 50, "", null, null, oggi));
+        assertThrows(ValidazioneException.class, () ->
+                gestore.inserisci("A02", "Aula 2", "Edificio F", "Terra", 50, "", StatoAula.DISPONIBILE, null, null));
+
+        // Modifica con campi non validi o aula inesistente
+        assertThrows(ValidazioneException.class, () -> gestore.modifica("A01", "", "Edificio F", "Terra", 50, ""));
+        assertThrows(ValidazioneException.class, () -> gestore.modifica("A01", "Aula 1", "Edificio F", "Terra", -10, ""));
+        assertThrows(ValidazioneException.class, () -> gestore.modifica("INESISTENTE", "Aula X", "Edificio F", "Terra", 50, ""));
+        assertThrows(ValidazioneException.class, () -> gestore.rimuovi("INESISTENTE"));
+    }
+
+    @Test
     public void testIndisponibilitaERipristinoAutomatico() throws Exception {
         gestore.inserisci("A01", "Aula 1", "Edificio F", "Terra", 50, "",
                 StatoAula.DISPONIBILE, null, oggi);
@@ -92,6 +109,27 @@ public class GestoreAuleTest {
         assertTrue(gestore.aggiornaStatoDisponibilita(dataRiapertura));
         assertEquals(StatoAula.DISPONIBILE, gestore.trovaPerCodice("A01").getStato());
         assertNull(gestore.trovaPerCodice("A01").getDataRipristino());
+    }
+
+    @Test
+    public void testIndisponibilitaErroriTempoIndeterminatoECercaCombinata() throws Exception {
+        gestore.inserisci("F01", "Lab Info", "Edificio F", "Terra", 40, "", StatoAula.DISPONIBILE, null, oggi);
+        gestore.inserisci("F02", "Lab Reti", "Edificio F", "Primo", 90, "", StatoAula.DISPONIBILE, null, oggi);
+
+        // Data di ripristino nel passato o oggi null -> ValidazioneException
+        assertThrows(ValidazioneException.class, () -> gestore.impostaIndisponibilita("F01", oggi.minusDays(1), oggi));
+        assertThrows(ValidazioneException.class, () -> gestore.impostaIndisponibilita("F01", oggi.plusDays(2), null));
+
+        // Indisponibilità a tempo indeterminato (null): non si ripristina automaticamente
+        gestore.impostaIndisponibilita("F01", null, oggi);
+        assertFalse(gestore.aggiornaStatoDisponibilita(oggi.plusYears(1)));
+        assertFalse(gestore.aggiornaStatoDisponibilita(null));
+        assertEquals(StatoAula.NON_DISPONIBILE, gestore.trovaPerCodice("F01").getStato());
+
+        // Ricerca combinata: testo su codice ("f0") + capienza minima 50 -> solo F02
+        List<Aula> combinate = gestore.cerca("f0", 50, oggi);
+        assertEquals(1, combinate.size());
+        assertEquals("F02", combinate.get(0).getCodiceIdentificativo());
     }
 
     @Test

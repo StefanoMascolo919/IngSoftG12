@@ -19,6 +19,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import java.io.ObjectOutputStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,6 +44,18 @@ class FileArchivioRepositoryTest {
         assertTrue(archivio.getAule().isEmpty());
         assertTrue(archivio.getPrenotazioni().isEmpty());
         assertTrue(archivio.getRichieste().isEmpty());
+    }
+
+    @Test
+    void testParametriNulliEGetPercorsoFile() {
+        Path percorso = tempDir.resolve("archivio.dat");
+        FileArchivioRepository repoValido = new FileArchivioRepository(percorso);
+        assertEquals(percorso, repoValido.getPercorsoFile());
+        assertThrows(PersistenzaException.class, () -> repoValido.salva(null));
+
+        FileArchivioRepository repoPercorsoNull = new FileArchivioRepository(null);
+        assertThrows(PersistenzaException.class, repoPercorsoNull::carica);
+        assertThrows(PersistenzaException.class, () -> repoPercorsoNull.salva(new ArchivioDati()));
     }
 
     @Test
@@ -124,6 +137,17 @@ class FileArchivioRepositoryTest {
         Files.writeString(percorso, "contenuto non serializzato");
         ArchivioRepository repository = new FileArchivioRepository(percorso);
 
+        assertThrows(PersistenzaException.class, repository::carica);
+    }
+
+    @Test
+    void testCaricaFileConOggettoDiTipoErratoLanciaPersistenzaException() throws IOException {
+        Path percorso = tempDir.resolve("tipo_errato.dat");
+        try (ObjectOutputStream out = new ObjectOutputStream(Files.newOutputStream(percorso))) {
+            out.writeObject("Non sono un ArchivioDati");
+        }
+
+        ArchivioRepository repository = new FileArchivioRepository(percorso);
         assertThrows(PersistenzaException.class, repository::carica);
     }
 

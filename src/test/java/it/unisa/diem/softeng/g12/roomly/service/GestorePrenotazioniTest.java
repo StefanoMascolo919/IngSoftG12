@@ -147,4 +147,60 @@ public class GestorePrenotazioniTest {
         gestore.cancellaFuture(filtroDocente, adesso);
         assertTrue(archivio.getPrenotazioni().isEmpty());
     }
+
+    @Test
+    public void testConflittoStessoDocenteEAulaNonDisponibile() throws Exception {
+        LocalDate data = LocalDate.of(2026, 6, 10);
+        gestore.inserisciSingola(aula1, docente1, TipoAttivita.LEZIONE, "Corso 1", data, fascia09_11, adesso);
+
+        // Stesso docente in un'altra aula alla stessa ora -> ConflittoPrenotazioneException
+        assertThrows(ConflittoPrenotazioneException.class, () ->
+                gestore.inserisciSingola(aula2, docente1, TipoAttivita.ESAME, "Esame", data, fascia09_11, adesso));
+
+        // Aula non disponibile -> ConflittoPrenotazioneException
+        aula2.impostaNonDisponibile(LocalDate.of(2026, 6, 20));
+        assertThrows(ConflittoPrenotazioneException.class, () ->
+                gestore.inserisciSingola(aula2, docente2, TipoAttivita.SEMINARIO, "Seminario", data, fascia09_11, adesso));
+    }
+
+    @Test
+    public void testModificaOccorrenzaESerieFuturaRollbackSuConflitto() throws Exception {
+        LocalDate inizio = LocalDate.of(2026, 6, 8);
+        LocalDate termine = LocalDate.of(2026, 6, 22);
+        List<Prenotazione> serie = gestore.inserisciRicorrente(
+                aula1, docente1, TipoAttivita.LEZIONE, "Corso", inizio, termine, fascia09_11, adesso);
+
+        // Modifica sullo STESSO slot (solo denominazione): l'auto-esclusione evita falsi conflitti
+        Prenotazione stessaFascia = gestore.modificaOccorrenza(
+                serie.get(0).getId(), aula1, docente1, TipoAttivita.LEZIONE, "Corso Rinominato", inizio, fascia09_11, adesso);
+        assertEquals("Corso Rinominato", stessaFascia.getDenominazione());
+
+        // Prenotazione bloccante su aula2 nella seconda data della serie (15 giugno, 11:00-13:00)
+        gestore.inserisciSingola(aula2, docente2, TipoAttivita.ESAME, "Blocco",
+                LocalDate.of(2026, 6, 15), fascia11_13, adesso);
+
+        // Modifica serie futura fallisce atomicamente: nessuna occorrenza della serie viene spostata su aula2
+        assertThrows(ConflittoPrenotazioneException.class, () ->
+                gestore.modificaSerieFutura(serie.get(0).getId(), aula2, docente1, TipoAttivita.LEZIONE, "Spostata", fascia11_13, adesso));
+
+        assertEquals(3, gestore.cerca(new FiltroPrenotazioni("F01", null, null, null, null)).size());
+        assertEquals(4, gestore.elencaTutte().size());
+    }
+
+    @Test
+    public void testErroriValidazioneRicorrenteECercaAuleLibere() {
+        LocalDate data = LocalDate.of(2026, 6, 10);
+
+        // Termine <= inizio o inizio nel passato
+        assertThrows(ValidazioneException.class, () ->
+                gestore.inserisciRicorrente(aula1, docente1, TipoAttivita.LEZIONE, "Corso", data, data, fascia09_11, adesso));
+        assertThrows(ValidazioneException.class, () ->
+                gestore.inserisciRicorrente(aula1, docente1, TipoAttivita.LEZIONE, "Corso",
+                        LocalDate.of(2026, 5, 20), data, fascia09_11, adesso));
+
+        // Parametri invalidi su cercaAuleLibere
+        assertThrows(ValidazioneException.class, () -> gestore.cercaAuleLibere(null, fascia09_11, null, LocalDate.of(2026, 6, 1)));
+        assertThrows(ValidazioneException.class, () -> gestore.cercaAuleLibere(data, null, null, LocalDate.of(2026, 6, 1)));
+        assertThrows(ValidazioneException.class, () -> gestore.cercaAuleLibere(data, fascia09_11, 0, LocalDate.of(2026, 6, 1)));
+    }
 }
