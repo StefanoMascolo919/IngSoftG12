@@ -116,10 +116,11 @@ public class MainFrame extends BorderPane {
      * poi mostra la vista Studente (RF09.a, RF09.d).
      */
     public void avvia() {
+        // Il ruolo si applica subito: durante il primo avvio la finestra dietro mostra già la vista dello Studente
+        aggiornaPerRuolo(Ruolo.STUDENTE);
         if (authController.onPrimoAvvio()) {
             creaOperatore();
         }
-        aggiornaPerRuolo(Ruolo.STUDENTE);
         aggiornaElenchi();
     }
 
@@ -238,7 +239,7 @@ public class MainFrame extends BorderPane {
         }
         Alert alert = new Alert(Alert.AlertType.WARNING, testo.toString(), ButtonType.OK);
         alert.setTitle("ROOMLY");
-        alert.setHeaderText("Nessuna prenotazione registrata: ci sono date in conflitto");
+        alert.setHeaderText("Operazione non eseguita: ci sono date in conflitto");
         alert.showAndWait();
     }
 
@@ -293,6 +294,32 @@ public class MainFrame extends BorderPane {
         @SuppressWarnings("unchecked")
         T valore = (T) risultato[0];
         return ok ? Optional.ofNullable(valore) : Optional.empty();
+    }
+
+    /** Azione di un controller che usa i testi inseriti in una finestra di campi. */
+    @FunctionalInterface
+    interface AzioneSuCampi {
+        void esegui(List<String> valori) throws RoomlyException;
+    }
+
+    /**
+     * Chiede i campi ed esegue l'azione. Se l'azione non riesce mostra l'errore e ripropone la finestra
+     * con i testi già scritti (le password vanno riscritte), finché riesce o l'utente annulla.
+     * Restituisce true se l'azione è riuscita.
+     */
+    static boolean compila(String titolo, List<String> etichette, List<String> valori, AzioneSuCampi azione) {
+        List<String> correnti = valori;
+        while (true) {
+            Optional<List<String>> inseriti = chiediCampi(titolo, etichette, correnti);
+            if (inseriti.isEmpty()) {
+                return false;
+            }
+            List<String> v = inseriti.get();
+            if (esegui(() -> azione.esegui(v))) {
+                return true;
+            }
+            correnti = v;
+        }
     }
 
     /**
@@ -359,8 +386,8 @@ public class MainFrame extends BorderPane {
         if (impatti == null || !impatti.hasImpatti()) {
             return "";
         }
-        return "\n\nAttenzione: saranno cancellate " + impatti.getPrenotazioniCoinvolte()
-                + " prenotazioni future e rifiutate " + impatti.getRichiesteCoinvolte() + " richieste in attesa.";
+        return "\n\nAttenzione: prenotazioni future da cancellare: " + impatti.getPrenotazioniCoinvolte()
+                + "; richieste in attesa da rifiutare: " + impatti.getRichiesteCoinvolte() + ".";
     }
 
     /** Mostra o nasconde un elemento senza lasciare spazio vuoto. */

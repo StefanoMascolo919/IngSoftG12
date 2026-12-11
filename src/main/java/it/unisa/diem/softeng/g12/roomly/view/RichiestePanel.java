@@ -46,7 +46,8 @@ public class RichiestePanel extends BorderPane {
         tabella.getColumns().add(MainFrame.colonna("Orario", RichiestaPrenotazione::getFasciaOraria));
         tabella.getColumns().add(MainFrame.colonna("Tipo", RichiestaPrenotazione::getTipoAttivita));
         tabella.getColumns().add(MainFrame.colonna("Denominazione", RichiestaPrenotazione::getDenominazione));
-        tabella.getColumns().add(MainFrame.colonna("Stato", RichiestePanel::descriviStato));        tabella.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        tabella.getColumns().add(MainFrame.colonna("Stato", RichiestePanel::descriviStato));
+        tabella.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         tabella.setPlaceholder(new Label("Nessuna richiesta"));
 
         Button nuova = new Button("Nuova richiesta");
@@ -93,15 +94,13 @@ public class RichiestePanel extends BorderPane {
     }
 
     private void nuovaRichiesta() {
-        MainFrame.chiediCampi("Nuova richiesta (lascia vuota la data termine per una richiesta singola)",
-                List.of("Codice aula", "Data inizio", "Data termine", "Ora inizio", "Ora fine", "Tipo di attività", "Denominazione"), null)
-                .ifPresent(v -> {
-                    if (MainFrame.esegui(() -> richiesteController.onInviaRichiesta(v.get(0), v.get(1), v.get(2),
-                            v.get(3), v.get(4), TipoAttivita.valueOf(v.get(5)), v.get(6)))) {
-                        MainFrame.mostraInfo("Richiesta inviata: resta in attesa finché l'Operatore non la valuta.");
-                        aggiornaElenco();
-                    }
-                });
+        if (MainFrame.compila("Nuova richiesta (lascia vuota la data termine per una richiesta singola)",
+                List.of("Codice aula", "Data inizio", "Data termine", "Ora inizio", "Ora fine", "Tipo di attività", "Denominazione"), null,
+                v -> richiesteController.onInviaRichiesta(v.get(0), v.get(1), v.get(2),
+                        v.get(3), v.get(4), TipoAttivita.valueOf(v.get(5)), v.get(6)))) {
+            MainFrame.mostraInfo("Richiesta inviata: resta in attesa finché l'Operatore non la valuta.");
+            aggiornaElenco();
+        }
     }
 
     private void approva() {
@@ -120,6 +119,7 @@ public class RichiestePanel extends BorderPane {
         RichiestaPrenotazione r = selezionata();
         if (r != null && MainFrame.chiediConferma("Rifiutare la richiesta di " + r.getDocente().getCognome() + "?")
                 && MainFrame.esegui(() -> richiesteController.onRifiuta(r.getId()))) {
+            MainFrame.mostraInfo("Richiesta rifiutata.");
             aggiornaElenco();
         }
     }

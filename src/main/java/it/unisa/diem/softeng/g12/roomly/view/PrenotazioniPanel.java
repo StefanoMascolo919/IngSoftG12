@@ -118,26 +118,22 @@ public class PrenotazioniPanel extends BorderPane {
     }
 
     private void nuovaSingola() {
-        MainFrame.chiediCampi("Nuova prenotazione",
-                List.of("Codice aula", "Codice docente", "Data", "Ora inizio", "Ora fine", "Tipo di attività", "Denominazione"), null)
-                .ifPresent(v -> {
-                    if (MainFrame.esegui(() -> prenotazioniController.onInserisciSingola(v.get(0), v.get(1), v.get(2),
-                            v.get(3), v.get(4), TipoAttivita.valueOf(v.get(5)), v.get(6)))) {
-                        aggiornaElenco();
-                    }
-                });
+        if (MainFrame.compila("Nuova prenotazione",
+                List.of("Codice aula", "Codice docente", "Data", "Ora inizio", "Ora fine", "Tipo di attività", "Denominazione"), null,
+                v -> prenotazioniController.onInserisciSingola(v.get(0), v.get(1), v.get(2),
+                        v.get(3), v.get(4), TipoAttivita.valueOf(v.get(5)), v.get(6)))) {
+            aggiornaElenco();
+        }
     }
 
     private void nuovaRicorrente() {
-        MainFrame.chiediCampi("Nuova serie settimanale (stesso giorno e orario ogni settimana)",
+        if (MainFrame.compila("Nuova serie settimanale (stesso giorno e orario ogni settimana)",
                 List.of("Codice aula", "Codice docente", "Data prima lezione", "Data termine", "Ora inizio", "Ora fine",
-                        "Tipo di attività", "Denominazione"), null)
-                .ifPresent(v -> {
-                    if (MainFrame.esegui(() -> prenotazioniController.onInserisciRicorrente(v.get(0), v.get(1), v.get(2),
-                            v.get(3), v.get(4), v.get(5), TipoAttivita.valueOf(v.get(6)), v.get(7)))) {
-                        aggiornaElenco();
-                    }
-                });
+                        "Tipo di attività", "Denominazione"), null,
+                v -> prenotazioniController.onInserisciRicorrente(v.get(0), v.get(1), v.get(2),
+                        v.get(3), v.get(4), v.get(5), TipoAttivita.valueOf(v.get(6)), v.get(7)))) {
+            aggiornaElenco();
+        }
     }
 
     private void modificaOccorrenza() {
@@ -145,17 +141,15 @@ public class PrenotazioniPanel extends BorderPane {
         if (p == null) {
             return;
         }
-        MainFrame.chiediCampi("Modifica questa occorrenza",
+        if (MainFrame.compila("Modifica questa occorrenza",
                 List.of("Codice aula", "Codice docente", "Data", "Ora inizio", "Ora fine", "Tipo di attività", "Denominazione"),
                 List.of(p.getAula().getCodiceIdentificativo(), p.getDocente().getCodiceIdentificativo(),
                         p.getData().format(MainFrame.FORMATO_DATA), p.getFasciaOraria().getOraInizio().toString(),
-                        p.getFasciaOraria().getOraFine().toString(), p.getTipoAttivita().name(), p.getDenominazione()))
-                .ifPresent(v -> {
-                    if (MainFrame.esegui(() -> prenotazioniController.onModificaOccorrenza(p.getId(), v.get(0), v.get(1),
-                            v.get(2), v.get(3), v.get(4), TipoAttivita.valueOf(v.get(5)), v.get(6)))) {
-                        aggiornaElenco();
-                    }
-                });
+                        p.getFasciaOraria().getOraFine().toString(), p.getTipoAttivita().name(), p.getDenominazione()),
+                v -> prenotazioniController.onModificaOccorrenza(p.getId(), v.get(0), v.get(1),
+                        v.get(2), v.get(3), v.get(4), TipoAttivita.valueOf(v.get(5)), v.get(6)))) {
+            aggiornaElenco();
+        }
     }
 
     private void modificaSerieFutura() {
@@ -163,17 +157,15 @@ public class PrenotazioniPanel extends BorderPane {
         if (p == null) {
             return;
         }
-        MainFrame.chiediCampi("Modifica questa e le successive occorrenze della serie",
+        if (MainFrame.compila("Modifica questa e le successive occorrenze della serie",
                 List.of("Codice aula", "Codice docente", "Ora inizio", "Ora fine", "Tipo di attività", "Denominazione"),
                 List.of(p.getAula().getCodiceIdentificativo(), p.getDocente().getCodiceIdentificativo(),
                         p.getFasciaOraria().getOraInizio().toString(), p.getFasciaOraria().getOraFine().toString(),
-                        p.getTipoAttivita().name(), p.getDenominazione()))
-                .ifPresent(v -> {
-                    if (MainFrame.esegui(() -> prenotazioniController.onModificaSerieFutura(p.getId(), v.get(0), v.get(1),
-                            v.get(2), v.get(3), TipoAttivita.valueOf(v.get(4)), v.get(5)))) {
-                        aggiornaElenco();
-                    }
-                });
+                        p.getTipoAttivita().name(), p.getDenominazione()),
+                v -> prenotazioniController.onModificaSerieFutura(p.getId(), v.get(0), v.get(1),
+                        v.get(2), v.get(3), TipoAttivita.valueOf(v.get(4)), v.get(5)))) {
+            aggiornaElenco();
+        }
     }
 
     private void cancellaOccorrenza() {

@@ -77,14 +77,11 @@ public class DocentiPanel extends BorderPane {
     }
 
     private void nuovo() {
-        MainFrame.chiediCampi("Nuovo docente",
-                List.of("Codice identificativo", "Nome", "Cognome", "E-mail", "Password provvisoria"), null)
-                .ifPresent(v -> {
-                    if (MainFrame.esegui(() -> anagraficheController.onInserisciDocente(
-                            v.get(0), v.get(1), v.get(2), v.get(3), v.get(4)))) {
-                        aggiornaElenco();
-                    }
-                });
+        if (MainFrame.compila("Nuovo docente",
+                List.of("Codice identificativo", "Nome", "Cognome", "E-mail", "Password provvisoria"), null,
+                v -> anagraficheController.onInserisciDocente(v.get(0), v.get(1), v.get(2), v.get(3), v.get(4)))) {
+            aggiornaElenco();
+        }
     }
 
     private void modifica() {
@@ -92,14 +89,11 @@ public class DocentiPanel extends BorderPane {
         if (d == null) {
             return;
         }
-        MainFrame.chiediCampi("Modifica docente " + d.getCodiceIdentificativo(),
-                List.of("Nome", "Cognome", "E-mail"), List.of(d.getNome(), d.getCognome(), d.getEmail()))
-                .ifPresent(v -> {
-                    if (MainFrame.esegui(() -> anagraficheController.onModificaDocente(
-                            d.getCodiceIdentificativo(), v.get(0), v.get(1), v.get(2)))) {
-                        aggiornaElenco();
-                    }
-                });
+        if (MainFrame.compila("Modifica docente " + d.getCodiceIdentificativo(),
+                List.of("Nome", "Cognome", "E-mail"), List.of(d.getNome(), d.getCognome(), d.getEmail()),
+                v -> anagraficheController.onModificaDocente(d.getCodiceIdentificativo(), v.get(0), v.get(1), v.get(2)))) {
+            aggiornaElenco();
+        }
     }
 
     private void elimina() {

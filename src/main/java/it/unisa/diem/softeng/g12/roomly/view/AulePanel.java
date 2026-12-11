@@ -10,6 +10,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
@@ -78,7 +79,9 @@ public class AulePanel extends BorderPane {
         tabella.getColumns().add(MainFrame.colonna("Piano", Aula::getPiano));
         tabella.getColumns().add(MainFrame.colonna("Capienza", Aula::getCapienza));
         tabella.getColumns().add(MainFrame.colonna("Dotazioni", Aula::getNoteDotazioni));
-        tabella.getColumns().add(MainFrame.colonna("Stato", AulePanel::descriviStato));
+        TableColumn<Aula, String> colonnaStato = MainFrame.colonna("Stato", AulePanel::descriviStato);
+        colonnaStato.setMinWidth(240); // «Non disponibile (ripristino il gg/mm/aaaa)» si deve leggere tutto
+        tabella.getColumns().add(colonnaStato);
         tabella.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         tabella.setPlaceholder(new Label("Nessuna aula"));
 
@@ -132,16 +135,13 @@ public class AulePanel extends BorderPane {
     }
 
     private void nuova() {
-        MainFrame.chiediCampi("Nuova aula (lascia vuota la data di ripristino se l'aula è disponibile)",
+        if (MainFrame.compila("Nuova aula (lascia vuota la data di ripristino se l'aula è disponibile)",
                 List.of("Codice identificativo", "Nome", "Edificio", "Piano", "Capienza", "Note sulle dotazioni",
-                        "Data di ripristino"), null)
-                .ifPresent(v -> {
-                    StatoAula stato = v.get(6).isBlank() ? StatoAula.DISPONIBILE : StatoAula.NON_DISPONIBILE;
-                    if (MainFrame.esegui(() -> anagraficheController.onInserisciAula(
-                            v.get(0), v.get(1), v.get(2), v.get(3), v.get(4), v.get(5), stato, v.get(6)))) {
-                        aggiornaElenco();
-                    }
-                });
+                        "Data di ripristino"), null,
+                v -> anagraficheController.onInserisciAula(v.get(0), v.get(1), v.get(2), v.get(3), v.get(4), v.get(5),
+                        v.get(6).isBlank() ? StatoAula.DISPONIBILE : StatoAula.NON_DISPONIBILE, v.get(6)))) {
+            aggiornaElenco();
+        }
     }
 
     private void modifica() {
@@ -149,16 +149,14 @@ public class AulePanel extends BorderPane {
         if (a == null) {
             return;
         }
-        MainFrame.chiediCampi("Modifica aula " + a.getCodiceIdentificativo(),
+        if (MainFrame.compila("Modifica aula " + a.getCodiceIdentificativo(),
                 List.of("Nome", "Edificio", "Piano", "Capienza", "Note sulle dotazioni"),
                 List.of(a.getNome(), a.getEdificio(), a.getPiano(), String.valueOf(a.getCapienza()),
-                        a.getNoteDotazioni() == null ? "" : a.getNoteDotazioni()))
-                .ifPresent(v -> {
-                    if (MainFrame.esegui(() -> anagraficheController.onModificaAula(
-                            a.getCodiceIdentificativo(), v.get(0), v.get(1), v.get(2), v.get(3), v.get(4)))) {
-                        aggiornaElenco();
-                    }
-                });
+                        a.getNoteDotazioni() == null ? "" : a.getNoteDotazioni()),
+                v -> anagraficheController.onModificaAula(
+                        a.getCodiceIdentificativo(), v.get(0), v.get(1), v.get(2), v.get(3), v.get(4)))) {
+            aggiornaElenco();
+        }
     }
 
     private void elimina() {
@@ -189,7 +187,8 @@ public class AulePanel extends BorderPane {
                     MainFrame.leggi(() -> anagraficheController.onImpattiIndisponibilita(codice, data))
                             .ifPresent(impatti -> {
                                 if (!impatti.hasImpatti() || MainFrame.chiediConferma(
-                                        "Rendere l'aula " + codice + " non disponibile" + periodo + "?"                                        + MainFrame.avvisoImpatti(impatti))) {
+                                        "Rendere l'aula " + codice + " non disponibile" + periodo + "?"
+                                        + MainFrame.avvisoImpatti(impatti))) {
                                     if (MainFrame.esegui(() -> anagraficheController.onImpostaIndisponibilita(codice, data))) {
                                         aggiornaElenco();
                                     }
