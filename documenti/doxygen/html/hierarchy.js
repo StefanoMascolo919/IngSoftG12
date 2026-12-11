@@ -9,6 +9,7 @@ var hierarchy =
     ] ],
     [ "it.unisa.diem.softeng.g12.roomly.controller.AuthController", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_auth_controller.html", null ],
     [ "it.unisa.diem.softeng.g12.roomly.view.MainFrame.Azione", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_main_frame_1_1_azione.html", null ],
+    [ "it.unisa.diem.softeng.g12.roomly.view.MainFrame.AzioneSuCampi", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_main_frame_1_1_azione_su_campi.html", null ],
     [ "BorderPane", null, [
       [ "it.unisa.diem.softeng.g12.roomly.view.AulePanel", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_aule_panel.html", null ],
       [ "it.unisa.diem.softeng.g12.roomly.view.DocentiPanel", "classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_docenti_panel.html", null ],

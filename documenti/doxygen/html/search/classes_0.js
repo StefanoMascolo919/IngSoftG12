@@ -8,5 +8,6 @@ var searchData=
   ['aulepanel_5',['AulePanel',['../classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_aule_panel.html',1,'it::unisa::diem::softeng::g12::roomly::view']]],
   ['authcontroller_6',['AuthController',['../classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1controller_1_1_auth_controller.html',1,'it::unisa::diem::softeng::g12::roomly::controller']]],
   ['autorizzazioneexception_7',['AutorizzazioneException',['../classit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1model_1_1exception_1_1_autorizzazione_exception.html',1,'it::unisa::diem::softeng::g12::roomly::model::exception']]],
-  ['azione_8',['Azione',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_main_frame_1_1_azione.html',1,'it::unisa::diem::softeng::g12::roomly::view::MainFrame']]]
+  ['azione_8',['Azione',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_main_frame_1_1_azione.html',1,'it::unisa::diem::softeng::g12::roomly::view::MainFrame']]],
+  ['azionesucampi_9',['AzioneSuCampi',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1g12_1_1roomly_1_1view_1_1_main_frame_1_1_azione_su_campi.html',1,'it::unisa::diem::softeng::g12::roomly::view::MainFrame']]]
 ];
