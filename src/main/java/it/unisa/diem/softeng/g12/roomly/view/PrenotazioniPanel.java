@@ -27,6 +27,7 @@ import javafx.stage.FileChooser;
 public class PrenotazioniPanel extends BorderPane {
 
     private final PrenotazioniController prenotazioniController;
+    @SuppressWarnings("unused")     //per risolvere anagraficheController not used
     private final AnagraficheController anagraficheController;
 
     private final TableView<Prenotazione> tabella = new TableView<>();

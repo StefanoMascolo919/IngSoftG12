@@ -7,6 +7,7 @@ import it.unisa.diem.softeng.g12.roomly.model.FasciaOraria;
 import it.unisa.diem.softeng.g12.roomly.model.Prenotazione;
 import it.unisa.diem.softeng.g12.roomly.model.exception.ValidazioneException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -19,6 +20,8 @@ import java.util.Set;
  * Utilizzato sia per prenotazioni singole/ricorrenti sia per le richieste dei docenti (UC14).
  */
 public class VerificatoreSovrapposizioni {
+
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     /**
      * @brief Verifica disponibilita' dell'aula e assenza di conflitti per aula e docente su un elenco di date (RF06).
@@ -50,10 +53,16 @@ public class VerificatoreSovrapposizioni {
             }
 
             if (!aula.isDisponibileInData(data)) {
-                conflitti.add(new ConflittoPrenotazione(
-                        data,
-                        "Aula " + aula.getCodiceIdentificativo() + " non disponibile in data " + data,
-                        null));
+                String motivo;
+                if (aula.getDataRipristino() != null) {
+                    motivo = "Aula " + aula.getCodiceIdentificativo()
+                            + " non disponibile fino al "
+                            + aula.getDataRipristino().format(FORMATO_DATA);
+                } else {
+                    motivo = "Aula " + aula.getCodiceIdentificativo()
+                            + " non disponibile (a tempo indeterminato)";
+                }
+                conflitti.add(new ConflittoPrenotazione(data, motivo, null));
             }
 
             for (Prenotazione p : prenotazioniEsistenti) {
