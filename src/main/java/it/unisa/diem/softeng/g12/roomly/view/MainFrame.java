@@ -86,6 +86,9 @@ public class MainFrame extends BorderPane {
                 new Tab("Prenotazioni", prenotazioniPanel),
                 tabRichieste);
         sezioni.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+        // Quando si apre una sezione la si ricarica: un'operazione fatta in un'altra
+        // (cancellazione a cascata, approvazione di una richiesta) può averne cambiato i dati.
+        sezioni.getSelectionModel().selectedItemProperty().addListener((osservato, prima, dopo) -> aggiornaSezione(dopo));
         setCenter(sezioni);
         setTop(creaBarraSuperiore());
     }
@@ -196,6 +199,23 @@ public class MainFrame extends BorderPane {
         }
     }
 
+    
+    /** Ricarica la sezione appena aperta. */
+    private void aggiornaSezione(Tab sezione) {
+        if (sezione == null) {
+            return;
+        }
+        if (sezione.getContent() == aulePanel) {
+            aulePanel.aggiornaElenco();
+        } else if (sezione.getContent() == docentiPanel) {
+            docentiPanel.aggiornaElenco();
+        } else if (sezione.getContent() == prenotazioniPanel) {
+            prenotazioniPanel.aggiornaElenco();
+        } else if (sezione.getContent() == richiestePanel) {
+            richiestePanel.aggiornaElenco();
+        }
+    }
+    
     /**
      * @brief Mostra un messaggio di errore che indica il campo errato o il problema (RNF01).
      * @param messaggio testo dell'errore
@@ -259,8 +279,9 @@ public class MainFrame extends BorderPane {
             mostraConflitti(e);
         } catch (RoomlyException e) {
             mostraErrore(e.getMessage());
-        } catch (UnsupportedOperationException e) {
-            mostraErrore("Funzione non ancora implementata: completare service e controller.");
+        } catch (RuntimeException e) {
+            // Errore imprevisto che si mostra senza chiudere l'applicazione (design 7.3)
+            mostraErrore("Errore imprevisto: " + (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()));
         }
         return false;
     }

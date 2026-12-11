@@ -27,8 +27,7 @@ public class FormatoCampiTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"2026-06-15", "15-06-2026", "32/01/2026", "10/13/2026", "abc"})
-    void testDataMalformataLanciaValidazioneException(String inputErrato) {
+    @ValueSource(strings = {"2026-06-15", "15-06-2026", "32/01/2026", "10/13/2026", "abc", "31/02/2026", "29/02/2027"})    void testDataMalformataLanciaValidazioneException(String inputErrato) {
         ValidazioneException ex = assertThrows(ValidazioneException.class,
                 () -> FormatoCampi.data(inputErrato, "Data"));
         assertTrue(ex.getMessage().contains("Data"));

@@ -4,6 +4,7 @@ import it.unisa.diem.softeng.g12.roomly.controller.AnagraficheController;
 import it.unisa.diem.softeng.g12.roomly.controller.AuthController;
 import it.unisa.diem.softeng.g12.roomly.controller.PrenotazioniController;
 import it.unisa.diem.softeng.g12.roomly.controller.RichiesteController;
+import it.unisa.diem.softeng.g12.roomly.model.exception.PersistenzaException;
 import it.unisa.diem.softeng.g12.roomly.persistence.EsportatoreCSV;
 import it.unisa.diem.softeng.g12.roomly.persistence.FileArchivioRepository;
 import it.unisa.diem.softeng.g12.roomly.persistence.Sha256PasswordHasher;
@@ -11,6 +12,7 @@ import it.unisa.diem.softeng.g12.roomly.service.SistemaRoomly;
 import it.unisa.diem.softeng.g12.roomly.view.MainFrame;
 import java.nio.file.Path;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -30,7 +32,7 @@ public class App extends Application {
     /**
      * @brief Avvia l'applicazione JavaFX.
      * @param stage finestra principale fornita da JavaFX
-     * @throws Exception se l'archivio non si può caricare
+     * @throws Exception se JavaFX non riesce a creare la finestra
      */
     @Override
     public void start(Stage stage) throws Exception {
@@ -38,7 +40,15 @@ public class App extends Application {
                 new FileArchivioRepository(FILE_ARCHIVIO),
                 new EsportatoreCSV(),
                 new Sha256PasswordHasher());
-        sistema.avvia();
+        try {
+            sistema.avvia();
+        } catch (PersistenzaException e) {
+            // Senza archivio non si parte: un archivio vuoto salvato sopra il file cancellerebbe i dati (RNF03)
+            MainFrame.mostraErrore("Impossibile leggere l'archivio.\n" + e.getMessage()
+                    + "\n\nIl file non è stato modificato. L'applicazione verrà chiusa.");
+            Platform.exit();
+            return;
+        }
 
         MainFrame finestra = new MainFrame(
                 new AuthController(sistema),

@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 /**
  * @brief Conversione e controllo del formato dei campi inseriti nella GUI.
@@ -17,8 +18,9 @@ import java.time.format.DateTimeParseException;
  */
 final class FormatoCampi {
 
-    /** Formato delle date mostrate e inserite nella GUI. */
-    static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    /** Formato delle date inserite nella GUI; STRICT rifiuta le date che non esistono, come 31/02 (con STRICT l'anno si scrive uuuu). */
+    static final DateTimeFormatter FORMATO_DATA =
+            DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     /** Formato delle ore mostrate e inserite nella GUI. */
     static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm");
@@ -40,7 +42,7 @@ final class FormatoCampi {
         try {
             return LocalDate.parse(testo.trim(), FORMATO_DATA);
         } catch (DateTimeParseException e) {
-            throw new ValidazioneException("Il campo '" + campo + "' deve essere nel formato gg/mm/aaaa.");
+            throw new ValidazioneException("Il campo '" + campo + "' deve essere una data esistente nel formato gg/mm/aaaa.");
         }
     }
 

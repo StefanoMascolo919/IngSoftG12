@@ -181,14 +181,15 @@ public class AulePanel extends BorderPane {
             return;
         }
         String codice = a.getCodiceIdentificativo();
-        MainFrame.chiediCampi("Aula " + codice + " non disponibile fino al", List.of("Data di ripristino"), null)
+        MainFrame.chiediCampi("Rendere non disponibile l'aula " + codice
+                + " (lascia vuota la data se non sai quando tornerà disponibile)", List.of("Data di ripristino"), null)
                 .ifPresent(v -> {
                     String data = v.get(0);
+                    String periodo = data.isBlank() ? " a tempo indeterminato" : ", con ripristino il " + data.trim();
                     MainFrame.leggi(() -> anagraficheController.onImpattiIndisponibilita(codice, data))
                             .ifPresent(impatti -> {
                                 if (!impatti.hasImpatti() || MainFrame.chiediConferma(
-                                        "Rendere l'aula " + codice + " non disponibile fino al " + data + "?"
-                                        + MainFrame.avvisoImpatti(impatti))) {
+                                        "Rendere l'aula " + codice + " non disponibile" + periodo + "?"                                        + MainFrame.avvisoImpatti(impatti))) {
                                     if (MainFrame.esegui(() -> anagraficheController.onImpostaIndisponibilita(codice, data))) {
                                         aggiornaElenco();
                                     }
@@ -214,7 +215,7 @@ public class AulePanel extends BorderPane {
 
     private static String descriviStato(Aula a) {
         if (a.getStato() == StatoAula.NON_DISPONIBILE && a.getDataRipristino() != null) {
-            return "Non disponibile fino al " + a.getDataRipristino().format(MainFrame.FORMATO_DATA);
+            return "Non disponibile (ripristino il " + a.getDataRipristino().format(MainFrame.FORMATO_DATA) + ")";
         }
         return a.getStato() == StatoAula.NON_DISPONIBILE ? "Non disponibile" : "Disponibile";
     }

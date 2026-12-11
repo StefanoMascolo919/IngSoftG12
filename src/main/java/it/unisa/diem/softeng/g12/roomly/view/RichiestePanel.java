@@ -46,8 +46,7 @@ public class RichiestePanel extends BorderPane {
         tabella.getColumns().add(MainFrame.colonna("Orario", RichiestaPrenotazione::getFasciaOraria));
         tabella.getColumns().add(MainFrame.colonna("Tipo", RichiestaPrenotazione::getTipoAttivita));
         tabella.getColumns().add(MainFrame.colonna("Denominazione", RichiestaPrenotazione::getDenominazione));
-        tabella.getColumns().add(MainFrame.colonna("Stato", RichiestaPrenotazione::getStato));
-        tabella.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        tabella.getColumns().add(MainFrame.colonna("Stato", RichiestePanel::descriviStato));        tabella.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         tabella.setPlaceholder(new Label("Nessuna richiesta"));
 
         Button nuova = new Button("Nuova richiesta");
@@ -107,9 +106,14 @@ public class RichiestePanel extends BorderPane {
 
     private void approva() {
         RichiestaPrenotazione r = selezionata();
-        if (r != null && MainFrame.esegui(() -> richiesteController.onApprova(r.getId()))) {
-            aggiornaElenco();
+        if (r == null) {
+            return;
         }
+        if (MainFrame.esegui(() -> richiesteController.onApprova(r.getId()))) {
+            MainFrame.mostraInfo("Richiesta approvata: la prenotazione è stata registrata.");
+        }
+        // Si ricarica comunque: una richiesta scaduta viene rifiutata anche se l'approvazione non riesce (RF11.d)
+        aggiornaElenco();
     }
 
     private void rifiuta() {
@@ -126,5 +130,16 @@ public class RichiestePanel extends BorderPane {
             MainFrame.mostraErrore("Seleziona una richiesta nella tabella.");
         }
         return r;
+    }
+    
+    private static String descriviStato(RichiestaPrenotazione r) {
+        switch (r.getStato()) {
+            case IN_ATTESA:
+                return "In attesa";
+            case APPROVATA:
+                return "Approvata";
+            default:
+                return "Rifiutata";
+        }
     }
 }
